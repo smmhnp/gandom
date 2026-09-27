@@ -1,0 +1,1018 @@
+{
+  "units": [
+    { "name": "Gram", "symbol": "g", "type": "weight", "base_unit": "g", "base_conversion_factor": 1.0 },
+    { "name": "Kilogram", "symbol": "kg", "type": "weight", "base_unit": "g", "base_conversion_factor": 1000.0 },
+    { "name": "Milligram", "symbol": "mg", "type": "weight", "base_unit": "g", "base_conversion_factor": 0.001 },
+    { "name": "Milliliter", "symbol": "ml", "type": "volume", "base_unit": "ml", "base_conversion_factor": 1.0 },
+    { "name": "Liter", "symbol": "l", "type": "volume", "base_unit": "ml", "base_conversion_factor": 1000.0 },
+    { "name": "Piece", "symbol": "piece", "type": "count", "base_unit": "piece", "base_conversion_factor": 1.0 },
+    { "name": "Pack", "symbol": "pack", "type": "count", "base_unit": "piece", "base_conversion_factor": 1.0 },
+    { "name": "Can", "symbol": "can", "type": "count", "base_unit": "piece", "base_conversion_factor": 1.0 },
+    { "name": "Bottle", "symbol": "bottle", "type": "count", "base_unit": "piece", "base_conversion_factor": 1.0 },
+    { "name": "Box", "symbol": "box", "type": "count", "base_unit": "piece", "base_conversion_factor": 1.0 },
+    { "name": "Bunch", "symbol": "bunch", "type": "count", "base_unit": "piece", "base_conversion_factor": 1.0 },
+    { "name": "Dozen", "symbol": "dozen", "type": "count", "base_unit": "piece", "base_conversion_factor": 12.0 }
+  ],
+  "categories": [
+    {
+      "name": "Vegetables",
+      "slug": "vegetables",
+      "icon": "🥕",
+      "subcategories": [
+        {
+          "name": "Root & Bulb Vegetables",
+          "slug": "root-bulb-vegetables",
+          "items": [
+            {
+              "name": "Potato",
+              "slug": "potato",
+              "default_unit": "kg",
+              "allowed_units": ["kg", "g", "piece"],
+              "inventory_type": "weight",
+              "is_countable": true,
+              "is_weighable": true,
+              "is_volumetric": false,
+              "piece_weight_g": 150.0,
+              "conversions": [{ "from_unit": "piece", "to_unit": "g", "factor": 150.0 }]
+            },
+            {
+              "name": "Onion",
+              "slug": "onion",
+              "default_unit": "piece",
+              "allowed_units": ["piece", "g", "kg"],
+              "inventory_type": "count",
+              "is_countable": true,
+              "is_weighable": true,
+              "is_volumetric": false,
+              "piece_weight_g": 100.0,
+              "conversions": [{ "from_unit": "piece", "to_unit": "g", "factor": 100.0 }]
+            },
+            {
+              "name": "Garlic",
+              "slug": "garlic",
+              "default_unit": "piece",
+              "allowed_units": ["piece", "g", "kg"],
+              "inventory_type": "count",
+              "is_countable": true,
+              "is_weighable": true,
+              "is_volumetric": false,
+              "piece_weight_g": 40.0,
+              "conversions": [{ "from_unit": "piece", "to_unit": "g", "factor": 40.0 }]
+            },
+            {
+              "name": "Carrot",
+              "slug": "carrot",
+              "default_unit": "kg",
+              "allowed_units": ["kg", "g", "piece"],
+              "inventory_type": "weight",
+              "is_countable": true,
+              "is_weighable": true,
+              "is_volumetric": false,
+              "piece_weight_g": 75.0,
+              "conversions": [{ "from_unit": "piece", "to_unit": "g", "factor": 75.0 }]
+            }
+          ]
+        },
+        {
+          "name": "Nightshades & Fruiting Vegetables",
+          "slug": "nightshades-fruiting",
+          "items": [
+            {
+              "name": "Tomato",
+              "slug": "tomato",
+              "default_unit": "kg",
+              "allowed_units": ["kg", "g", "piece"],
+              "inventory_type": "weight",
+              "is_countable": true,
+              "is_weighable": true,
+              "is_volumetric": false,
+              "piece_weight_g": 120.0,
+              "conversions": [{ "from_unit": "piece", "to_unit": "g", "factor": 120.0 }]
+            },
+            {
+              "name": "Bell Pepper",
+              "slug": "bell-pepper",
+              "default_unit": "piece",
+              "allowed_units": ["piece", "g", "kg"],
+              "inventory_type": "count",
+              "is_countable": true,
+              "is_weighable": true,
+              "is_volumetric": false,
+              "piece_weight_g": 150.0,
+              "conversions": [{ "from_unit": "piece", "to_unit": "g", "factor": 150.0 }]
+            },
+            {
+              "name": "Eggplant",
+              "slug": "eggplant",
+              "default_unit": "piece",
+              "allowed_units": ["piece", "g", "kg"],
+              "inventory_type": "count",
+              "is_countable": true,
+              "is_weighable": true,
+              "is_volumetric": false,
+              "piece_weight_g": 250.0,
+              "conversions": [{ "from_unit": "piece", "to_unit": "g", "factor": 250.0 }]
+            },
+            {
+              "name": "Cucumber",
+              "slug": "cucumber",
+              "default_unit": "piece",
+              "allowed_units": ["piece", "g", "kg"],
+              "inventory_type": "count",
+              "is_countable": true,
+              "is_weighable": true,
+              "is_volumetric": false,
+              "piece_weight_g": 100.0,
+              "conversions": [{ "from_unit": "piece", "to_unit": "g", "factor": 100.0 }]
+            },
+            {
+              "name": "Mushroom",
+              "slug": "mushroom",
+              "default_unit": "g",
+              "allowed_units": ["g", "kg", "pack"],
+              "inventory_type": "weight",
+              "is_countable": false,
+              "is_weighable": true,
+              "is_volumetric": false
+            }
+          ]
+        },
+        {
+          "name": "Leafy Greens",
+          "slug": "leafy-greens",
+          "items": [
+            {
+              "name": "Spinach",
+              "slug": "spinach",
+              "default_unit": "g",
+              "allowed_units": ["g", "kg", "bunch"],
+              "inventory_type": "weight",
+              "is_countable": false,
+              "is_weighable": true,
+              "is_volumetric": false,
+              "conversions": [{ "from_unit": "bunch", "to_unit": "g", "factor": 200.0 }]
+            },
+            {
+              "name": "Lettuce",
+              "slug": "lettuce",
+              "default_unit": "piece",
+              "allowed_units": ["piece", "g"],
+              "inventory_type": "count",
+              "is_countable": true,
+              "is_weighable": true,
+              "is_volumetric": false,
+              "piece_weight_g": 300.0
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Fruits",
+      "slug": "fruits",
+      "icon": "🍎",
+      "subcategories": [
+        {
+          "name": "Citrus & Orchard",
+          "slug": "citrus-orchard",
+          "items": [
+            {
+              "name": "Apple",
+              "slug": "apple",
+              "default_unit": "piece",
+              "allowed_units": ["piece", "kg", "g"],
+              "inventory_type": "count",
+              "is_countable": true,
+              "is_weighable": true,
+              "is_volumetric": false,
+              "piece_weight_g": 180.0
+            },
+            {
+              "name": "Banana",
+              "slug": "banana",
+              "default_unit": "piece",
+              "allowed_units": ["piece", "kg", "g"],
+              "inventory_type": "count",
+              "is_countable": true,
+              "is_weighable": true,
+              "is_volumetric": false,
+              "piece_weight_g": 120.0
+            },
+            {
+              "name": "Orange",
+              "slug": "orange",
+              "default_unit": "piece",
+              "allowed_units": ["piece", "kg", "g"],
+              "inventory_type": "count",
+              "is_countable": true,
+              "is_weighable": true,
+              "is_volumetric": false,
+              "piece_weight_g": 150.0
+            },
+            {
+              "name": "Lemon",
+              "slug": "lemon",
+              "default_unit": "piece",
+              "allowed_units": ["piece", "g", "kg"],
+              "inventory_type": "count",
+              "is_countable": true,
+              "is_weighable": true,
+              "is_volumetric": false,
+              "piece_weight_g": 60.0
+            },
+            {
+              "name": "Lime",
+              "slug": "lime",
+              "default_unit": "piece",
+              "allowed_units": ["piece", "g"],
+              "inventory_type": "count",
+              "is_countable": true,
+              "is_weighable": true,
+              "is_volumetric": false,
+              "piece_weight_g": 50.0
+            }
+          ]
+        },
+        {
+          "name": "Berries & Tropical",
+          "slug": "berries-tropical",
+          "items": [
+            {
+              "name": "Strawberry",
+              "slug": "strawberry",
+              "default_unit": "g",
+              "allowed_units": ["g", "kg", "pack"],
+              "inventory_type": "weight",
+              "is_countable": false,
+              "is_weighable": true,
+              "is_volumetric": false
+            },
+            {
+              "name": "Mango",
+              "slug": "mango",
+              "default_unit": "piece",
+              "allowed_units": ["piece", "kg", "g"],
+              "inventory_type": "count",
+              "is_countable": true,
+              "is_weighable": true,
+              "is_volumetric": false,
+              "piece_weight_g": 250.0
+            },
+            {
+              "name": "Pineapple",
+              "slug": "pineapple",
+              "default_unit": "piece",
+              "allowed_units": ["piece", "kg"],
+              "inventory_type": "count",
+              "is_countable": true,
+              "is_weighable": true,
+              "is_volumetric": false,
+              "piece_weight_g": 1000.0
+            },
+            {
+              "name": "Watermelon",
+              "slug": "watermelon",
+              "default_unit": "kg",
+              "allowed_units": ["kg", "piece"],
+              "inventory_type": "weight",
+              "is_countable": true,
+              "is_weighable": true,
+              "is_volumetric": false,
+              "piece_weight_g": 4000.0
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Meat & Poultry",
+      "slug": "meat",
+      "icon": "🥩",
+      "subcategories": [
+        {
+          "name": "Red Meat",
+          "slug": "red-meat",
+          "items": [
+            {
+              "name": "Beef Stew Meat",
+              "slug": "beef",
+              "default_unit": "g",
+              "allowed_units": ["g", "kg"],
+              "inventory_type": "weight",
+              "is_countable": false,
+              "is_weighable": true,
+              "is_volumetric": false
+            },
+            {
+              "name": "Ground Beef",
+              "slug": "ground-beef",
+              "default_unit": "g",
+              "allowed_units": ["g", "kg", "pack"],
+              "inventory_type": "weight",
+              "is_countable": false,
+              "is_weighable": true,
+              "is_volumetric": false
+            },
+            {
+              "name": "Lamb",
+              "slug": "lamb",
+              "default_unit": "g",
+              "allowed_units": ["g", "kg"],
+              "inventory_type": "weight",
+              "is_countable": false,
+              "is_weighable": true,
+              "is_volumetric": false
+            },
+            {
+              "name": "Veal",
+              "slug": "veal",
+              "default_unit": "g",
+              "allowed_units": ["g", "kg"],
+              "inventory_type": "weight",
+              "is_countable": false,
+              "is_weighable": true,
+              "is_volumetric": false
+            }
+          ]
+        },
+        {
+          "name": "Poultry",
+          "slug": "poultry",
+          "items": [
+            {
+              "name": "Chicken Breast",
+              "slug": "chicken",
+              "default_unit": "g",
+              "allowed_units": ["g", "kg", "piece"],
+              "inventory_type": "weight",
+              "is_countable": true,
+              "is_weighable": true,
+              "is_volumetric": false,
+              "piece_weight_g": 200.0,
+              "conversions": [{ "from_unit": "piece", "to_unit": "g", "factor": 200.0 }]
+            },
+            {
+              "name": "Turkey Breast",
+              "slug": "turkey",
+              "default_unit": "g",
+              "allowed_units": ["g", "kg"],
+              "inventory_type": "weight",
+              "is_countable": false,
+              "is_weighable": true,
+              "is_volumetric": false
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Seafood",
+      "slug": "seafood",
+      "icon": "🐟",
+      "subcategories": [
+        {
+          "name": "Fish & Shellfish",
+          "slug": "fish-shellfish",
+          "items": [
+            {
+              "name": "Salmon Fillet",
+              "slug": "salmon",
+              "default_unit": "g",
+              "allowed_units": ["g", "kg", "piece"],
+              "inventory_type": "weight",
+              "is_countable": true,
+              "is_weighable": true,
+              "is_volumetric": false,
+              "piece_weight_g": 180.0
+            },
+            {
+              "name": "Canned Tuna",
+              "slug": "tuna",
+              "default_unit": "can",
+              "allowed_units": ["can", "g", "pack"],
+              "inventory_type": "count",
+              "is_countable": true,
+              "is_weighable": true,
+              "is_volumetric": false,
+              "conversions": [{ "from_unit": "can", "to_unit": "g", "factor": 160.0 }]
+            },
+            {
+              "name": "Shrimp",
+              "slug": "shrimp",
+              "default_unit": "g",
+              "allowed_units": ["g", "kg", "pack"],
+              "inventory_type": "weight",
+              "is_countable": false,
+              "is_weighable": true,
+              "is_volumetric": false
+            },
+            {
+              "name": "Cod Fillet",
+              "slug": "cod",
+              "default_unit": "g",
+              "allowed_units": ["g", "kg"],
+              "inventory_type": "weight",
+              "is_countable": false,
+              "is_weighable": true,
+              "is_volumetric": false
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Dairy & Eggs",
+      "slug": "dairy",
+      "icon": "🧀",
+      "subcategories": [
+        {
+          "name": "Milk & Cream",
+          "slug": "milk-cream",
+          "items": [
+            {
+              "name": "Milk",
+              "slug": "milk",
+              "default_unit": "l",
+              "allowed_units": ["l", "ml", "bottle"],
+              "inventory_type": "volume",
+              "is_countable": false,
+              "is_weighable": false,
+              "is_volumetric": true,
+              "conversions": [{ "from_unit": "bottle", "to_unit": "l", "factor": 1.0 }]
+            },
+            {
+              "name": "Heavy Cream",
+              "slug": "cream",
+              "default_unit": "ml",
+              "allowed_units": ["ml", "l", "pack"],
+              "inventory_type": "volume",
+              "is_countable": false,
+              "is_weighable": false,
+              "is_volumetric": true,
+              "conversions": [{ "from_unit": "pack", "to_unit": "ml", "factor": 200.0 }]
+            },
+            {
+              "name": "Plain Yogurt",
+              "slug": "yogurt",
+              "default_unit": "g",
+              "allowed_units": ["g", "kg", "pack"],
+              "inventory_type": "weight",
+              "is_countable": false,
+              "is_weighable": true,
+              "is_volumetric": false,
+              "conversions": [{ "from_unit": "pack", "to_unit": "g", "factor": 500.0 }]
+            }
+          ]
+        },
+        {
+          "name": "Cheese & Fats",
+          "slug": "cheese-fats",
+          "items": [
+            {
+              "name": "Butter",
+              "slug": "butter",
+              "default_unit": "g",
+              "allowed_units": ["g", "kg", "pack"],
+              "inventory_type": "weight",
+              "is_countable": false,
+              "is_weighable": true,
+              "is_volumetric": false,
+              "conversions": [{ "from_unit": "pack", "to_unit": "g", "factor": 100.0 }]
+            },
+            {
+              "name": "Mozzarella Cheese",
+              "slug": "mozzarella-cheese",
+              "default_unit": "g",
+              "allowed_units": ["g", "kg", "pack"],
+              "inventory_type": "weight",
+              "is_countable": false,
+              "is_weighable": true,
+              "is_volumetric": false
+            },
+            {
+              "name": "Parmesan Cheese",
+              "slug": "parmesan-cheese",
+              "default_unit": "g",
+              "allowed_units": ["g", "kg"],
+              "inventory_type": "weight",
+              "is_countable": false,
+              "is_weighable": true,
+              "is_volumetric": false
+            },
+            {
+              "name": "Cheddar Cheese",
+              "slug": "cheese",
+              "default_unit": "g",
+              "allowed_units": ["g", "kg", "pack"],
+              "inventory_type": "weight",
+              "is_countable": false,
+              "is_weighable": true,
+              "is_volumetric": false
+            }
+          ]
+        },
+        {
+          "name": "Eggs",
+          "slug": "eggs",
+          "items": [
+            {
+              "name": "Eggs",
+              "slug": "egg",
+              "default_unit": "piece",
+              "allowed_units": ["piece", "pack", "dozen"],
+              "inventory_type": "count",
+              "is_countable": true,
+              "is_weighable": false,
+              "is_volumetric": false,
+              "piece_weight_g": 55.0,
+              "conversions": [
+                { "from_unit": "dozen", "to_unit": "piece", "factor": 12.0 },
+                { "from_unit": "pack", "to_unit": "piece", "factor": 6.0 }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Grains, Pasta & Bakery",
+      "slug": "grains",
+      "icon": "🌾",
+      "subcategories": [
+        {
+          "name": "Grains & Flours",
+          "slug": "grains-flours",
+          "items": [
+            {
+              "name": "Basmati Rice",
+              "slug": "rice",
+              "default_unit": "kg",
+              "allowed_units": ["kg", "g"],
+              "inventory_type": "weight",
+              "is_countable": false,
+              "is_weighable": true,
+              "is_volumetric": false
+            },
+            {
+              "name": "All-Purpose Flour",
+              "slug": "flour",
+              "default_unit": "kg",
+              "allowed_units": ["kg", "g"],
+              "inventory_type": "weight",
+              "is_countable": false,
+              "is_weighable": true,
+              "is_volumetric": false
+            },
+            {
+              "name": "Rolled Oats",
+              "slug": "oats",
+              "default_unit": "g",
+              "allowed_units": ["g", "kg", "pack"],
+              "inventory_type": "weight",
+              "is_countable": false,
+              "is_weighable": true,
+              "is_volumetric": false
+            },
+            {
+              "name": "Barley",
+              "slug": "barley",
+              "default_unit": "g",
+              "allowed_units": ["g", "kg"],
+              "inventory_type": "weight",
+              "is_countable": false,
+              "is_weighable": true,
+              "is_volumetric": false
+            },
+            {
+              "name": "Sweet Corn",
+              "slug": "corn",
+              "default_unit": "can",
+              "allowed_units": ["can", "g", "piece"],
+              "inventory_type": "count",
+              "is_countable": true,
+              "is_weighable": true,
+              "is_volumetric": false
+            }
+          ]
+        },
+        {
+          "name": "Pasta & Bakery",
+          "slug": "pasta-bakery",
+          "items": [
+            {
+              "name": "Spaghetti Pasta",
+              "slug": "spaghetti",
+              "default_unit": "g",
+              "allowed_units": ["g", "kg", "pack"],
+              "inventory_type": "weight",
+              "is_countable": false,
+              "is_weighable": true,
+              "is_volumetric": false,
+              "conversions": [{ "from_unit": "pack", "to_unit": "g", "factor": 500.0 }]
+            },
+            {
+              "name": "Bread",
+              "slug": "bread",
+              "default_unit": "piece",
+              "allowed_units": ["piece", "pack"],
+              "inventory_type": "count",
+              "is_countable": true,
+              "is_weighable": false,
+              "is_volumetric": false
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Legumes",
+      "slug": "legumes",
+      "icon": "🫘",
+      "subcategories": [
+        {
+          "name": "Beans & Lentils",
+          "slug": "beans-lentils",
+          "items": [
+            {
+              "name": "Kidney Beans",
+              "slug": "kidney-beans",
+              "default_unit": "g",
+              "allowed_units": ["g", "kg", "can"],
+              "inventory_type": "weight",
+              "is_countable": false,
+              "is_weighable": true,
+              "is_volumetric": false,
+              "conversions": [{ "from_unit": "can", "to_unit": "g", "factor": 400.0 }]
+            },
+            {
+              "name": "Red Lentils",
+              "slug": "lentils",
+              "default_unit": "g",
+              "allowed_units": ["g", "kg"],
+              "inventory_type": "weight",
+              "is_countable": false,
+              "is_weighable": true,
+              "is_volumetric": false
+            },
+            {
+              "name": "Chickpeas",
+              "slug": "chickpeas",
+              "default_unit": "g",
+              "allowed_units": ["g", "kg", "can"],
+              "inventory_type": "weight",
+              "is_countable": false,
+              "is_weighable": true,
+              "is_volumetric": false,
+              "conversions": [{ "from_unit": "can", "to_unit": "g", "factor": 400.0 }]
+            },
+            {
+              "name": "Black Beans",
+              "slug": "black-beans",
+              "default_unit": "g",
+              "allowed_units": ["g", "kg", "can"],
+              "inventory_type": "weight",
+              "is_countable": false,
+              "is_weighable": true,
+              "is_volumetric": false
+            },
+            {
+              "name": "Green Peas",
+              "slug": "peas",
+              "default_unit": "g",
+              "allowed_units": ["g", "kg", "can", "pack"],
+              "inventory_type": "weight",
+              "is_countable": false,
+              "is_weighable": true,
+              "is_volumetric": false
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Spices & Seasonings",
+      "slug": "spices",
+      "icon": "🧂",
+      "subcategories": [
+        {
+          "name": "Basic Spices",
+          "slug": "basic-spices",
+          "items": [
+            {
+              "name": "Table Salt",
+              "slug": "salt",
+              "default_unit": "g",
+              "allowed_units": ["g", "kg"],
+              "inventory_type": "weight",
+              "is_countable": false,
+              "is_weighable": true,
+              "is_volumetric": false
+            },
+            {
+              "name": "Black Pepper",
+              "slug": "black-pepper",
+              "default_unit": "g",
+              "allowed_units": ["g", "mg"],
+              "inventory_type": "weight",
+              "is_countable": false,
+              "is_weighable": true,
+              "is_volumetric": false
+            },
+            {
+              "name": "Turmeric Powder",
+              "slug": "turmeric",
+              "default_unit": "g",
+              "allowed_units": ["g", "kg"],
+              "inventory_type": "weight",
+              "is_countable": false,
+              "is_weighable": true,
+              "is_volumetric": false
+            },
+            {
+              "name": "Saffron",
+              "slug": "saffron",
+              "default_unit": "g",
+              "allowed_units": ["g", "mg"],
+              "inventory_type": "weight",
+              "is_countable": false,
+              "is_weighable": true,
+              "is_volumetric": false
+            },
+            {
+              "name": "Cinnamon Powder",
+              "slug": "cinnamon",
+              "default_unit": "g",
+              "allowed_units": ["g", "mg"],
+              "inventory_type": "weight",
+              "is_countable": false,
+              "is_weighable": true,
+              "is_volumetric": false
+            },
+            {
+              "name": "Paprika",
+              "slug": "paprika",
+              "default_unit": "g",
+              "allowed_units": ["g"],
+              "inventory_type": "weight",
+              "is_countable": false,
+              "is_weighable": true,
+              "is_volumetric": false
+            },
+            {
+              "name": "Cumin Powder",
+              "slug": "cumin",
+              "default_unit": "g",
+              "allowed_units": ["g"],
+              "inventory_type": "weight",
+              "is_countable": false,
+              "is_weighable": true,
+              "is_volumetric": false
+            },
+            {
+              "name": "Garlic Powder",
+              "slug": "garlic-powder",
+              "default_unit": "g",
+              "allowed_units": ["g"],
+              "inventory_type": "weight",
+              "is_countable": false,
+              "is_weighable": true,
+              "is_volumetric": false
+            },
+            {
+              "name": "Dried Oregano",
+              "slug": "oregano",
+              "default_unit": "g",
+              "allowed_units": ["g"],
+              "inventory_type": "weight",
+              "is_countable": false,
+              "is_weighable": true,
+              "is_volumetric": false
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Oils & Fats",
+      "slug": "oils",
+      "icon": "🫒",
+      "subcategories": [
+        {
+          "name": "Cooking Oils",
+          "slug": "cooking-oils",
+          "items": [
+            {
+              "name": "Olive Oil",
+              "slug": "olive-oil",
+              "default_unit": "ml",
+              "allowed_units": ["ml", "l", "bottle"],
+              "inventory_type": "volume",
+              "is_countable": false,
+              "is_weighable": false,
+              "is_volumetric": true,
+              "conversions": [{ "from_unit": "bottle", "to_unit": "ml", "factor": 750.0 }]
+            },
+            {
+              "name": "Vegetable Oil",
+              "slug": "vegetable-oil",
+              "default_unit": "ml",
+              "allowed_units": ["ml", "l", "bottle"],
+              "inventory_type": "volume",
+              "is_countable": false,
+              "is_weighable": false,
+              "is_volumetric": true,
+              "conversions": [{ "from_unit": "bottle", "to_unit": "l", "factor": 1.0 }]
+            },
+            {
+              "name": "Sesame Oil",
+              "slug": "sesame-oil",
+              "default_unit": "ml",
+              "allowed_units": ["ml", "bottle"],
+              "inventory_type": "volume",
+              "is_countable": false,
+              "is_weighable": false,
+              "is_volumetric": true
+            },
+            {
+              "name": "Coconut Oil",
+              "slug": "coconut-oil",
+              "default_unit": "g",
+              "allowed_units": ["g", "ml"],
+              "inventory_type": "weight",
+              "is_countable": false,
+              "is_weighable": true,
+              "is_volumetric": true
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Nuts & Seeds",
+      "slug": "nuts",
+      "icon": "🥜",
+      "subcategories": [
+        {
+          "name": "Tree Nuts",
+          "slug": "tree-nuts",
+          "items": [
+            {
+              "name": "Walnut",
+              "slug": "walnut",
+              "default_unit": "g",
+              "allowed_units": ["g", "kg", "pack"],
+              "inventory_type": "weight",
+              "is_countable": false,
+              "is_weighable": true,
+              "is_volumetric": false
+            },
+            {
+              "name": "Almond",
+              "slug": "almond",
+              "default_unit": "g",
+              "allowed_units": ["g", "kg", "pack"],
+              "inventory_type": "weight",
+              "is_countable": false,
+              "is_weighable": true,
+              "is_volumetric": false
+            },
+            {
+              "name": "Pistachio",
+              "slug": "pistachio",
+              "default_unit": "g",
+              "allowed_units": ["g", "kg"],
+              "inventory_type": "weight",
+              "is_countable": false,
+              "is_weighable": true,
+              "is_volumetric": false
+            },
+            {
+              "name": "Cashew",
+              "slug": "cashew",
+              "default_unit": "g",
+              "allowed_units": ["g", "kg"],
+              "inventory_type": "weight",
+              "is_countable": false,
+              "is_weighable": true,
+              "is_volumetric": false
+            },
+            {
+              "name": "Hazelnut",
+              "slug": "hazelnut",
+              "default_unit": "g",
+              "allowed_units": ["g", "kg"],
+              "inventory_type": "weight",
+              "is_countable": false,
+              "is_weighable": true,
+              "is_volumetric": false
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Sweeteners",
+      "slug": "sweeteners",
+      "icon": "🍯",
+      "subcategories": [
+        {
+          "name": "Sugars & Syrups",
+          "slug": "sugars-syrups",
+          "items": [
+            {
+              "name": "Granulated Sugar",
+              "slug": "sugar",
+              "default_unit": "kg",
+              "allowed_units": ["kg", "g"],
+              "inventory_type": "weight",
+              "is_countable": false,
+              "is_weighable": true,
+              "is_volumetric": false
+            },
+            {
+              "name": "Natural Honey",
+              "slug": "honey",
+              "default_unit": "g",
+              "allowed_units": ["g", "kg", "bottle"],
+              "inventory_type": "weight",
+              "is_countable": false,
+              "is_weighable": true,
+              "is_volumetric": false,
+              "conversions": [{ "from_unit": "bottle", "to_unit": "g", "factor": 500.0 }]
+            },
+            {
+              "name": "Maple Syrup",
+              "slug": "syrup",
+              "default_unit": "ml",
+              "allowed_units": ["ml", "bottle"],
+              "inventory_type": "volume",
+              "is_countable": false,
+              "is_weighable": false,
+              "is_volumetric": true
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Sauces & Pantry",
+      "slug": "pantry",
+      "icon": "🥫",
+      "subcategories": [
+        {
+          "name": "Pastes & Condiments",
+          "slug": "pastes-condiments",
+          "items": [
+            {
+              "name": "Tomato Paste",
+              "slug": "tomato-paste",
+              "default_unit": "g",
+              "allowed_units": ["g", "can", "pack"],
+              "inventory_type": "weight",
+              "is_countable": false,
+              "is_weighable": true,
+              "is_volumetric": false,
+              "conversions": [
+                { "from_unit": "can", "to_unit": "g", "factor": 400.0 },
+                { "from_unit": "pack", "to_unit": "g", "factor": 800.0 }
+              ]
+            },
+            {
+              "name": "Soy Sauce",
+              "slug": "soy-sauce",
+              "default_unit": "ml",
+              "allowed_units": ["ml", "bottle"],
+              "inventory_type": "volume",
+              "is_countable": false,
+              "is_weighable": false,
+              "is_volumetric": true,
+              "conversions": [{ "from_unit": "bottle", "to_unit": "ml", "factor": 250.0 }]
+            },
+            {
+              "name": "Active Dry Yeast",
+              "slug": "yeast",
+              "default_unit": "g",
+              "allowed_units": ["g", "pack"],
+              "inventory_type": "weight",
+              "is_countable": false,
+              "is_weighable": true,
+              "is_volumetric": false,
+              "conversions": [{ "from_unit": "pack", "to_unit": "g", "factor": 11.0 }]
+            },
+            {
+              "name": "Dried Herb Mix (Ghormeh Sabzi)",
+              "slug": "dried-herbs",
+              "default_unit": "g",
+              "allowed_units": ["g", "pack"],
+              "inventory_type": "weight",
+              "is_countable": false,
+              "is_weighable": true,
+              "is_volumetric": false,
+              "conversions": [{ "from_unit": "pack", "to_unit": "g", "factor": 100.0 }]
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

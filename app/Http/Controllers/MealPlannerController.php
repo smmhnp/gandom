@@ -1,0 +1,130 @@
+<?php
+
+namespace App\Http\Controllers;
+
+use App\Exceptions\InsufficientInventoryException;
+use App\Http\Requests\ConfirmMealRequest;
+use App\Models\Meal;
+use App\Models\Recipe;
+use App\Services\MealConsumptionService;
+use App\Services\MealSuggestionService;
+use App\Services\RecipeAvailabilityService;
+use Exception;
+use Illuminate\Http\RedirectResponse;
+use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Auth;
+use Illuminate\Support\Facades\Gate;
+use Illuminate\View\View;
+
+class MealPlannerController extends Controller
+{
+    public function __construct(
+        protected MealSuggestionService $suggestionService,
+        protected MealConsumptionService $consumptionService,
+        protected RecipeAvailabilityService $availabilityService
+    ) {}
+
+    /**
+     * "What Can I Cook?" page.
+     */
+    public function suggestions(Request $request): View
+    {
+        $user = Auth::user();
+        $targetServings = $request->filled('servings') ? (int)$request->input('servings') : null;
+
+        $suggestions = $this->suggestionService->getSuggestions($user, $targetServings);
+
+        return view('meals.suggestions', [
+            'canCook' => $suggestions['can_cook'],
+            'canCookSuggestions' => $suggestions['can_cook'],
+            'almostAvailable' => $suggestions['almost_available'],
+            'almostAvailableSuggestions' => $suggestions['almost_available'],
+            'allRanked' => $suggestions['all_ranked'],
+            'targetServings' => $targetServings,
+            'filters' => $request->all(),
+        ]);
+    }
+
+    /**
+     * Meal Confirmation Screen (Requirement 21).
+     */
+    public function confirmScreen(Request $request, Recipe $recipe): View
+    {
+        Gate::authorize('view', $recipe);
+
+        $user = Auth::user();
+        $servings = $request->filled('servings') ? (int)$request->input('servings') : $recipe->servings;
+        if ($servings <= 0) {
+            $servings = $recipe->servings;
+        }
+
+        $mealType = $request->input('meal_type', 'dinner');
+
+        $recipe->load(['ingredients.foodItem', 'ingredients.unit']);
+
+        $availability = $this->availabilityService->evaluate($recipe, $user, $servings);
+
+        return view('meals.confirm', compact('recipe', 'availability', 'servings', 'mealType'));
+    }
+
+    /**
+     * Execute confirmed meal: Deduct inventory transactionally.
+     */
+    public function consume(ConfirmMealRequest $request): RedirectResponse
+    {
+        $user = Auth::user();
+        $recipe = Recipe::findOrFail($request->input('recipe_id'));
+
+        Gate::authorize('view', $recipe);
+
+        try {
+            $meal = $this->consumptionService->consume(
+                user: $user,
+                recipe: $recipe,
+                servings: (int)$request->input('servings'),
+                mealType: $request->input('meal_type'),
+                notes: $request->input('notes'),
+                allowShortage: $request->boolean('allow_shortage')
+            );
+
+            return redirect()->route('meals.history')
+                ->with('success', "Meal #{$meal->id} ({$recipe->title}) confirmed! Kitchen inventory has been automatically updated.");
+        } catch (InsufficientInventoryException $e) {
+            return back()->withInput()->with('insufficient_error', [
+                'message' => $e->getMessage(),
+                'shortages' => $e->getShortages(),
+            ]);
+        } catch (Exception $e) {
+            return back()->withInput()->with('error', $e->getMessage());
+        }
+    }
+
+    /**
+     * Meal History (Requirement 23).
+     */
+    public function history(Request $request): View
+    {
+        $user = Auth::user();
+
+        $query = Meal::where('user_id', $user->id)
+            ->with(['recipe', 'items.foodItem', 'items.unit'])
+            ->orderBy('eaten_at', 'desc');
+
+        if ($request->filled('recipe_id')) {
+            $query->where('recipe_id', $request->input('recipe_id'));
+        }
+
+        if ($request->filled('meal_type')) {
+            $query->where('meal_type', $request->input('meal_type'));
+        }
+
+        if ($request->filled('date')) {
+            $query->whereDate('eaten_at', $request->input('date'));
+        }
+
+        $meals = $query->paginate(15)->withQueryString();
+        $recipes = Recipe::where('user_id', $user->id)->orderBy('title')->get();
+
+        return view('meals.history', compact('meals', 'recipes'));
+    }
+}
