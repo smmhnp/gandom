@@ -36,13 +36,7 @@ class AuthController extends Controller
 
     public function demoLogin(): RedirectResponse
     {
-        $demoUser = User::firstOrCreate(
-            ['email' => 'demo@kitchen.test'],
-            [
-                'name' => 'Chef Alice',
-                'password' => Hash::make('password'),
-            ]
-        );
+        $demoUser = User::findOrCreateDemoUser();
 
         Auth::login($demoUser);
         request()->session()->regenerate();

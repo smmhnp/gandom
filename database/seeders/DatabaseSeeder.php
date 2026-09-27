@@ -14,13 +14,7 @@ class DatabaseSeeder extends Seeder
     public function run(): void
     {
         // 1. Ensure Chef Alice user exists
-        $user = User::firstOrCreate(
-            ['email' => 'demo@kitchen.test'],
-            [
-                'name' => 'Chef Alice',
-                'password' => Hash::make('password'),
-            ]
-        );
+        $user = User::findOrCreateDemoUser();
 
         // 2. Seed Foods, Units, and Categories
         $this->call(FoodDatabaseSeeder::class);

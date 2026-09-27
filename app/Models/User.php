@@ -31,6 +31,52 @@ class User extends Authenticatable
         ];
     }
 
+    public function getNameAttribute($value): string
+    {
+        if (!empty($value)) {
+            return $value;
+        }
+        if (isset($this->attributes['first_name'])) {
+            return trim(($this->attributes['first_name'] ?? '') . ' ' . ($this->attributes['last_name'] ?? ''));
+        }
+        if (isset($this->attributes['username'])) {
+            return $this->attributes['username'];
+        }
+        if (isset($this->attributes['email'])) {
+            return explode('@', $this->attributes['email'])[0];
+        }
+        return 'Chef Alice';
+    }
+
+    public static function findOrCreateDemoUser(): self
+    {
+        if (\Illuminate\Support\Facades\Schema::hasTable('users') && !\Illuminate\Support\Facades\Schema::hasColumn('users', 'name')) {
+            try {
+                \Illuminate\Support\Facades\Schema::table('users', function ($table) {
+                    $table->string('name')->nullable();
+                });
+            } catch (\Throwable) {
+                // Table might be locked or column added concurrently
+            }
+        }
+
+        $existing = static::where('email', 'demo@kitchen.test')->first();
+        if ($existing) {
+            return $existing;
+        }
+
+        $data = [
+            'email' => 'demo@kitchen.test',
+            'password' => \Illuminate\Support\Facades\Hash::make('password'),
+        ];
+
+        if (\Illuminate\Support\Facades\Schema::hasColumn('users', 'name')) {
+            $data['name'] = 'Chef Alice';
+        }
+
+        return static::create($data);
+    }
+
     public function inventoryItems(): HasMany
     {
         return $this->hasMany(InventoryItem::class);

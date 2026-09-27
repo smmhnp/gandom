@@ -18,13 +18,7 @@ class UserAndInventorySeeder extends Seeder
 {
     public function run(): void
     {
-        $user = User::firstOrCreate(
-            ['email' => 'demo@kitchen.test'],
-            [
-                'name' => 'Chef Alice',
-                'password' => Hash::make('password'),
-            ]
-        );
+        $user = User::findOrCreateDemoUser();
 
         $foodMap = FoodItem::all()->keyBy('slug');
         $unitMap = Unit::all()->keyBy('symbol');
