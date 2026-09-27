@@ -1,0 +1,37 @@
+#services:
+#  ahdehosseini:
+#    image: ${IMAGE_LATEST}
+#    container_name: ahdehosseini
+#    restart: unless-stopped
+#    ports:
+#      - "81:80"
+#    working_dir: /var/www
+#    networks:
+#      - infra-network
+#
+#networks:
+#  infra-network:
+#    external: true
+#    name: infra-network
+
+
+services:
+  app:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    image: ahdehosseini-api:latest
+    container_name: ahdehosseini-api
+    expose:
+      - "80"
+    volumes:
+      - ./:/var/www
+    working_dir: /var/www
+    restart: always
+    networks:
+      - infra-network
+
+networks:
+  infra-network:
+    external: true
+    name: infra-network
