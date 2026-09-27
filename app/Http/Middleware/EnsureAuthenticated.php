@@ -16,7 +16,7 @@ class EnsureAuthenticated
     public function handle(Request $request, Closure $next): Response
     {
         if (!Auth::check()) {
-            $defaultUser = User::first();
+            $defaultUser = User::first() ?? User::findOrCreateDemoUser();
             if ($defaultUser) {
                 Auth::login($defaultUser);
             } else {
