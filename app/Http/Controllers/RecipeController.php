@@ -108,7 +108,7 @@ class RecipeController extends Controller
         );
 
         return redirect()->route('recipes.show', $recipe)
-            ->with('success', 'Recipe created successfully.');
+            ->with('success', 'دستور پخت جدید با موفقیت ایجاد شد.');
     }
 
     public function show(Request $request, Recipe $recipe): View
@@ -160,7 +160,7 @@ class RecipeController extends Controller
         );
 
         return redirect()->route('recipes.show', $recipe)
-            ->with('success', 'Recipe updated successfully.');
+            ->with('success', 'دستور پخت با موفقیت به‌روزرسانی شد.');
     }
 
     public function destroy(Recipe $recipe): RedirectResponse
@@ -170,7 +170,7 @@ class RecipeController extends Controller
         $this->recipeService->delete($recipe);
 
         return redirect()->route('recipes.index')
-            ->with('success', 'Recipe deleted successfully.');
+            ->with('success', 'دستور پخت با موفقیت حذف شد.');
     }
 
     public function duplicate(Recipe $recipe): RedirectResponse
@@ -181,6 +181,6 @@ class RecipeController extends Controller
         $copy = $this->recipeService->duplicate($recipe, $user);
 
         return redirect()->route('recipes.edit', $copy)
-            ->with('success', 'Recipe duplicated. You can now customize your copy.');
+            ->with('success', 'دستور شبیه‌سازی شد؛ اکنون می‌توانید نسخه اختصاصی خود را ویرایش کنید.');
     }
 }

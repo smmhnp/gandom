@@ -71,11 +71,11 @@ class InventoryController extends Controller
                 minQuantity: $request->filled('minimum_quantity') ? (float)$request->input('minimum_quantity') : 0.0,
                 expirationDate: $request->input('expiration_date'),
                 notes: $request->input('notes'),
-                reason: 'Added to inventory'
+                reason: 'افزودن به موجودی انبار'
             );
 
             return redirect()->route('inventory.index')
-                ->with('success', 'Ingredient added successfully.');
+                ->with('success', 'ماده غذایی با موفقیت به انبار اضافه شد.');
         } catch (Exception $e) {
             return back()->withInput()->with('error', $e->getMessage());
         }
@@ -103,11 +103,11 @@ class InventoryController extends Controller
                 minQuantity: $request->filled('minimum_quantity') ? (float)$request->input('minimum_quantity') : 0.0,
                 expirationDate: $request->input('expiration_date'),
                 notes: $request->input('notes'),
-                reason: 'Updated item settings'
+                reason: 'ویرایش مشخصات کالا'
             );
 
             return redirect()->route('inventory.index')
-                ->with('success', 'Inventory updated successfully.');
+                ->with('success', 'موجودی انبار با موفقیت به‌روزرسانی شد.');
         } catch (Exception $e) {
             return back()->withInput()->with('error', $e->getMessage());
         }
@@ -117,11 +117,11 @@ class InventoryController extends Controller
     {
         Gate::authorize('delete', $inventory);
 
-        $foodName = $inventory->foodItem?->name ?? 'Item';
-        $this->inventoryService->delete($inventory, 'Removed from kitchen inventory');
+        $foodName = $inventory->foodItem?->name ?? 'کالا';
+        $this->inventoryService->delete($inventory, 'حذف از انبار آشپزخانه');
 
         return redirect()->route('inventory.index')
-            ->with('success', "{$foodName} removed from inventory.");
+            ->with('success', "«{$foodName}» با موفقیت از انبار حذف شد.");
     }
 
     public function adjust(AdjustInventoryQuantityRequest $request, InventoryItem $inventory): RedirectResponse
@@ -131,15 +131,15 @@ class InventoryController extends Controller
         $action = $request->input('action');
         $amount = (float)$request->input('amount');
         $unitId = $request->filled('unit_id') ? (int)$request->input('unit_id') : null;
-        $reason = $request->input('reason', $action === 'increase' ? 'Quick restock' : 'Quick deduction');
+        $reason = $request->input('reason', $action === 'increase' ? 'افزایش سریع موجودی' : 'کاهش سریع موجودی');
 
         try {
             if ($action === 'increase') {
                 $this->inventoryService->increaseQuantity($inventory, $amount, $unitId, $reason);
-                $msg = 'Quantity increased successfully.';
+                $msg = 'موجودی با موفقیت افزایش یافت.';
             } else {
                 $this->inventoryService->decreaseQuantity($inventory, $amount, $unitId, $reason);
-                $msg = 'Quantity decreased successfully.';
+                $msg = 'موجودی با موفقیت کاهش یافت.';
             }
 
             return back()->with('success', $msg);

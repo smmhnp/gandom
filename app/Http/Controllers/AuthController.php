@@ -26,11 +26,11 @@ class AuthController extends Controller
         if (Auth::attempt($credentials, $request->boolean('remember'))) {
             $request->session()->regenerate();
             return redirect()->intended('/dashboard')
-                ->with('success', 'Welcome back, ' . Auth::user()->name . '!');
+                ->with('success', 'خوش آمدید، ' . Auth::user()->name . ' عزیز!');
         }
 
         return back()->withErrors([
-            'email' => 'The provided credentials do not match our records.',
+            'email' => 'اطلاعات کاربری وارد شده با سوابق ما همخوانی ندارد.',
         ])->onlyInput('email');
     }
 
@@ -42,7 +42,7 @@ class AuthController extends Controller
         request()->session()->regenerate();
 
         return redirect()->to('/dashboard')
-            ->with('success', 'Logged in as Demo Chef (' . $demoUser->name . '). Enjoy cooking!');
+            ->with('success', 'ورود با حساب سرآشپز دمو (' . $demoUser->name . ') با موفقیت انجام شد!');
     }
 
     public function showRegister(): View
@@ -68,7 +68,7 @@ class AuthController extends Controller
         $request->session()->regenerate();
 
         return redirect()->route('dashboard')
-            ->with('success', 'Account created successfully! Welcome to your Smart Kitchen.');
+            ->with('success', 'حساب کاربری با موفقیت ایجاد شد! به آشپزخانه هوشمند خود خوش آمدید.');
     }
 
     public function logout(Request $request): RedirectResponse
@@ -78,6 +78,6 @@ class AuthController extends Controller
         $request->session()->regenerateToken();
 
         return redirect()->route('login')
-            ->with('info', 'You have been logged out.');
+            ->with('info', 'با موفقیت از حساب کاربری خارج شدید.');
     }
 }

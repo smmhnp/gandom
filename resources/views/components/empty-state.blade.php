@@ -1,6 +1,6 @@
 @props([
-    'title' => 'No items found',
-    'description' => 'Get started by creating your first entry.',
+    'title' => 'موردی یافت نشد',
+    'description' => 'برای شروع اولین مورد را اضافه کنید.',
     'icon' => 'folder-open',
     'action' => null,
 ])

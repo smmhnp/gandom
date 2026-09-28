@@ -1,14 +1,14 @@
-<x-layout title="Create Recipe">
+<x-layout title="ایجاد دستور پخت جدید">
     <div class="max-w-4xl mx-auto">
         <div class="mb-6 flex items-center justify-between">
             <div>
                 <a href="{{ route('recipes.index') }}" class="text-xs font-bold text-slate-500 hover:text-emerald-600 flex items-center mb-1">
-                    <svg class="w-4 h-4 mr-1" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7" />
+                    <svg class="w-4 h-4 ml-1" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7" />
                     </svg>
-                    Back to Recipes
+                    بازگشت به فهرست دستورها
                 </a>
-                <h1 class="text-2xl font-black text-slate-900 tracking-tight">Create New Recipe</h1>
+                <h1 class="text-2xl font-black text-slate-900 tracking-tight">ایجاد دستور پخت جدید</h1>
             </div>
         </div>
 
@@ -18,32 +18,32 @@
             <!-- Section 1: Basic Recipe Details -->
             <div class="bg-white rounded-3xl border border-slate-200/80 shadow-xs p-6 sm:p-8 space-y-5">
                 <h2 class="text-base font-bold text-slate-900 border-b border-slate-100 pb-3 flex items-center gap-2">
-                    <span>1. Basic Recipe Information</span>
-                    <span class="text-xs font-normal text-slate-400">Title, timing, and servings</span>
+                    <span>۱. اطلاعات پایه دستور</span>
+                    <span class="text-xs font-normal text-slate-400">عنوان، زمان‌بندی و تعداد پیش‌فرض نفرات</span>
                 </h2>
 
                 <div>
                     <label for="title" class="block text-xs font-bold text-slate-700 uppercase tracking-wider mb-2">
-                        Recipe Title <span class="text-rose-500">*</span>
+                        عنوان دستور پخت <span class="text-rose-500">*</span>
                     </label>
                     <input type="text" id="title" name="title" required value="{{ old('title') }}" 
-                           placeholder="e.g. Saffron Chicken Rice, Pasta Bolognese, Vegetable Frittata"
+                           placeholder="مثلاً: زرشک پلو با مرغ، قرمه سبزی، پاستا آلفردو"
                            class="w-full px-4 py-2.5 rounded-xl border border-slate-200 text-sm focus:outline-none focus:ring-2 focus:ring-emerald-500">
                 </div>
 
                 <div>
                     <label for="description" class="block text-xs font-bold text-slate-700 uppercase tracking-wider mb-2">
-                        Short Description
+                        توضیحات کوتاه
                     </label>
                     <textarea id="description" name="description" rows="2" 
-                              placeholder="Brief description of the dish, flavor profile, or occasion..."
+                              placeholder="توضیح کوتاه درباره طعم، مناسبت یا ویژگی‌های این غذا..."
                               class="w-full px-4 py-2.5 rounded-xl border border-slate-200 text-sm focus:outline-none focus:ring-2 focus:ring-emerald-500">{{ old('description') }}</textarea>
                 </div>
 
                 <div class="grid grid-cols-2 sm:grid-cols-4 gap-4">
                     <div>
                         <label for="servings" class="block text-xs font-bold text-slate-700 uppercase tracking-wider mb-2">
-                            Base Servings <span class="text-rose-500">*</span>
+                            تعداد نفرات پایه <span class="text-rose-500">*</span>
                         </label>
                         <input type="number" min="1" max="100" id="servings" name="servings" required value="{{ old('servings', 4) }}"
                                class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 text-sm focus:outline-none focus:ring-2 focus:ring-emerald-500">
@@ -51,7 +51,7 @@
 
                     <div>
                         <label for="preparation_time" class="block text-xs font-bold text-slate-700 uppercase tracking-wider mb-2">
-                            Prep (Mins) <span class="text-rose-500">*</span>
+                            زمان آماده‌سازی (دقیقه) <span class="text-rose-500">*</span>
                         </label>
                         <input type="number" min="0" id="preparation_time" name="preparation_time" required value="{{ old('preparation_time', 15) }}"
                                class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 text-sm focus:outline-none focus:ring-2 focus:ring-emerald-500">
@@ -59,7 +59,7 @@
 
                     <div>
                         <label for="cooking_time" class="block text-xs font-bold text-slate-700 uppercase tracking-wider mb-2">
-                            Cook (Mins) <span class="text-rose-500">*</span>
+                            زمان پخت (دقیقه) <span class="text-rose-500">*</span>
                         </label>
                         <input type="number" min="0" id="cooking_time" name="cooking_time" required value="{{ old('cooking_time', 30) }}"
                                class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 text-sm focus:outline-none focus:ring-2 focus:ring-emerald-500">
@@ -67,31 +67,31 @@
 
                     <div>
                         <label for="difficulty" class="block text-xs font-bold text-slate-700 uppercase tracking-wider mb-2">
-                            Difficulty <span class="text-rose-500">*</span>
+                            درجه سختی <span class="text-rose-500">*</span>
                         </label>
                         <select id="difficulty" name="difficulty" required 
                                 class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 text-sm focus:outline-none focus:ring-2 focus:ring-emerald-500 bg-white">
-                            <option value="easy" {{ old('difficulty') === 'easy' ? 'selected' : '' }}>Easy</option>
-                            <option value="medium" {{ old('difficulty', 'medium') === 'medium' ? 'selected' : '' }}>Medium</option>
-                            <option value="hard" {{ old('difficulty') === 'hard' ? 'selected' : '' }}>Hard</option>
+                            <option value="easy" {{ old('difficulty') === 'easy' ? 'selected' : '' }}>ساده</option>
+                            <option value="medium" {{ old('difficulty', 'medium') === 'medium' ? 'selected' : '' }}>متوسط</option>
+                            <option value="hard" {{ old('difficulty') === 'hard' ? 'selected' : '' }}>سخت</option>
                         </select>
                     </div>
                 </div>
             </div>
 
-            <!-- Section 2: Recipe Ingredients (Requirement 11 & 52) -->
+            <!-- Section 2: Recipe Ingredients -->
             <div class="bg-white rounded-3xl border border-slate-200/80 shadow-xs p-6 sm:p-8 space-y-4">
                 <div class="flex items-center justify-between border-b border-slate-100 pb-3">
                     <div>
-                        <h2 class="text-base font-bold text-slate-900">2. Ingredients</h2>
-                        <p class="text-xs text-slate-400">Select items from food database with base quantities.</p>
+                        <h2 class="text-base font-bold text-slate-900">۲. مواد اولیه</h2>
+                        <p class="text-xs text-slate-400">اقلام مورد نیاز و مقدار لازم را مشخص کنید.</p>
                     </div>
                     <button type="button" id="add_ingredient_btn" 
                             class="px-3 py-1.5 rounded-xl bg-emerald-50 text-emerald-700 border border-emerald-200 text-xs font-bold hover:bg-emerald-100 transition-colors flex items-center">
-                        <svg class="w-4 h-4 mr-1" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <svg class="w-4 h-4 ml-1" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4" />
                         </svg>
-                        Add Ingredient
+                        افزودن ماده اولیه
                     </button>
                 </div>
 
@@ -100,19 +100,19 @@
                 </div>
             </div>
 
-            <!-- Section 3: Cooking Steps (Requirement 13) -->
+            <!-- Section 3: Cooking Steps -->
             <div class="bg-white rounded-3xl border border-slate-200/80 shadow-xs p-6 sm:p-8 space-y-4">
                 <div class="flex items-center justify-between border-b border-slate-100 pb-3">
                     <div>
-                        <h2 class="text-base font-bold text-slate-900">3. Cooking Steps</h2>
-                        <p class="text-xs text-slate-400">Ordered preparation & cooking instructions.</p>
+                        <h2 class="text-base font-bold text-slate-900">۳. مراحل آماده‌سازی و طبخ</h2>
+                        <p class="text-xs text-slate-400">مراحل را به ترتیب اضافه کنید.</p>
                     </div>
                     <button type="button" id="add_step_btn" 
                             class="px-3 py-1.5 rounded-xl bg-slate-100 text-slate-700 border border-slate-200 text-xs font-bold hover:bg-slate-200 transition-colors flex items-center">
-                        <svg class="w-4 h-4 mr-1" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <svg class="w-4 h-4 ml-1" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4" />
                         </svg>
-                        Add Step
+                        افزودن مرحله
                     </button>
                 </div>
 
@@ -122,9 +122,9 @@
             </div>
 
             <!-- Submit -->
-            <div class="flex items-center justify-end space-x-3">
-                <x-button variant="secondary" size="lg" href="{{ route('recipes.index') }}">Cancel</x-button>
-                <x-button type="submit" variant="primary" size="lg">Save Recipe</x-button>
+            <div class="flex items-center justify-end space-x-3 space-x-reverse">
+                <x-button variant="secondary" size="lg" href="{{ route('recipes.index') }}">انصراف</x-button>
+                <x-button type="submit" variant="primary" size="lg">ذخیره دستور پخت</x-button>
             </div>
 
         </form>
@@ -137,10 +137,10 @@
                 return [
                     'id' => $f->id,
                     'name' => $f->name,
-                    'category' => $f->category ? $f->category->name : '',
+                    'category' => $f->category ? ($f->category->persian_name ?? $f->category->name) : '',
                     'default_unit_id' => $f->default_unit_id,
                     'allowed_units' => $f->allowedUnits->map(function ($u) {
-                        return ['id' => $u->id, 'symbol' => $u->symbol, 'name' => $u->name];
+                        return ['id' => $u->id, 'symbol' => $u->symbol, 'name' => $u->persian_name ?? $u->name];
                     })->values()->all(),
                 ];
             })->values()->all()) !!};
@@ -156,7 +156,7 @@
                 row.className = 'ingredient-row p-4 rounded-2xl bg-slate-50 border border-slate-200/80 flex flex-col md:flex-row items-start md:items-center gap-3';
                 row.dataset.index = index;
 
-                let foodOptions = '<option value="">-- Select Ingredient --</option>';
+                let foodOptions = '<option value="">-- انتخاب ماده غذایی --</option>';
                 availableFoods.forEach(f => {
                     const sel = (initial.food_item_id == f.id) ? 'selected' : '';
                     foodOptions += `<option value="${f.id}" ${sel}>${f.name} (${f.category})</option>`;
@@ -171,27 +171,27 @@
 
                     <div class="w-full md:w-28 flex items-center">
                         <input type="number" step="any" min="0.0001" name="ingredients[${index}][quantity]" required 
-                               value="${initial.quantity || ''}" placeholder="Qty" 
+                               value="${initial.quantity || ''}" placeholder="مقدار" 
                                class="w-full px-3 py-2 rounded-xl border border-slate-200 text-xs focus:ring-2 focus:ring-emerald-500 bg-white">
                     </div>
 
                     <div class="w-full md:w-36">
                         <select name="ingredients[${index}][unit_id]" required class="unit-select w-full px-3 py-2 rounded-xl border border-slate-200 text-xs focus:ring-2 focus:ring-emerald-500 bg-white">
-                            <option value="">Unit</option>
+                            <option value="">واحد</option>
                         </select>
                     </div>
 
                     <div class="flex-1 w-full md:w-auto">
-                        <input type="text" name="ingredients[${index}][notes]" value="${initial.notes || ''}" placeholder="Notes (e.g. diced, chopped)"
+                        <input type="text" name="ingredients[${index}][notes]" value="${initial.notes || ''}" placeholder="توضیحات (مثلاً نگینی خرد شده)"
                                class="w-full px-3 py-2 rounded-xl border border-slate-200 text-xs focus:ring-2 focus:ring-emerald-500 bg-white">
                     </div>
 
-                    <div class="flex items-center space-x-2 shrink-0">
-                        <label class="flex items-center space-x-1.5 text-xs text-slate-600 cursor-pointer">
+                    <div class="flex items-center space-x-2 space-x-reverse shrink-0">
+                        <label class="flex items-center space-x-1.5 space-x-reverse text-xs text-slate-600 cursor-pointer">
                             <input type="checkbox" name="ingredients[${index}][is_optional]" value="1" ${initial.is_optional ? 'checked' : ''} class="rounded border-slate-300 text-emerald-600 focus:ring-emerald-500">
-                            <span class="text-[11px] font-semibold">Optional</span>
+                            <span class="text-[11px] font-semibold">اختیاری</span>
                         </label>
-                        <button type="button" class="remove-btn p-1.5 text-slate-400 hover:text-rose-600 rounded-lg hover:bg-rose-50" title="Remove">
+                        <button type="button" class="remove-btn p-1.5 text-slate-400 hover:text-rose-600 rounded-lg hover:bg-rose-50" title="حذف">
                             <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                                 <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16" />
                             </svg>
@@ -208,7 +208,7 @@
                 function updateUnits() {
                     const foodId = foodSelect.value;
                     const food = availableFoods.find(f => f.id == foodId);
-                    unitSelect.innerHTML = '<option value="">Unit</option>';
+                    unitSelect.innerHTML = '<option value="">واحد</option>';
                     if (food) {
                         food.allowed_units.forEach(u => {
                             const opt = document.createElement('option');
@@ -240,8 +240,8 @@
 
                 row.innerHTML = `
                     <div class="flex items-center justify-between">
-                        <span class="step-num text-xs font-black uppercase text-slate-500 tracking-wider">Step ${container.children.length + 1}</span>
-                        <button type="button" class="remove-btn p-1 text-slate-400 hover:text-rose-600 rounded" title="Remove step">
+                        <span class="step-num text-xs font-black uppercase text-slate-500 tracking-wider">مرحله ${container.children.length + 1}</span>
+                        <button type="button" class="remove-btn p-1 text-slate-400 hover:text-rose-600 rounded" title="حذف مرحله">
                             <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                                 <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12" />
                             </svg>
@@ -249,17 +249,17 @@
                     </div>
 
                     <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
-                        <input type="text" name="steps[${index}][title]" value="${initial.title || ''}" placeholder="Step title (e.g. Sauté aromatics)"
+                        <input type="text" name="steps[${index}][title]" value="${initial.title || ''}" placeholder="عنوان مرحله (مثلاً تفت دادن پیاز و ادویه)"
                                class="w-full px-3 py-2 rounded-xl border border-slate-200 text-xs focus:ring-2 focus:ring-emerald-500 bg-white">
                         
-                        <input type="number" min="0" name="steps[${index}][duration_minutes]" value="${initial.duration_minutes || ''}" placeholder="Duration (mins)"
+                        <input type="number" min="0" name="steps[${index}][duration_minutes]" value="${initial.duration_minutes || ''}" placeholder="مدت زمان (دقیقه)"
                                class="w-full px-3 py-2 rounded-xl border border-slate-200 text-xs focus:ring-2 focus:ring-emerald-500 bg-white">
                         
-                        <input type="text" name="steps[${index}][temperature]" value="${initial.temperature || ''}" placeholder="Temp/Heat (e.g. 180°C or Med)"
+                        <input type="text" name="steps[${index}][temperature]" value="${initial.temperature || ''}" placeholder="دما یا حرارت (مثلاً ۱۸۰ درجه سانتی‌گراد یا شعله ملایم)"
                                class="w-full px-3 py-2 rounded-xl border border-slate-200 text-xs focus:ring-2 focus:ring-emerald-500 bg-white">
                     </div>
 
-                    <textarea name="steps[${index}][description]" required rows="2" placeholder="Step instructions & technique..."
+                    <textarea name="steps[${index}][description]" required rows="2" placeholder="توضیحات و دستورالعمل این مرحله..."
                               class="w-full px-3 py-2 rounded-xl border border-slate-200 text-xs focus:ring-2 focus:ring-emerald-500 bg-white">${initial.description || ''}</textarea>
                 `;
 
@@ -274,7 +274,7 @@
             function renumberSteps() {
                 const steps = document.querySelectorAll('.step-row');
                 steps.forEach((st, idx) => {
-                    st.querySelector('.step-num').textContent = `Step ${idx + 1}`;
+                    st.querySelector('.step-num').textContent = `مرحله ${idx + 1}`;
                 });
             }
 

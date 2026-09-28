@@ -49,4 +49,23 @@ class Unit extends Model
     {
         return $this->type === $other->type;
     }
+
+    public function getPersianNameAttribute(): string
+    {
+        return match ($this->symbol) {
+            'g' => 'گرم',
+            'kg' => 'کیلوگرم',
+            'mg' => 'میلی‌گرم',
+            'ml' => 'میلی‌لیتر',
+            'l' => 'لیتر',
+            'piece' => 'عدد',
+            'pack' => 'بسته',
+            'can' => 'قوطی',
+            'bottle' => 'بطری',
+            'box' => 'جعبه',
+            'bunch' => 'دسته',
+            'dozen' => 'دست (دوجین)',
+            default => $this->name,
+        };
+    }
 }

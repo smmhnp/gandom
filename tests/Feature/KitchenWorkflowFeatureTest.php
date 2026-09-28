@@ -35,9 +35,9 @@ class KitchenWorkflowFeatureTest extends TestCase
         $response = $this->actingAs($this->user)->get('/dashboard');
 
         $response->assertStatus(200);
-        $response->assertSee('Kitchen Overview');
-        $response->assertSee('Can Cook');
-        $response->assertSee('Suggestions');
+        $response->assertSee('نمای کلی آشپزخانه');
+        $response->assertSee('آماده پخت');
+        $response->assertSee('پیشنهاد');
     }
 
     public function test_inventory_crud_and_adjust(): void
@@ -113,8 +113,7 @@ class KitchenWorkflowFeatureTest extends TestCase
         // 1. View Confirmation screen
         $res = $this->actingAs($this->user)->get("/recipes/{$recipe->id}/cook?servings=2");
         $res->assertStatus(200);
-        $res->assertSee('Confirm');
-        $res->assertSee('Cook Meal');
+        $res->assertSee('تایید پخت');
 
         // 2. Cook and deduct
         $consumeRes = $this->actingAs($this->user)->post("/recipes/{$recipe->id}/cook", [

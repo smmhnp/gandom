@@ -38,4 +38,23 @@ class FoodCategory extends Model
     {
         return $query->whereNull('parent_id');
     }
+
+    public function getPersianNameAttribute(): string
+    {
+        return match ($this->slug) {
+            'vegetables' => 'سبزیجات و صیفی‌جات',
+            'fruits' => 'میوه‌ها',
+            'meat-poultry' => 'گوشت و مرغ',
+            'seafood' => 'آبزیان و ماهی',
+            'dairy-eggs' => 'لبنیات و تخم‌مرغ',
+            'grains-pasta' => 'غلات، برنج و پاستا',
+            'legumes-beans' => 'حبوبات',
+            'oils-fats' => 'روغن‌ها و چربی‌ها',
+            'spices-seasonings' => 'ادویه‌جات و چاشنی‌ها',
+            'baking-pantry' => 'آرد و اقلام قنادی',
+            'nuts-seeds' => 'آجیل و خشکبار',
+            'herbs' => 'سبزیجات معطر',
+            default => $this->name,
+        };
+    }
 }

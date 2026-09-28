@@ -88,7 +88,7 @@ class MealPlannerController extends Controller
             );
 
             return redirect()->route('meals.history')
-                ->with('success', "Meal #{$meal->id} ({$recipe->title}) confirmed! Kitchen inventory has been automatically updated.");
+                ->with('success', "پخت وعده غذایی ({$recipe->title}) با موفقیت ثبت شد و مقادیر از موجودی انبار کسر گردید.");
         } catch (InsufficientInventoryException $e) {
             return back()->withInput()->with('insufficient_error', [
                 'message' => $e->getMessage(),

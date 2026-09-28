@@ -24,19 +24,19 @@ class UserAndInventorySeeder extends Seeder
         $unitMap = Unit::all()->keyBy('symbol');
 
         $startingInventory = [
-            ['slug' => 'rice', 'qty' => 2.0, 'unit' => 'kg', 'min' => 1.0, 'exp' => null, 'notes' => 'Pantry jar'],
-            ['slug' => 'chicken', 'qty' => 1200.0, 'unit' => 'g', 'min' => 400.0, 'exp' => Carbon::now()->addDays(5)->toDateString(), 'notes' => 'Fresh fridge'],
-            ['slug' => 'onion', 'qty' => 8.0, 'unit' => 'piece', 'min' => 3.0, 'exp' => null, 'notes' => 'Pantry basket'],
+            ['slug' => 'rice', 'qty' => 2.0, 'unit' => 'kg', 'min' => 1.0, 'exp' => null, 'notes' => 'شیشه برنج انبار'],
+            ['slug' => 'chicken', 'qty' => 1200.0, 'unit' => 'g', 'min' => 400.0, 'exp' => Carbon::now()->addDays(5)->toDateString(), 'notes' => 'تازه در یخچال'],
+            ['slug' => 'onion', 'qty' => 8.0, 'unit' => 'piece', 'min' => 3.0, 'exp' => null, 'notes' => 'سبد انبار'],
             ['slug' => 'potato', 'qty' => 3.0, 'unit' => 'kg', 'min' => 1.0, 'exp' => null, 'notes' => null],
             ['slug' => 'tomato', 'qty' => 1.5, 'unit' => 'kg', 'min' => 0.5, 'exp' => Carbon::now()->addDays(4)->toDateString(), 'notes' => null],
-            ['slug' => 'egg', 'qty' => 12.0, 'unit' => 'piece', 'min' => 4.0, 'exp' => Carbon::now()->addDays(12)->toDateString(), 'notes' => 'Farm fresh crate'],
+            ['slug' => 'egg', 'qty' => 12.0, 'unit' => 'piece', 'min' => 4.0, 'exp' => Carbon::now()->addDays(12)->toDateString(), 'notes' => 'تخم‌مرغ محلی تازه'],
             ['slug' => 'butter', 'qty' => 250.0, 'unit' => 'g', 'min' => 50.0, 'exp' => Carbon::now()->addDays(20)->toDateString(), 'notes' => null],
-            ['slug' => 'saffron', 'qty' => 2.0, 'unit' => 'g', 'min' => 0.5, 'exp' => null, 'notes' => 'Persian Sargol saffron'],
+            ['slug' => 'saffron', 'qty' => 2.0, 'unit' => 'g', 'min' => 0.5, 'exp' => null, 'notes' => 'زعفران سرگل قائنات'],
             ['slug' => 'salt', 'qty' => 750.0, 'unit' => 'g', 'min' => 200.0, 'exp' => null, 'notes' => null],
             ['slug' => 'black-pepper', 'qty' => 50.0, 'unit' => 'g', 'min' => 10.0, 'exp' => null, 'notes' => null],
             ['slug' => 'turmeric', 'qty' => 80.0, 'unit' => 'g', 'min' => 20.0, 'exp' => null, 'notes' => null],
             ['slug' => 'vegetable-oil', 'qty' => 900.0, 'unit' => 'ml', 'min' => 250.0, 'exp' => null, 'notes' => null],
-            ['slug' => 'olive-oil', 'qty' => 500.0, 'unit' => 'ml', 'min' => 150.0, 'exp' => null, 'notes' => 'Extra virgin'],
+            ['slug' => 'olive-oil', 'qty' => 500.0, 'unit' => 'ml', 'min' => 150.0, 'exp' => null, 'notes' => 'روغن زیتون فرابکر'],
             ['slug' => 'beef', 'qty' => 700.0, 'unit' => 'g', 'min' => 300.0, 'exp' => Carbon::now()->addDays(4)->toDateString(), 'notes' => null],
             ['slug' => 'kidney-beans', 'qty' => 400.0, 'unit' => 'g', 'min' => 100.0, 'exp' => null, 'notes' => null],
             ['slug' => 'dried-herbs', 'qty' => 120.0, 'unit' => 'g', 'min' => 50.0, 'exp' => null, 'notes' => null],
@@ -52,9 +52,9 @@ class UserAndInventorySeeder extends Seeder
             ['slug' => 'flour', 'qty' => 1.5, 'unit' => 'kg', 'min' => 0.5, 'exp' => null, 'notes' => null],
             ['slug' => 'mozzarella-cheese', 'qty' => 300.0, 'unit' => 'g', 'min' => 100.0, 'exp' => Carbon::now()->addDays(7)->toDateString(), 'notes' => null],
             // Low Stock example:
-            ['slug' => 'garlic', 'qty' => 2.0, 'unit' => 'piece', 'min' => 5.0, 'exp' => null, 'notes' => 'Need to buy more garlic'],
+            ['slug' => 'garlic', 'qty' => 2.0, 'unit' => 'piece', 'min' => 5.0, 'exp' => null, 'notes' => 'نیاز به خرید سیر بیشتر'],
             // Expiring Soon example (expires in 2 days):
-            ['slug' => 'milk', 'qty' => 1.0, 'unit' => 'l', 'min' => 0.5, 'exp' => Carbon::now()->addDays(2)->toDateString(), 'notes' => 'Expiring soon, use for oatmeal!'],
+            ['slug' => 'milk', 'qty' => 1.0, 'unit' => 'l', 'min' => 0.5, 'exp' => Carbon::now()->addDays(2)->toDateString(), 'notes' => 'نزدیک به انقضا، مناسب برای پخت اوتمیل!'],
         ];
 
         foreach ($startingInventory as $row) {
@@ -89,20 +89,27 @@ class UserAndInventorySeeder extends Seeder
                 'new_quantity' => $row['qty'],
                 'unit_id' => $unit->id,
                 'operation' => 'manual_add',
-                'reason' => 'Initial pantry stock',
+                'reason' => 'شارژ اولیه موجودی انبار',
             ]);
         }
 
-        // Seed 1 recent meal (Classic Persian Omelette eaten today, 3 hours ago)
-        $omelette = Recipe::where('user_id', $user->id)->where('title', 'Classic Persian Omelette')->first();
+        // Seed 1 recent meal (املت سنتی گوجه‌فرنگی eaten today, 3 hours ago)
+        $omelette = Recipe::where('user_id', $user->id)
+            ->where(function ($q) {
+                $q->where('title', 'املت سنتی گوجه‌فرنگی')
+                  ->orWhere('title', 'Classic Persian Omelette');
+            })
+            ->first();
+
         if ($omelette) {
             $meal = Meal::create([
                 'user_id' => $user->id,
                 'recipe_id' => $omelette->id,
+                'recipe_name_snapshot' => $omelette->title,
                 'servings' => 2,
                 'meal_type' => 'breakfast',
                 'eaten_at' => Carbon::now()->subHours(3),
-                'notes' => 'Breakfast before work',
+                'notes' => 'صبحانه لذیذ قبل از کار',
             ]);
 
             $eggFood = $foodMap->get('egg');

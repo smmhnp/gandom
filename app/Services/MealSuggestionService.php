@@ -128,17 +128,17 @@ class MealSuggestionService
         if ($hoursAgo < 24) {
             return [
                 'penalty' => 50,
-                'reason' => 'Consumed in the last 24 hours',
+                'reason' => 'مصرف‌شده در ۲۴ ساعت گذشته',
             ];
         } elseif ($hoursAgo < 72) {
             return [
                 'penalty' => 30,
-                'reason' => 'Consumed in the last 3 days',
+                'reason' => 'مصرف‌شده در ۳ روز گذشته',
             ];
         } elseif ($hoursAgo < 168) { // 7 days
             return [
                 'penalty' => 15,
-                'reason' => 'Consumed in the last week',
+                'reason' => 'مصرف‌شده در یک هفته گذشته',
             ];
         }
 

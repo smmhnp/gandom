@@ -1,0 +1,8 @@
+{
+    "The :attribute field is required.": "تکمیل فیلد :attribute الزامی است.",
+    "The :attribute must be a number.": "فیلد :attribute باید یک عدد باشد.",
+    "The :attribute must be at least :min.": "فیلد :attribute باید حداقل :min باشد.",
+    "The :attribute field must be a valid email address.": "فیلد :attribute باید یک نشانی ایمیل معتبر باشد.",
+    "The :attribute confirmation does not match.": "تکرار :attribute با اصل آن مطابقت ندارد.",
+    "The selected :attribute is invalid.": ":attribute انتخاب‌شده نامعتبر است."
+}
