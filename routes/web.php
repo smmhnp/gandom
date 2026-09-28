@@ -26,7 +26,7 @@ Route::post('/logout', [AuthController::class, 'logout'])->name('logout');
 // Authenticated Application
 Route::middleware([EnsureAuthenticated::class])->group(function () {
     Route::get('/', function () {
-        return redirect()->route('dashboard');
+        return redirect()->to('/dashboard');
     });
 
     Route::get('/dashboard', [DashboardController::class, 'index'])->name('dashboard');

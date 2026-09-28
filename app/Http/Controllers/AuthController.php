@@ -25,7 +25,7 @@ class AuthController extends Controller
 
         if (Auth::attempt($credentials, $request->boolean('remember'))) {
             $request->session()->regenerate();
-            return redirect()->intended(route('dashboard'))
+            return redirect()->intended('/dashboard')
                 ->with('success', 'Welcome back, ' . Auth::user()->name . '!');
         }
 
@@ -41,7 +41,7 @@ class AuthController extends Controller
         Auth::login($demoUser);
         request()->session()->regenerate();
 
-        return redirect()->route('dashboard')
+        return redirect()->to('/dashboard')
             ->with('success', 'Logged in as Demo Chef (' . $demoUser->name . '). Enjoy cooking!');
     }
 

@@ -7,11 +7,25 @@
 
     <title>{{ $title ?? 'Kitchen Inventory & Smart Meal Planner' }} - SmartKitchen</title>
 
-    <!-- Tailwind CSS (Vite build) -->
+    <!-- Tailwind CSS (Direct root-relative asset for universal port/proxy compatibility) -->
+    <link rel="stylesheet" href="/build/assets/app-CM4bejBQ.css">
     @vite(['resources/css/app.css', 'resources/js/app.js'])
+    
+    <!-- Fallback Tailwind engine in case Vite assets are blocked by proxy/port -->
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
     
     <style>
         [x-cloak] { display: none !important; }
+        svg { max-width: 100%; display: inline-block; vertical-align: middle; }
+        svg.w-4 { width: 1rem !important; height: 1rem !important; }
+        svg.w-5 { width: 1.25rem !important; height: 1.25rem !important; }
+        svg.w-6 { width: 1.5rem !important; height: 1.5rem !important; }
+        svg.w-7 { width: 1.75rem !important; height: 1.75rem !important; }
+        svg.w-8 { width: 2rem !important; height: 2rem !important; }
+        svg.w-9 { width: 2.25rem !important; height: 2.25rem !important; }
+        svg.w-10 { width: 2.5rem !important; height: 2.5rem !important; }
+        svg.w-12 { width: 3rem !important; height: 3rem !important; }
+        svg.w-14 { width: 3.5rem !important; height: 3.5rem !important; }
     </style>
 </head>
 <body class="h-full flex flex-col text-slate-800 antialiased font-sans selection:bg-emerald-500 selection:text-white">

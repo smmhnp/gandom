@@ -20,7 +20,7 @@ class EnsureAuthenticated
             if ($defaultUser) {
                 Auth::login($defaultUser);
             } else {
-                return redirect()->route('login');
+                return redirect()->to('/login');
             }
         }
 
