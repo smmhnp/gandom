@@ -24,3 +24,21 @@ if (fs.existsSync(faNodeModules)) {
 } else {
     console.warn('⚠ @fortawesome/fontawesome-free not found in node_modules');
 }
+
+// Also copy latest compiled app CSS to public/css/app.css for static fallback
+const manifestPath = path.join(rootDir, 'public', 'build', 'manifest.json');
+if (fs.existsSync(manifestPath)) {
+    try {
+        const manifest = JSON.parse(fs.readFileSync(manifestPath, 'utf8'));
+        const cssEntry = manifest['resources/css/app.css']?.file;
+        if (cssEntry) {
+            const compiledCssPath = path.join(rootDir, 'public', 'build', cssEntry);
+            const targetCssPath = path.join(rootDir, 'public', 'css', 'app.css');
+            fs.mkdirSync(path.dirname(targetCssPath), { recursive: true });
+            fs.copyFileSync(compiledCssPath, targetCssPath);
+            console.log(`✓ Copied latest compiled CSS (${cssEntry}) to public/css/app.css`);
+        }
+    } catch (e) {
+        // Silently ignore if manifest is unreadable
+    }
+}

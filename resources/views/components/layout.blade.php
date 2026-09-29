@@ -12,16 +12,18 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://cdn.jsdelivr.net/gh/rastikerdar/vazirmatn@v33.003/Vazirmatn-font-face.css" rel="stylesheet" type="text/css" />
 
-    <!-- Font Awesome 7 Icons (Local & CDN Fallback) -->
+    <!-- Font Awesome 7 Free Icons -->
     <link rel="stylesheet" href="/vendor/fontawesome/css/all.min.css">
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.3.1/css/all.min.css" integrity="sha512-DTOQO9RWCH3ppGqcWaEA1BIZOC6xxalwEsw9c2QQeAIftl+Vegovlnee1c9QX4TctnWMn13TZye+giMm8e2LwA==" crossorigin="anonymous" referrerpolicy="no-referrer" onerror="this.onerror=null;this.href='/vendor/fontawesome/css/all.min.css';" />
 
     <!-- HZ Components Styles (hz-select & hz-datepicker) -->
     <link rel="stylesheet" href="/css/hz-components.css">
 
-    <!-- Tailwind & FontAwesome CSS (Direct root-relative asset for universal port/proxy compatibility) -->
-    <link rel="stylesheet" href="/build/assets/app-rHDGjlJG.css">
-    @vite(['resources/css/app.css', 'resources/js/app.js'])
+    <!-- Application CSS & JS (Vite Manifest / Fallback) -->
+    @if (file_exists(public_path('build/manifest.json')))
+        @vite(['resources/css/app.css', 'resources/js/app.js'])
+    @else
+        <link rel="stylesheet" href="/css/app.css">
+    @endif
     
     <!-- Fallback Tailwind engine in case Vite assets are blocked by proxy/port -->
     <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
