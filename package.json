@@ -4,9 +4,9 @@
     "type": "module",
     "scripts": {
         "dev": "vite",
-        "build": "vite build && node scripts/copy-fontawesome.js",
-        "prod": "npm run build",
-        "production": "npm run build",
+        "build": "node scripts/ensure-deps.cjs && vite build && node scripts/copy-fontawesome.js",
+        "prod": "node scripts/ensure-deps.cjs && npm run build",
+        "production": "node scripts/ensure-deps.cjs && npm run build",
         "postinstall": "node scripts/copy-fontawesome.js"
     },
     "devDependencies": {

@@ -1,7 +1,28 @@
 import { defineConfig } from 'vite';
 import laravel from 'laravel-vite-plugin';
 import tailwindcss from '@tailwindcss/vite';
-import vue from '@vitejs/plugin-vue';
+
+let vuePlugin = null;
+try {
+    const vueModule = await import('@vitejs/plugin-vue');
+    vuePlugin = vueModule.default ? vueModule.default({
+        template: {
+            transformAssetUrls: {
+                base: null,
+                includeAbsolute: false,
+            },
+        },
+    }) : vueModule({
+        template: {
+            transformAssetUrls: {
+                base: null,
+                includeAbsolute: false,
+            },
+        },
+    });
+} catch {
+    console.warn('⚠ @vitejs/plugin-vue not found in node_modules yet. Run "npm i" to install it.');
+}
 
 export default defineConfig({
     plugins: [
@@ -10,14 +31,7 @@ export default defineConfig({
             refresh: true,
         }),
         tailwindcss(),
-        vue({
-            template: {
-                transformAssetUrls: {
-                    base: null,
-                    includeAbsolute: false,
-                },
-            },
-        }),
+        ...(vuePlugin ? [vuePlugin] : []),
     ],
     resolve: {
         alias: {
