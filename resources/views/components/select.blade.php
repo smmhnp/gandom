@@ -44,9 +44,10 @@
     data-value="{{ $value ?? '' }}"
     data-placeholder="{{ $placeholder }}"
     data-submit-on-change="{{ $submitOnChange ? 'true' : 'false' }}"
-    data-options="{{ e($jsonOptions) }}"
     id="{{ $inputId }}_wrapper"
 >
+    <script type="application/json" class="hz-select__data-options">{!! $jsonOptions !!}</script>
+
     <div class="hz-select__hidden-inputs">
         <input type="hidden" name="{{ $name }}" id="{{ $inputId }}" value="{{ $value }}">
     </div>

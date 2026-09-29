@@ -686,11 +686,29 @@
       this.placeholder = this.el.dataset.placeholder || 'انتخاب کنید...';
       this.submitOnChange = this.el.dataset.submitOnChange === 'true';
 
-      // Read options from data or hidden select
+      const decodeEntities = (str) => {
+        if (!str || typeof str !== 'string' || !str.includes('&')) return str;
+        const txt = document.createElement('textarea');
+        txt.innerHTML = str;
+        return txt.value;
+      };
+
+      // Read options from script tag, data attribute, or hidden select
       this.options = [];
-      const optsJson = this.el.dataset.options;
-      if (optsJson) {
-        try { this.options = JSON.parse(optsJson); } catch (e) { this.options = []; }
+      const scriptOpts = this.el.querySelector('script.hz-select__data-options');
+      let rawOpts = scriptOpts ? scriptOpts.textContent.trim() : (this.el.dataset.options || this.el.getAttribute('data-options'));
+
+      if (rawOpts) {
+        try {
+          this.options = JSON.parse(rawOpts);
+        } catch (e1) {
+          try {
+            this.options = JSON.parse(decodeEntities(rawOpts));
+          } catch (e2) {
+            console.warn('Failed to parse options for hz-select:', e2, rawOpts);
+            this.options = [];
+          }
+        }
       } else {
         // Read options from nested native select or options HTML
         const nativeSelect = this.el.querySelector('select');
@@ -701,16 +719,47 @@
         }
       }
 
+      if (!Array.isArray(this.options)) {
+        this.options = [];
+      } else {
+        this.options = this.options.map(opt => {
+          if (typeof opt === 'object' && opt !== null) {
+            return {
+              value: String(opt.value !== undefined ? opt.value : (opt.id !== undefined ? opt.id : '')),
+              label: String(opt.label !== undefined ? opt.label : (opt.name !== undefined ? opt.name : opt.title || '')),
+            };
+          }
+          return { value: String(opt), label: String(opt) };
+        });
+      }
+
       this.isOpen = false;
       this.highlightedIndex = -1;
       this.searchQuery = '';
 
       // Value
       if (this.isMulti) {
-        const rawVal = this.el.dataset.value;
-        try { this.modelValue = JSON.parse(rawVal) || []; } catch (e) { this.modelValue = []; }
+        let rawVal = this.el.dataset.value || this.el.getAttribute('data-value');
+        if (rawVal) {
+          try {
+            this.modelValue = JSON.parse(rawVal);
+          } catch (e1) {
+            try {
+              this.modelValue = JSON.parse(decodeEntities(rawVal));
+            } catch (e2) {
+              this.modelValue = [];
+            }
+          }
+        } else {
+          this.modelValue = [];
+        }
+        if (!Array.isArray(this.modelValue)) {
+          this.modelValue = this.modelValue ? [String(this.modelValue)] : [];
+        } else {
+          this.modelValue = this.modelValue.map(String);
+        }
       } else {
-        this.modelValue = this.el.dataset.value !== undefined ? this.el.dataset.value : '';
+        this.modelValue = this.el.dataset.value !== undefined ? String(this.el.dataset.value) : (this.el.getAttribute('data-value') || '');
       }
 
       this.initEvents();
@@ -785,6 +834,7 @@
       this.el.classList.add('hz-select--open');
       document.body.appendChild(this.dropdown);
       this.dropdown.style.display = 'block';
+      this.renderOptions();
       this.updatePosition();
       if (this.searchInput) {
         setTimeout(() => this.searchInput.focus(), 50);
@@ -815,14 +865,17 @@
       this.dropdown.style.position = 'absolute';
       this.dropdown.style.top = `${top}px`;
       this.dropdown.style.left = `${Math.max(10, rect.left + scrollX)}px`;
-      this.dropdown.style.width = `${rect.width}px`;
+      this.dropdown.style.width = `${Math.max(rect.width, 200)}px`;
+      this.dropdown.style.zIndex = '99999';
     }
 
     renderOptions() {
       if (!this.optionsList) return;
+      const query = (this.searchQuery || '').toLowerCase().trim();
       const filtered = this.options.filter(opt => {
-        if (!this.searchQuery) return true;
-        return opt.label.toLowerCase().includes(this.searchQuery);
+        if (!opt) return false;
+        if (!query) return true;
+        return String(opt.label || opt.name || opt.value || '').toLowerCase().includes(query);
       });
 
       this.optionsList.innerHTML = '';
@@ -835,7 +888,7 @@
       filtered.forEach(opt => {
         const item = document.createElement('div');
         item.className = 'hz-select__option';
-        const valStr = String(opt.value);
+        const valStr = String(opt.value !== undefined ? opt.value : '');
         const isSel = this.isMulti
           ? this.modelValue.includes(valStr)
           : String(this.modelValue) === valStr;

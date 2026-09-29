@@ -193,7 +193,8 @@
 
                 row.innerHTML = `
                     <div class="flex-1 w-full md:w-auto">
-                        <div class="hz-select food-hz-select" data-hz-select data-name="ingredients[${index}][food_item_id]" data-value="${initial.food_item_id || ''}" data-placeholder="انتخاب ماده غذایی..." data-options="${foodOptionsJson}">
+                        <div class="hz-select food-hz-select" data-hz-select data-name="ingredients[${index}][food_item_id]" data-value="${initial.food_item_id || ''}" data-placeholder="انتخاب ماده غذایی...">
+                            <script type="application/json" class="hz-select__data-options">${JSON.stringify(foodSelectOptions)}</script>
                             <div class="hz-select__hidden-inputs">
                                 <input type="hidden" name="ingredients[${index}][food_item_id]" value="${initial.food_item_id || ''}">
                             </div>
@@ -220,7 +221,8 @@
                     </div>
 
                     <div class="w-full md:w-44">
-                        <div class="hz-select unit-hz-select" data-hz-select data-name="ingredients[${index}][unit_id]" data-value="${initial.unit_id || ''}" data-placeholder="انتخاب واحد..." data-options="${unitOptionsJson}">
+                        <div class="hz-select unit-hz-select" data-hz-select data-name="ingredients[${index}][unit_id]" data-value="${initial.unit_id || ''}" data-placeholder="انتخاب واحد...">
+                            <script type="application/json" class="hz-select__data-options">${JSON.stringify(initialUnitOptions)}</script>
                             <div class="hz-select__hidden-inputs">
                                 <input type="hidden" name="ingredients[${index}][unit_id]" value="${initial.unit_id || ''}">
                             </div>

@@ -42,11 +42,12 @@
     class="hz-select hz-select--multi {{ $class }}"
     data-hz-select
     data-name="{{ $name }}"
-    data-value="{{ e($jsonValue) }}"
+    data-value="{{ $jsonValue }}"
     data-placeholder="{{ $placeholder }}"
-    data-options="{{ e($jsonOptions) }}"
     id="{{ $inputId }}_wrapper"
 >
+    <script type="application/json" class="hz-select__data-options">{!! $jsonOptions !!}</script>
+
     <div class="hz-select__hidden-inputs">
         @foreach($valArray as $val)
             <input type="hidden" name="{{ $name }}[]" value="{{ $val }}">
