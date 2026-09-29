@@ -203,6 +203,16 @@
       this.timeHour = this.selectedDate ? this.selectedDate.getHours() : 0;
       this.timeMinute = this.selectedDate ? this.selectedDate.getMinutes() : 0;
 
+      // Centered Modal Backdrop Overlay
+      this.overlay = document.createElement('div');
+      this.overlay.className = 'hz-datepicker__overlay';
+      this.overlay.style.display = 'none';
+      this.overlay.addEventListener('click', (e) => {
+        if (e.target === this.overlay) {
+          this.close();
+        }
+      });
+
       const now = new Date();
       if (this.selectedDate) {
         this.initCurrentView(this.selectedDate);
@@ -240,14 +250,11 @@
         this.toggle();
       });
 
-      document.addEventListener('click', (e) => {
-        if (!this.el.contains(e.target) && !this.dropdown.contains(e.target)) {
+      document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape' && this.isOpen) {
           this.close();
         }
       });
-
-      window.addEventListener('resize', () => { if (this.isOpen) this.updatePosition(); });
-      window.addEventListener('scroll', () => { if (this.isOpen) this.updatePosition(); }, true);
 
       // Render Dropdown Content
       this.render();
@@ -260,34 +267,27 @@
     open() {
       this.isOpen = true;
       this.el.classList.add('hz-select--open');
-      document.body.appendChild(this.dropdown);
+
+      if (!this.overlay.contains(this.dropdown)) {
+        this.overlay.appendChild(this.dropdown);
+      }
+      if (!document.body.contains(this.overlay)) {
+        document.body.appendChild(this.overlay);
+      }
+
+      this.overlay.style.display = 'flex';
       this.dropdown.style.display = 'flex';
+      document.body.classList.add('hz-datepicker-locked');
       this.render();
-      this.updatePosition();
     }
 
     close() {
       if (!this.isOpen) return;
       this.isOpen = false;
       this.el.classList.remove('hz-select--open');
+      this.overlay.style.display = 'none';
       this.dropdown.style.display = 'none';
-      this.el.appendChild(this.dropdown);
-    }
-
-    updatePosition() {
-      const rect = this.trigger.getBoundingClientRect();
-      const scrollY = window.scrollY || document.documentElement.scrollTop;
-      const scrollX = window.scrollX || document.documentElement.scrollLeft;
-      const viewportHeight = window.innerHeight;
-      const dropdownHeight = this.dropdown.offsetHeight || 440;
-      let top = rect.bottom + scrollY + 6;
-      if (rect.bottom + dropdownHeight > viewportHeight && rect.top > dropdownHeight) {
-        top = rect.top + scrollY - dropdownHeight - 6;
-      }
-      this.dropdown.style.position = 'absolute';
-      this.dropdown.style.top = `${top}px`;
-      this.dropdown.style.left = `${Math.max(10, rect.left + scrollX)}px`;
-      this.dropdown.style.width = `${Math.max(rect.width, 340)}px`;
+      document.body.classList.remove('hz-datepicker-locked');
     }
 
     getDaysInMonth() {
@@ -339,6 +339,9 @@
           </button>
           <button class="hz-datepicker__tab ${this.calendarType === 'hijri' ? 'hz-datepicker__tab--active' : ''}" type="button" data-cal="hijri">
             <i class="fa-solid fa-moon" style="margin-inline-end:6px;"></i>قمری
+          </button>
+          <button class="hz-datepicker__close-btn" type="button" data-act="close-modal" title="بستن">
+            <i class="fa-solid fa-xmark"></i>
           </button>
         </div>
       `;
@@ -492,6 +495,11 @@
     }
 
     bindDropdownEvents() {
+      // Close button
+      this.dropdown.querySelector('[data-act="close-modal"]')?.addEventListener('click', () => {
+        this.close();
+      });
+
       // Tabs
       this.dropdown.querySelectorAll('.hz-datepicker__tab').forEach(tab => {
         tab.addEventListener('click', () => {
