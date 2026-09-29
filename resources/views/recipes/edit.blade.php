@@ -3,9 +3,7 @@
         <div class="mb-6 flex items-center justify-between">
             <div>
                 <a href="{{ route('recipes.show', $recipe) }}" class="text-xs font-bold text-slate-500 hover:text-emerald-600 flex items-center mb-1">
-                    <svg class="w-4 h-4 ml-1" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7" />
-                    </svg>
+                    <i class="fa-solid fa-arrow-right text-xs ml-1"></i>
                     بازگشت به جزئیات دستور
                 </a>
                 <h1 class="text-2xl font-black text-slate-900 tracking-tight">ویرایش دستور پخت: {{ $recipe->title }}</h1>
@@ -85,9 +83,7 @@
                     </div>
                     <button type="button" id="add_ingredient_btn" 
                             class="px-3 py-1.5 rounded-xl bg-emerald-50 text-emerald-700 border border-emerald-200 text-xs font-bold hover:bg-emerald-100 transition-colors flex items-center">
-                        <svg class="w-4 h-4 ml-1" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4" />
-                        </svg>
+                        <i class="fa-solid fa-plus ml-1"></i>
                         افزودن ماده اولیه
                     </button>
                 </div>
@@ -106,9 +102,7 @@
                     </div>
                     <button type="button" id="add_step_btn" 
                             class="px-3 py-1.5 rounded-xl bg-slate-100 text-slate-700 border border-slate-200 text-xs font-bold hover:bg-slate-200 transition-colors flex items-center">
-                        <svg class="w-4 h-4 ml-1" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4" />
-                        </svg>
+                        <i class="fa-solid fa-plus ml-1"></i>
                         افزودن مرحله
                     </button>
                 </div>
@@ -247,9 +241,7 @@
                             <span class="text-[11px] font-semibold">اختیاری</span>
                         </label>
                         <button type="button" class="remove-btn p-1.5 text-slate-400 hover:text-rose-600 rounded-lg hover:bg-rose-50" title="حذف">
-                            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16" />
-                            </svg>
+                            <i class="fa-solid fa-trash-can"></i>
                         </button>
                     </div>
                 `;
@@ -291,9 +283,7 @@
                     <div class="flex items-center justify-between">
                         <span class="step-num text-xs font-black uppercase text-slate-500 tracking-wider">مرحله ${container.children.length + 1}</span>
                         <button type="button" class="remove-btn p-1 text-slate-400 hover:text-rose-600 rounded" title="حذف مرحله">
-                            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12" />
-                            </svg>
+                            <i class="fa-solid fa-trash-can"></i>
                         </button>
                     </div>
 

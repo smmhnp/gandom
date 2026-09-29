@@ -3,17 +3,15 @@
     <div class="mb-6 flex flex-col md:flex-row md:items-center md:justify-between gap-4">
         <div>
             <a href="{{ route('recipes.index') }}" class="text-xs font-bold text-slate-500 hover:text-emerald-600 flex items-center mb-1">
-                <svg class="w-4 h-4 ml-1" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7" />
-                </svg>
+                <i class="fa-solid fa-arrow-right text-xs ml-1"></i>
                 بازگشت به کتابچه دستورها
             </a>
             <div class="flex items-center gap-3 flex-wrap">
                 <h1 class="text-2xl sm:text-3xl font-black text-slate-900 tracking-tight">{{ $recipe->title }}</h1>
                 @if ($availability->isAvailable)
-                    <x-badge variant="success" size="md">✓ آماده پخت کامل (۱۰۰٪)</x-badge>
+                    <x-badge variant="success" size="md"><i class="fa-solid fa-check ml-1"></i> آماده پخت کامل (۱۰۰٪)</x-badge>
                 @elseif ($availability->status === 'almost_available')
-                    <x-badge variant="warning" size="md">⚡ کسری {{ $availability->missingCount }} قلم ماده غذایی</x-badge>
+                    <x-badge variant="warning" size="md"><i class="fa-solid fa-bolt ml-1"></i> کسری {{ $availability->missingCount }} قلم ماده غذایی</x-badge>
                 @else
                     <x-badge variant="danger" size="md">کسری {{ $availability->missingCount }} قلم</x-badge>
                 @endif
@@ -28,9 +26,7 @@
             <form method="POST" action="{{ route('recipes.clone', $recipe) }}" class="inline">
                 @csrf
                 <x-button type="submit" variant="secondary" size="md" title="کپی کردن این دستور">
-                    <svg class="w-4 h-4 ml-1.5 text-slate-500" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z" />
-                    </svg>
+                    <i class="fa-solid fa-copy ml-1.5 text-slate-500"></i>
                     شبیه‌سازی دستور
                 </x-button>
             </form>
@@ -156,15 +152,15 @@
                                     <td class="px-6 py-3.5 text-center whitespace-nowrap">
                                         @if ($item['status'] === 'ok')
                                             <span class="inline-flex items-center px-2 py-0.5 rounded-full text-[11px] font-bold bg-emerald-100 text-emerald-800">
-                                                ✓ موجود
+                                                <i class="fa-solid fa-check ml-1"></i> موجود
                                             </span>
                                         @elseif ($item['status'] === 'shortage')
                                             <span class="inline-flex items-center px-2 py-0.5 rounded-full text-[11px] font-bold bg-amber-100 text-amber-800">
-                                                ⚠️ کسری
+                                                <i class="fa-solid fa-triangle-exclamation ml-1"></i> کسری
                                             </span>
                                         @else
                                             <span class="inline-flex items-center px-2 py-0.5 rounded-full text-[11px] font-bold bg-rose-100 text-rose-800">
-                                                ✗ ناموجود
+                                                <i class="fa-solid fa-xmark ml-1"></i> ناموجود
                                             </span>
                                         @endif
                                     </td>
@@ -179,20 +175,18 @@
                     <div>
                         @if ($availability->isAvailable)
                             <p class="text-xs font-semibold text-emerald-700 flex items-center">
-                                <svg class="w-4 h-4 ml-1 text-emerald-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7" />
-                                </svg>
+                                <i class="fa-solid fa-circle-check text-emerald-600 ml-1 text-sm"></i>
                                 تمام مواد اولیه در منزل موجود است؛ آماده برای تایید پخت و کسر خودکار از موجودی!
                             </p>
                         @else
                             <p class="text-xs font-semibold text-amber-700">
-                                ⚠️ کسری در {{ $availability->missingCount }} قلم ماده غذایی. با این حال می‌توانید پخت را تایید کنید یا انبار را شارژ فرمایید.
+                                <i class="fa-solid fa-triangle-exclamation text-amber-600 ml-1"></i> کسری در {{ $availability->missingCount }} قلم ماده غذایی. با این حال می‌توانید پخت را تایید کنید یا انبار را شارژ فرمایید.
                             </p>
                         @endif
                     </div>
 
                     <x-button variant="primary" size="lg" href="{{ route('meals.confirm', ['recipe' => $recipe->id, 'servings' => $servings]) }}">
-                        ورود به مرحله پخت ({{ $servings }} نفر) ←
+                        ورود به مرحله پخت ({{ $servings }} نفر) <i class="fa-solid fa-arrow-left mr-1"></i>
                     </x-button>
                 </div>
             </div>
@@ -216,10 +210,10 @@
                                     </span>
                                     <div class="flex items-center space-x-2 space-x-reverse text-[11px] text-slate-500 font-semibold">
                                         @if ($step->duration_minutes)
-                                            <span>⏱️ {{ $step->duration_minutes }} د</span>
+                                            <span><i class="fa-solid fa-clock ml-1"></i> {{ $step->duration_minutes }} د</span>
                                         @endif
                                         @if ($step->temperature)
-                                            <span>🌡️ {{ $step->temperature }}</span>
+                                            <span><i class="fa-solid fa-temperature-half ml-1"></i> {{ $step->temperature }}</span>
                                         @endif
                                     </div>
                                 </div>

@@ -2,14 +2,12 @@
     <div class="max-w-3xl mx-auto">
         <div class="mb-6">
             <a href="{{ route('recipes.show', ['recipe' => $recipe->id, 'servings' => $servings]) }}" class="text-xs font-bold text-slate-500 hover:text-emerald-600 flex items-center mb-1">
-                <svg class="w-4 h-4 ml-1" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7" />
-                </svg>
+                <i class="fa-solid fa-arrow-right text-xs ml-1"></i>
                 بازگشت به دستور پخت
             </a>
             <h1 class="text-2xl sm:text-3xl font-black text-slate-900 tracking-tight flex items-center gap-2">
                 <span>تایید پخت و مصرف مواد اولیه</span>
-                <span class="text-xl">🍳</span>
+                <i class="fa-solid fa-fire-burner text-emerald-600 text-xl"></i>
             </h1>
             <p class="text-sm text-slate-500 mt-1">پیش‌نمایش کسر مقادیر از موجودی انبار و ثبت این وعده در تاریخچه آشپزخانه.</p>
         </div>
@@ -22,7 +20,7 @@
             <div class="bg-white rounded-3xl border border-slate-200/80 shadow-xs p-6 space-y-4">
                 <div class="flex items-center space-x-3.5 space-x-reverse pb-4 border-b border-slate-100">
                     <div class="w-12 h-12 rounded-2xl bg-emerald-100 text-emerald-700 flex items-center justify-center text-xl font-bold">
-                        🍲
+                        <i class="fa-solid fa-bowl-food text-2xl text-emerald-700"></i>
                     </div>
                     <div>
                         <h2 class="text-lg font-bold text-slate-900">{{ $recipe->title }}</h2>
@@ -48,10 +46,10 @@
                             وعده غذایی <span class="text-rose-500">*</span>
                         </label>
                         <x-select name="meal_type" :value="$mealType ?? 'dinner'" :options="[
-                            'dinner' => '🍲 شام',
-                            'lunch' => '🥗 ناهار',
-                            'breakfast' => '🍳 صبحانه',
-                            'snack' => '🍎 میان‌وعده',
+                            'dinner' => 'شام',
+                            'lunch' => 'ناهار',
+                            'breakfast' => 'صبحانه',
+                            'snack' => 'میان‌وعده',
                         ]" placeholder="انتخاب وعده..." />
                     </div>
 
@@ -81,9 +79,9 @@
                         <p class="text-xs text-slate-500 mt-0.5">مقادیری که پس از ثبت به شکل امن از موجودی شما کسر خواهد شد</p>
                     </div>
                     @if ($availability->isAvailable)
-                        <x-badge variant="success" size="sm">✓ ۱۰۰٪ موجود</x-badge>
+                        <x-badge variant="success" size="sm"><i class="fa-solid fa-check ml-1"></i> ۱۰۰٪ موجود</x-badge>
                     @else
-                        <x-badge variant="warning" size="sm">⚠️ دارای کسری</x-badge>
+                        <x-badge variant="warning" size="sm"><i class="fa-solid fa-triangle-exclamation ml-1"></i> دارای کسری</x-badge>
                     @endif
                 </div>
 
@@ -124,9 +122,9 @@
                                     </td>
                                     <td class="px-6 py-3.5 text-center whitespace-nowrap">
                                         @if ($item['status'] === 'ok')
-                                            <span class="text-emerald-700 text-xs font-bold">✓ کافی</span>
+                                            <span class="text-emerald-700 text-xs font-bold"><i class="fa-solid fa-check ml-1"></i> کافی</span>
                                         @else
-                                            <span class="text-amber-700 text-xs font-bold">⚠️ ناکافی</span>
+                                            <span class="text-amber-700 text-xs font-bold"><i class="fa-solid fa-triangle-exclamation ml-1"></i> ناکافی</span>
                                         @endif
                                     </td>
                                 </tr>
@@ -139,7 +137,7 @@
                 @if (!$availability->isAvailable)
                     <div class="p-6 bg-amber-50 border-t border-amber-200">
                         <div class="flex items-start space-x-3 space-x-reverse">
-                            <span class="text-amber-600 text-lg">⚠️</span>
+                            <i class="fa-solid fa-triangle-exclamation text-amber-600 text-lg"></i>
                             <div>
                                 <h4 class="text-sm font-bold text-amber-900">هشدار کسری موجودی</h4>
                                 <p class="text-xs text-amber-800 mt-0.5">
@@ -158,7 +156,7 @@
                 <div class="p-6 bg-slate-50/70 border-t border-slate-100 flex items-center justify-between">
                     <x-button variant="secondary" size="md" href="{{ route('recipes.show', $recipe) }}">انصراف</x-button>
                     <x-button type="submit" variant="primary" size="lg" class="bg-emerald-600 hover:bg-emerald-700">
-                        ✓ تایید نهایی پخت و کسر از انبار
+                        <i class="fa-solid fa-check ml-1.5"></i> تایید نهایی پخت و کسر از انبار
                     </x-button>
                 </div>
             </div>

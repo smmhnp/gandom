@@ -3,7 +3,7 @@
         <div>
             <h1 class="text-2xl sm:text-3xl font-black text-slate-900 tracking-tight flex items-center gap-2">
                 <span>تاریخچه و لاگ غذاهای طبخ‌شده</span>
-                <span class="text-xl">🍲</span>
+                <i class="fa-solid fa-bowl-food text-emerald-600 text-xl"></i>
             </h1>
             <p class="text-sm text-slate-500 mt-1">مشاهده وعده‌های پخته‌شده، زمان دقیق طبخ و ریز مقادیر مواد مصرف‌شده.</p>
         </div>
@@ -20,10 +20,10 @@
             <div class="w-full sm:w-48">
                 <x-select name="meal_type" :value="request('meal_type')" :options="[
                     '' => 'همه وعده‌ها',
-                    'breakfast' => '🍳 صبحانه',
-                    'lunch' => '🥗 ناهار',
-                    'dinner' => '🍲 شام',
-                    'snack' => '🍎 میان‌وعده',
+                    'breakfast' => 'صبحانه',
+                    'lunch' => 'ناهار',
+                    'dinner' => 'شام',
+                    'snack' => 'میان‌وعده',
                 ]" placeholder="همه وعده‌ها" submit-on-change />
             </div>
 
@@ -58,7 +58,7 @@
                     <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 pb-4 border-b border-slate-100">
                         <div class="flex items-center space-x-3.5 space-x-reverse">
                             <div class="w-12 h-12 rounded-2xl bg-emerald-50 text-emerald-700 flex items-center justify-center text-xl font-bold border border-emerald-100 shrink-0">
-                                🍽️
+                                <i class="fa-solid fa-utensils text-emerald-700 text-lg"></i>
                             </div>
                             <div>
                                 <div class="flex items-center gap-2">

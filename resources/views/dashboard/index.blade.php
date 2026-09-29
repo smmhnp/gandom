@@ -4,27 +4,21 @@
         <div>
             <h1 class="text-2xl sm:text-3xl font-black text-slate-900 tracking-tight flex items-center gap-2">
                 <span>نمای کلی آشپزخانه</span>
-                <span class="text-xl">👩‍🍳</span>
+                <i class="fa-solid fa-kitchen-set text-emerald-600 text-xl"></i>
             </h1>
             <p class="text-sm text-slate-500 mt-1">مدیریت هوشمند مواد اولیه و پیشنهاد غذا بر اساس موجودی فعلی در منزل.</p>
         </div>
         <div class="flex items-center gap-2.5 flex-wrap">
             <x-button variant="secondary" size="md" href="{{ route('inventory.create') }}">
-                <svg class="w-4 h-4 ml-1.5 text-slate-500" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4" />
-                </svg>
+                <i class="fa-solid fa-plus ml-1.5 text-slate-500"></i>
                 افزودن ماده اولیه
             </x-button>
             <x-button variant="secondary" size="md" href="{{ route('recipes.create') }}">
-                <svg class="w-4 h-4 ml-1.5 text-slate-500" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 13h6m-3-3v6m5 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" />
-                </svg>
+                <i class="fa-solid fa-book-open ml-1.5 text-slate-500"></i>
                 دستور پخت جدید
             </x-button>
             <x-button variant="primary" size="md" href="{{ route('meals.suggestions') }}">
-                <svg class="w-4 h-4 ml-1.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z" />
-                </svg>
+                <i class="fa-solid fa-bolt ml-1.5"></i>
                 چی می‌تونم بپزم؟
             </x-button>
         </div>
@@ -37,7 +31,7 @@
         <a href="{{ route('inventory.index') }}" class="block p-4 sm:p-5 rounded-2xl bg-white border border-slate-200/80 shadow-xs hover:border-emerald-300 hover:shadow-sm transition-all group">
             <div class="text-xs font-bold text-slate-500 uppercase tracking-wider mb-2 flex items-center justify-between">
                 <span>موجودی در منزل</span>
-                <span class="text-slate-400 group-hover:text-emerald-500 transition-colors">📦</span>
+                <i class="fa-solid fa-boxes-stacked text-slate-400 group-hover:text-emerald-500 transition-colors text-base"></i>
             </div>
             <div class="text-2xl sm:text-3xl font-black text-slate-900 group-hover:text-emerald-600 transition-colors">
                 {{ $totalIngredients }}
@@ -49,7 +43,7 @@
         <a href="{{ route('meals.suggestions') }}" class="block p-4 sm:p-5 rounded-2xl bg-emerald-50/70 border border-emerald-200 shadow-xs hover:border-emerald-400 hover:shadow-sm transition-all group">
             <div class="text-xs font-bold text-emerald-800 uppercase tracking-wider mb-2 flex items-center justify-between">
                 <span>آماده پخت</span>
-                <span class="text-emerald-600">⚡</span>
+                <i class="fa-solid fa-bolt text-emerald-600 text-base"></i>
             </div>
             <div class="text-2xl sm:text-3xl font-black text-emerald-700">
                 {{ $canCookCount }}
@@ -61,7 +55,7 @@
         <a href="{{ route('meals.suggestions') }}" class="block p-4 sm:p-5 rounded-2xl bg-amber-50/70 border border-amber-200 shadow-xs hover:border-amber-400 hover:shadow-sm transition-all group">
             <div class="text-xs font-bold text-amber-800 uppercase tracking-wider mb-2 flex items-center justify-between">
                 <span>نزدیک به پخت</span>
-                <span class="text-amber-600">🛒</span>
+                <i class="fa-solid fa-cart-shopping text-amber-600 text-base"></i>
             </div>
             <div class="text-2xl sm:text-3xl font-black text-amber-700">
                 {{ $almostAvailableCount }}
@@ -73,7 +67,7 @@
         <a href="{{ route('recipes.index') }}" class="block p-4 sm:p-5 rounded-2xl bg-white border border-slate-200/80 shadow-xs hover:border-slate-300 hover:shadow-sm transition-all group">
             <div class="text-xs font-bold text-slate-500 uppercase tracking-wider mb-2 flex items-center justify-between">
                 <span>کتابچه دستورها</span>
-                <span class="text-slate-400 group-hover:text-slate-700 transition-colors">📖</span>
+                <i class="fa-solid fa-book-open text-slate-400 group-hover:text-slate-700 transition-colors text-base"></i>
             </div>
             <div class="text-2xl sm:text-3xl font-black text-slate-900 group-hover:text-slate-700 transition-colors">
                 {{ $totalRecipes }}
@@ -85,7 +79,7 @@
         <a href="{{ route('inventory.index', ['low_stock' => 1]) }}" class="block p-4 sm:p-5 rounded-2xl bg-white border {{ $lowStockItems->count() > 0 ? 'border-amber-300 bg-amber-50/30' : 'border-slate-200/80' }} shadow-xs hover:border-amber-400 transition-all group">
             <div class="text-xs font-bold text-slate-500 uppercase tracking-wider mb-2 flex items-center justify-between">
                 <span>رو به اتمام</span>
-                <span class="{{ $lowStockItems->count() > 0 ? 'text-amber-500' : 'text-slate-400' }}">⚠️</span>
+                <i class="fa-solid fa-triangle-exclamation {{ $lowStockItems->count() > 0 ? 'text-amber-500' : 'text-slate-400' }} text-base"></i>
             </div>
             <div class="text-2xl sm:text-3xl font-black {{ $lowStockItems->count() > 0 ? 'text-amber-600' : 'text-slate-900' }}">
                 {{ $lowStockItems->count() }}
@@ -97,7 +91,7 @@
         <a href="{{ route('inventory.index', ['expiring_soon' => 1]) }}" class="block p-4 sm:p-5 rounded-2xl bg-white border {{ $expiringSoonItems->count() > 0 ? 'border-rose-300 bg-rose-50/30' : 'border-slate-200/80' }} shadow-xs hover:border-rose-400 transition-all group">
             <div class="text-xs font-bold text-slate-500 uppercase tracking-wider mb-2 flex items-center justify-between">
                 <span>در آستانه انقضا</span>
-                <span class="{{ $expiringSoonItems->count() > 0 ? 'text-rose-500' : 'text-slate-400' }}">⏳</span>
+                <i class="fa-solid fa-hourglass-half {{ $expiringSoonItems->count() > 0 ? 'text-rose-500' : 'text-slate-400' }} text-base"></i>
             </div>
             <div class="text-2xl sm:text-3xl font-black {{ $expiringSoonItems->count() > 0 ? 'text-rose-600' : 'text-slate-900' }}">
                 {{ $expiringSoonItems->count() }}
@@ -121,9 +115,7 @@
             </div>
             <a href="{{ route('meals.suggestions') }}" class="text-xs font-bold text-emerald-600 hover:text-emerald-700 flex items-center group">
                 مشاهده همه پیشنهادها
-                <svg class="w-4 h-4 mr-1 group-hover:-translate-x-0.5 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7" />
-                </svg>
+                <i class="fa-solid fa-arrow-left text-xs mr-1 group-hover:-translate-x-0.5 transition-transform"></i>
             </a>
         </div>
 
@@ -139,11 +131,11 @@
                             <div>
                                 <div class="flex items-start justify-between gap-2 mb-2">
                                     <x-badge variant="success" size="sm">
-                                        ✓ ۱۰۰٪ مواد موجود است
+                                        <i class="fa-solid fa-check ml-1"></i> ۱۰۰٪ مواد موجود است
                                     </x-badge>
                                     @if ($item['uses_expiring'])
                                         <x-badge variant="warning" size="sm" title="استفاده از مواد در آستانه انقضا!">
-                                            ⏳ مصرف روبه‌انقضا
+                                            <i class="fa-solid fa-hourglass-half ml-1"></i> مصرف روبه‌انقضا
                                         </x-badge>
                                     @elseif ($item['penalty'] > 0)
                                         <x-badge variant="neutral" size="sm" title="{{ $item['penalty_reason'] }}">
@@ -160,12 +152,12 @@
 
                             <div class="mt-4 pt-3 border-t border-slate-100 flex items-center justify-between text-xs text-slate-500">
                                 <div class="flex items-center gap-3">
-                                    <span>⏱️ {{ $recipe->total_time_minutes }} دقیقه</span>
-                                    <span>👥 {{ $recipe->servings }} نفر</span>
+                                    <span><i class="fa-solid fa-clock ml-1"></i> {{ $recipe->total_time_minutes }} دقیقه</span>
+                                    <span><i class="fa-solid fa-users ml-1"></i> {{ $recipe->servings }} نفر</span>
                                     @php
                                         $diffMap = ['easy' => 'ساده', 'medium' => 'متوسط', 'hard' => 'سخت'];
                                     @endphp
-                                    <span>📊 {{ $diffMap[$recipe->difficulty] ?? $recipe->difficulty }}</span>
+                                    <span><i class="fa-solid fa-chart-simple ml-1"></i> {{ $diffMap[$recipe->difficulty] ?? $recipe->difficulty }}</span>
                                 </div>
                             </div>
                         </div>
@@ -213,7 +205,7 @@
                             <div class="px-6 py-3 flex items-center justify-between hover:bg-slate-50/60 transition-colors">
                                 <div class="flex items-center space-x-3 space-x-reverse">
                                     <div class="w-8 h-8 rounded-lg bg-amber-50 text-amber-600 flex items-center justify-center font-bold text-xs border border-amber-200">
-                                        ⚠️
+                                        <i class="fa-solid fa-triangle-exclamation"></i>
                                     </div>
                                     <div>
                                         <div class="text-sm font-bold text-slate-800">{{ $item->foodItem?->name }}</div>
@@ -231,7 +223,7 @@
                     </div>
                 @else
                     <div class="text-center py-6 text-xs text-slate-400">
-                        ✓ تمام موجودی‌های انبار در حال حاضر بالاتر از حد هشدار هستند.
+                        <i class="fa-solid fa-check text-emerald-600 ml-1"></i> تمام موجودی‌های انبار در حال حاضر بالاتر از حد هشدار هستند.
                     </div>
                 @endif
             </x-card>
@@ -253,7 +245,7 @@
                             <div class="px-6 py-3 flex items-center justify-between hover:bg-slate-50/60 transition-colors">
                                 <div class="flex items-center space-x-3 space-x-reverse">
                                     <div class="w-8 h-8 rounded-lg bg-rose-50 text-rose-600 flex items-center justify-center font-bold text-xs border border-rose-200">
-                                        ⏳
+                                        <i class="fa-solid fa-hourglass-half"></i>
                                     </div>
                                     <div>
                                         <div class="text-sm font-bold text-slate-800">{{ $item->foodItem?->name }}</div>
@@ -278,7 +270,7 @@
                     </div>
                 @else
                     <div class="text-center py-6 text-xs text-slate-400">
-                        ✓ موردی برای انقضا طی ۷ روز آینده ثبت نشده است.
+                        <i class="fa-solid fa-check text-emerald-600 ml-1"></i> موردی برای انقضا طی ۷ روز آینده ثبت نشده است.
                     </div>
                 @endif
             </x-card>
@@ -300,7 +292,7 @@
                             <div class="px-6 py-3.5 hover:bg-slate-50/60 transition-colors flex items-center justify-between">
                                 <div class="flex items-center space-x-3 space-x-reverse">
                                     <div class="w-9 h-9 rounded-xl bg-slate-100 text-slate-700 flex items-center justify-center font-bold text-sm">
-                                        🍽️
+                                        <i class="fa-solid fa-utensils text-slate-600"></i>
                                     </div>
                                     <div>
                                         <div class="text-sm font-bold text-slate-900">{{ $meal->recipe?->title ?? 'وعده سفارشی' }}</div>

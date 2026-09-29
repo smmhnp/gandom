@@ -4,15 +4,13 @@
         <div>
             <h1 class="text-2xl sm:text-3xl font-black text-slate-900 tracking-tight flex items-center gap-2">
                 <span>دستورهای پخت غذا</span>
-                <span class="text-xl">📖</span>
+                <i class="fa-solid fa-book-open text-emerald-600 text-xl"></i>
             </h1>
             <p class="text-sm text-slate-500 mt-1">مدیریت، تغییر نفرات و پخت دستورها بر اساس بررسی لحظه‌ای موجودی آشپزخانه.</p>
         </div>
         <div class="flex items-center gap-2.5">
             <x-button variant="primary" size="md" href="{{ route('recipes.create') }}">
-                <svg class="w-4 h-4 ml-1.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4" />
-                </svg>
+                <i class="fa-solid fa-plus ml-1.5"></i>
                 ثبت دستور جدید
             </x-button>
         </div>
@@ -23,9 +21,7 @@
         <form method="GET" action="{{ route('recipes.index') }}" class="flex flex-col md:flex-row md:items-center gap-3">
             <div class="relative flex-1">
                 <div class="absolute inset-y-0 right-0 pr-3.5 flex items-center pointer-events-none text-slate-400">
-                    <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" />
-                    </svg>
+                    <i class="fa-solid fa-magnifying-glass text-sm"></i>
                 </div>
                 <input type="text" name="search" value="{{ $filters['search'] ?? '' }}" placeholder="جستجو بر اساس عنوان یا توضیحات..."
                        class="w-full pr-10 pl-4 py-2 rounded-xl border border-slate-200 text-sm focus:outline-none focus:ring-2 focus:ring-emerald-500">
@@ -54,8 +50,8 @@
             <div class="w-full md:w-56">
                 <x-select name="availability" :value="$filters['availability'] ?? ''" :options="[
                     '' => 'همه وضعیت‌ها',
-                    'can_cook' => '✓ قابل پخت کامل (۱۰۰٪)',
-                    'almost_available' => '⚡ نزدیک به پخت',
+                    'can_cook' => 'قابل پخت کامل (۱۰۰٪)',
+                    'almost_available' => 'نزدیک به پخت',
                 ]" placeholder="همه وضعیت‌ها" submit-on-change />
             </div>
 
@@ -78,7 +74,7 @@
                         <div class="flex items-center justify-between gap-2 mb-3">
                             @if ($avail->isAvailable)
                                 <x-badge variant="success" size="sm">
-                                    ✓ آماده پخت کامل (۱۰۰٪)
+                                    <i class="fa-solid fa-check ml-1"></i> آماده پخت کامل (۱۰۰٪)
                                 </x-badge>
                             @elseif ($avail->status === 'almost_available')
                                 <x-badge variant="warning" size="sm">
@@ -103,16 +99,16 @@
 
                         <!-- Meta Info -->
                         <div class="mt-4 pt-4 border-t border-slate-100 flex items-center justify-between text-xs text-slate-500">
-                            <span>⏱️ {{ $recipe->total_time_minutes }} دقیقه (آماده‌سازی: {{ $recipe->preparation_time }} د)</span>
-                            <span>👥 {{ $recipe->servings }} نفر</span>
-                            <span>🥗 {{ $recipe->ingredients->count() }} قلم</span>
+                            <span><i class="fa-solid fa-clock ml-1"></i> {{ $recipe->total_time_minutes }} دقیقه</span>
+                            <span><i class="fa-solid fa-users ml-1"></i> {{ $recipe->servings }} نفر</span>
+                            <span><i class="fa-solid fa-carrot ml-1"></i> {{ $recipe->ingredients->count() }} قلم</span>
                         </div>
                     </div>
 
                     <!-- Footer with Actions -->
                     <div class="px-6 py-3.5 bg-slate-50/70 border-t border-slate-100 flex items-center justify-between">
                         <a href="{{ route('recipes.show', $recipe) }}" class="text-xs font-bold text-slate-600 hover:text-slate-900">
-                            مشاهده جزئیات ←
+                            مشاهده جزئیات <i class="fa-solid fa-arrow-left mr-1"></i>
                         </a>
                         
                         <div class="flex items-center space-x-2 space-x-reverse">

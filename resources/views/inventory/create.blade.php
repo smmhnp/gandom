@@ -4,7 +4,7 @@
         foreach ($categories as $cat) {
             $categoryOptions[] = [
                 'value' => (string)$cat->id,
-                'label' => ($cat->icon ?? '📁') . ' ' . $cat->persian_name,
+                'label' => $cat->persian_name,
             ];
             foreach ($cat->children as $sub) {
                 $categoryOptions[] = [
@@ -69,9 +69,7 @@
         <div class="mb-6 flex items-center justify-between">
             <div>
                 <a href="{{ route('inventory.index') }}" class="text-xs font-bold text-slate-500 hover:text-emerald-600 flex items-center mb-1">
-                    <svg class="w-4 h-4 ml-1" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7" />
-                    </svg>
+                    <i class="fa-solid fa-arrow-right text-xs ml-1"></i>
                     بازگشت به انبار
                 </a>
                 <h1 class="text-2xl font-black text-slate-900 tracking-tight">افزودن ماده غذایی به انبار آشپزخانه</h1>

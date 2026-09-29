@@ -89,7 +89,7 @@
     {
       "name": "سبزیجات و صیفی‌جات",
       "slug": "vegetables",
-      "icon": "🥕",
+      "icon": "fa-solid fa-carrot",
       "subcategories": [
         {
           "name": "ریشه‌ای و پیازی",
@@ -384,7 +384,7 @@
     {
       "name": "میوه‌ها",
       "slug": "fruits",
-      "icon": "🍎",
+      "icon": "fa-solid fa-apple-whole",
       "subcategories": [
         {
           "name": "مرکبات و میوه‌های باغی",
@@ -534,7 +534,7 @@
     {
       "name": "گوشت و مرغ",
       "slug": "meat",
-      "icon": "🥩",
+      "icon": "fa-solid fa-drumstick-bite",
       "subcategories": [
         {
           "name": "گوشت قرمز",
@@ -641,7 +641,7 @@
     {
       "name": "آبزیان و غذاهای دریایی",
       "slug": "seafood",
-      "icon": "🐟",
+      "icon": "fa-solid fa-fish",
       "subcategories": [
         {
           "name": "ماهی و میگو",
@@ -717,7 +717,7 @@
     {
       "name": "لبنیات و تخم‌مرغ",
       "slug": "dairy",
-      "icon": "🧀",
+      "icon": "fa-solid fa-cheese",
       "subcategories": [
         {
           "name": "شیر، خامه و ماست",
@@ -894,7 +894,7 @@
     {
       "name": "غلات، برنج و پاستا",
       "slug": "grains",
-      "icon": "🌾",
+      "icon": "fa-solid fa-wheat-awn",
       "subcategories": [
         {
           "name": "برنج، آرد و غلات",
@@ -1029,7 +1029,7 @@
     {
       "name": "حبوبات",
       "slug": "legumes",
-      "icon": "🫘",
+      "icon": "fa-solid fa-seedling",
       "subcategories": [
         {
           "name": "انواع لوبیا و حبوبات",
@@ -1156,7 +1156,7 @@
     {
       "name": "ادویه‌جات و چاشنی‌ها",
       "slug": "spices",
-      "icon": "🧂",
+      "icon": "fa-solid fa-mortar-pestle",
       "subcategories": [
         {
           "name": "ادویه‌های اصلی و سنتی",
@@ -1282,7 +1282,7 @@
     {
       "name": "روغن‌ها و چربی‌ها",
       "slug": "oils",
-      "icon": "🫒",
+      "icon": "fa-solid fa-bottle-droplet",
       "subcategories": [
         {
           "name": "روغن‌های خوراکی",
@@ -1363,7 +1363,7 @@
     {
       "name": "مغزیجات و خشکبار",
       "slug": "nuts",
-      "icon": "🥜",
+      "icon": "fa-solid fa-bowl-rice",
       "subcategories": [
         {
           "name": "مغزیجات آجیلی",
@@ -1480,7 +1480,7 @@
     {
       "name": "شیرین‌کننده‌ها",
       "slug": "sweeteners",
-      "icon": "🍯",
+      "icon": "fa-solid fa-jar",
       "subcategories": [
         {
           "name": "شکر و عسل",
@@ -1540,7 +1540,7 @@
     {
       "name": "چاشنی‌ها و اقلام انبار",
       "slug": "pantry",
-      "icon": "🥫",
+      "icon": "fa-solid fa-box-archive",
       "subcategories": [
         {
           "name": "رب‌ها و چاشنی‌ها",

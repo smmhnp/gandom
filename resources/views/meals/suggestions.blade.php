@@ -3,7 +3,7 @@
         <div>
             <h1 class="text-2xl sm:text-3xl font-black text-slate-900 tracking-tight flex items-center gap-2">
                 <span>پیشنهادهای هوشمند غذا (چی بپزم؟)</span>
-                <span class="text-xl">🪄</span>
+                <i class="fa-solid fa-wand-magic-sparkles text-emerald-600 text-xl"></i>
             </h1>
             <p class="text-sm text-slate-500 mt-1">
                 اولویت‌بندی خودکار دستورهای پخت بر پایه موجودی لحظه‌ای انبار، مواد نزدیک به انقضا و تنوع غذایی.
@@ -11,9 +11,7 @@
         </div>
         <div class="flex items-center gap-2">
             <x-button variant="secondary" size="md" href="{{ route('meals.history') }}">
-                <svg class="w-4 h-4 ml-1.5 text-slate-500" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z" />
-                </svg>
+                <i class="fa-solid fa-clock-rotate-left ml-1.5 text-slate-500"></i>
                 تاریخچه پخت غذاها
             </x-button>
         </div>
@@ -25,19 +23,19 @@
             <div class="w-full sm:w-48">
                 <x-select name="meal_type" :value="$filters['meal_type'] ?? ''" :options="[
                     '' => 'همه وعده‌ها',
-                    'breakfast' => '🍳 صبحانه',
-                    'lunch' => '🥗 ناهار',
-                    'dinner' => '🍲 شام',
-                    'snack' => '🍎 میان‌وعده',
+                    'breakfast' => 'صبحانه',
+                    'lunch' => 'ناهار',
+                    'dinner' => 'شام',
+                    'snack' => 'میان‌وعده',
                 ]" placeholder="همه وعده‌ها" submit-on-change />
             </div>
 
             <div class="w-full sm:w-48">
                 <x-select name="max_time" :value="$filters['max_time'] ?? ''" :options="[
                     '' => 'هر مدت زمان',
-                    '20' => '⚡ فوری (تا ۲۰ دقیقه)',
-                    '35' => '⏱️ کمتر از ۳۵ دقیقه',
-                    '50' => '⏱️ کمتر از ۵۰ دقیقه',
+                    '20' => 'فوری (تا ۲۰ دقیقه)',
+                    '35' => 'کمتر از ۳۵ دقیقه',
+                    '50' => 'کمتر از ۵۰ دقیقه',
                 ]" placeholder="هر مدت زمان" submit-on-change />
             </div>
 
@@ -87,10 +85,12 @@
                         <div class="p-6">
                             <!-- Badges -->
                             <div class="flex items-center justify-between gap-2 mb-3">
-                                <x-badge variant="success" size="sm">✓ موجودی کامل (۱۰۰٪)</x-badge>
+                                <x-badge variant="success" size="sm">
+                                    <i class="fa-solid fa-check ml-1"></i> موجودی کامل (۱۰۰٪)
+                                </x-badge>
                                 @if ($item['uses_expiring'])
                                     <x-badge variant="warning" size="sm" title="مصرف اقلام در حال انقضا">
-                                        ⏳ مصرف مواد نزدیک به انقضا
+                                        <i class="fa-solid fa-hourglass-half ml-1"></i> مصرف مواد نزدیک به انقضا
                                     </x-badge>
                                 @elseif ($item['penalty'] > 0)
                                     <x-badge variant="neutral" size="sm" title="{{ $item['penalty_reason'] }}">
@@ -106,11 +106,11 @@
 
                             <!-- Meta -->
                             <div class="mt-4 pt-3 border-t border-slate-100 flex items-center justify-between text-xs text-slate-500">
-                                <span>⏱️ {{ $recipe->total_time_minutes }} دقیقه</span>
-                                <span>👥 {{ $recipe->servings }} نفر</span>
-                                <span>📊 {{ $diffMap[$recipe->difficulty] ?? $recipe->difficulty }}</span>
+                                <span><i class="fa-solid fa-clock ml-1"></i> {{ $recipe->total_time_minutes }} دقیقه</span>
+                                <span><i class="fa-solid fa-users ml-1"></i> {{ $recipe->servings }} نفر</span>
+                                <span><i class="fa-solid fa-chart-simple ml-1"></i> {{ $diffMap[$recipe->difficulty] ?? $recipe->difficulty }}</span>
                                 <span class="font-mono text-emerald-700 font-bold" title="امتیاز اولویت پیشنهاد">
-                                    ⭐ {{ round($item['score']) }}
+                                    <i class="fa-solid fa-star ml-1 text-amber-400"></i> {{ round($item['score']) }}
                                 </span>
                             </div>
                         </div>
@@ -121,7 +121,7 @@
                                 مشاهده جزئیات
                             </a>
                             <x-button variant="primary" size="md" href="{{ route('meals.confirm', $recipe) }}">
-                                ورود به پخت ←
+                                ورود به پخت <i class="fa-solid fa-arrow-left mr-1"></i>
                             </x-button>
                         </div>
                     </div>
@@ -183,8 +183,8 @@
                             </div>
 
                             <div class="mt-4 pt-3 border-t border-slate-100 flex items-center justify-between text-xs text-slate-500">
-                                <span>⏱️ {{ $recipe->total_time_minutes }} دقیقه</span>
-                                <span>👥 {{ $recipe->servings }} نفر</span>
+                                <span><i class="fa-solid fa-clock ml-1"></i> {{ $recipe->total_time_minutes }} دقیقه</span>
+                                <span><i class="fa-solid fa-users ml-1"></i> {{ $recipe->servings }} نفر</span>
                             </div>
                         </div>
 
@@ -193,7 +193,7 @@
                                 مشاهده دستور
                             </a>
                             <x-button variant="secondary" size="sm" href="{{ route('inventory.create') }}">
-                                + شارژ ماده کسری
+                                <i class="fa-solid fa-plus ml-1"></i> شارژ ماده کسری
                             </x-button>
                         </div>
                     </div>

@@ -2,14 +2,12 @@
     <div class="mb-6 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
         <div>
             <a href="{{ route('inventory.index') }}" class="text-xs font-bold text-slate-500 hover:text-emerald-600 flex items-center mb-1">
-                <svg class="w-4 h-4 ml-1" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7" />
-                </svg>
+                <i class="fa-solid fa-arrow-right text-xs ml-1"></i>
                 بازگشت به انبار
             </a>
             <h1 class="text-2xl sm:text-3xl font-black text-slate-900 tracking-tight flex items-center gap-2">
                 <span>گزارش و ردگیری تغییرات انبار</span>
-                <span class="text-xl">📜</span>
+                <i class="fa-solid fa-clock-rotate-left text-emerald-600 text-xl"></i>
             </h1>
             <p class="text-sm text-slate-500 mt-1">رهگیری کامل افزودن، مصرف وعده‌ها، کسر و ویرایش موجودی با ثبت زمان دقیق.</p>
         </div>
@@ -73,7 +71,7 @@
                         @foreach ($transactions as $tx)
                             <tr class="hover:bg-slate-50/50 transition-colors">
                                 <td class="px-6 py-4 font-bold text-slate-900 whitespace-nowrap">
-                                    <span class="ml-1.5">{{ $tx->foodItem?->category?->icon ?? '🥗' }}</span>
+                                    <span class="ml-1.5 text-emerald-700">{!! $tx->foodItem?->category?->icon_html ?? '<i class="fa-solid fa-bowl-food"></i>' !!}</span>
                                     {{ $tx->foodItem?->name ?? 'نامشخص' }}
                                 </td>
                                 <td class="px-4 py-4 whitespace-nowrap">

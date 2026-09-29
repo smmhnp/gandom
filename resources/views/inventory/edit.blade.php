@@ -3,9 +3,7 @@
         <div class="mb-6 flex items-center justify-between">
             <div>
                 <a href="{{ route('inventory.index') }}" class="text-xs font-bold text-slate-500 hover:text-emerald-600 flex items-center mb-1">
-                    <svg class="w-4 h-4 ml-1" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7" />
-                    </svg>
+                    <i class="fa-solid fa-arrow-right text-xs ml-1"></i>
                     بازگشت به انبار
                 </a>
                 <h1 class="text-2xl font-black text-slate-900 tracking-tight">ویرایش موجودی انبار</h1>
@@ -18,8 +16,8 @@
 
             <!-- Item Readonly Header -->
             <div class="p-4 rounded-2xl bg-slate-50 border border-slate-200/80 flex items-center space-x-3 space-x-reverse">
-                <div class="w-12 h-12 rounded-xl bg-white flex items-center justify-center text-2xl border border-slate-200/80 shadow-xs">
-                    {{ $inventory->foodItem?->category?->icon ?? '🥗' }}
+                <div class="w-12 h-12 rounded-xl bg-white flex items-center justify-center text-2xl border border-slate-200/80 shadow-xs text-emerald-700">
+                    {!! $inventory->foodItem?->category?->icon_html ?? '<i class="fa-solid fa-bowl-food"></i>' !!}
                 </div>
                 <div>
                     <h2 class="text-lg font-bold text-slate-900">{{ $inventory->foodItem?->name }}</h2>

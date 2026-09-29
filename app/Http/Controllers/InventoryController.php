@@ -76,7 +76,7 @@ class InventoryController extends Controller
                         $category = FoodCategory::create([
                             'name' => (string)$catInput,
                             'slug' => \Illuminate\Support\Str::slug((string)$catInput, '-', null) ?: 'cat-' . uniqid(),
-                            'icon' => '📁',
+                            'icon' => 'fa-solid fa-folder',
                             'description' => 'دسته‌بندی سفارشی',
                         ]);
                     }
