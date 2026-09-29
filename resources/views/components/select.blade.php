@@ -6,6 +6,7 @@
     'placeholder' => 'انتخاب کنید...',
     'searchable' => true,
     'clearable' => true,
+    'creatable' => false,
     'submitOnChange' => false,
     'class' => '',
 ])
@@ -43,6 +44,7 @@
     data-name="{{ $name }}"
     data-value="{{ $value ?? '' }}"
     data-placeholder="{{ $placeholder }}"
+    data-creatable="{{ $creatable ? 'true' : 'false' }}"
     data-submit-on-change="{{ $submitOnChange ? 'true' : 'false' }}"
     id="{{ $inputId }}_wrapper"
 >

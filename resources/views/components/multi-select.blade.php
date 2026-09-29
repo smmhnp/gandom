@@ -6,6 +6,7 @@
     'placeholder' => 'انتخاب کنید...',
     'searchable' => true,
     'clearable' => true,
+    'creatable' => false,
     'class' => '',
 ])
 
@@ -44,6 +45,7 @@
     data-name="{{ $name }}"
     data-value="{{ $jsonValue }}"
     data-placeholder="{{ $placeholder }}"
+    data-creatable="{{ $creatable ? 'true' : 'false' }}"
     id="{{ $inputId }}_wrapper"
 >
     <script type="application/json" class="hz-select__data-options">{!! $jsonOptions !!}</script>

@@ -17,7 +17,8 @@ class StoreInventoryItemRequest extends FormRequest
     public function rules(): array
     {
         return [
-            'food_item_id' => ['required', 'integer', 'exists:food_items,id'],
+            'category_id' => ['nullable'],
+            'food_item_id' => ['required'],
             'quantity' => ['required', 'numeric', 'gt:0'],
             'unit_id' => ['required', 'integer', 'exists:units,id'],
             'minimum_quantity' => ['nullable', 'numeric', 'gte:0'],
@@ -32,12 +33,12 @@ class StoreInventoryItemRequest extends FormRequest
             $foodItemId = $this->input('food_item_id');
             $unitId = $this->input('unit_id');
 
-            if ($foodItemId && $unitId) {
+            if (is_numeric($foodItemId) && $unitId) {
                 $food = FoodItem::find($foodItemId);
                 $unit = Unit::find($unitId);
 
                 if ($food && $unit && !$food->allowsUnit($unit)) {
-                    $validator->errors()->add('unit_id', "The unit '{$unit->symbol}' is not permitted for {$food->name}.");
+                    $validator->errors()->add('unit_id', "واحد «{$unit->name}» برای {$food->name} مجاز نیست.");
                 }
             }
         });

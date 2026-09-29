@@ -1,15 +1,35 @@
 <x-layout title="افزودن ماده اولیه به انبار">
     @php
-        $foodOptions = [];
+        $categoryOptions = [];
+        foreach ($categories as $cat) {
+            $categoryOptions[] = [
+                'value' => (string)$cat->id,
+                'label' => ($cat->icon ?? '📁') . ' ' . $cat->persian_name,
+            ];
+            foreach ($cat->children as $sub) {
+                $categoryOptions[] = [
+                    'value' => (string)$sub->id,
+                    'label' => '↳ ' . $sub->persian_name,
+                ];
+            }
+        }
+
+        $allFoodOptions = [];
         $foodDataMap = [];
+        $foodsByCategory = [];
+
         foreach ($categories as $cat) {
             foreach ($cat->foodItems as $food) {
                 $catLabel = $cat->persian_name ?? $cat->name;
-                $foodOptions[] = [
+                $opt = [
                     'value' => (string)$food->id,
                     'label' => "{$food->name} ({$catLabel})",
+                    'category_id' => (string)$cat->id,
                 ];
+                $allFoodOptions[] = $opt;
+                $foodsByCategory[$cat->id][] = $opt;
                 $foodDataMap[$food->id] = [
+                    'category_id' => (string)$cat->id,
                     'default_unit' => (string)$food->default_unit_id,
                     'allowed_units' => $food->allowedUnits->map(fn($u) => [
                         'value' => (string)$u->id,
@@ -20,11 +40,15 @@
             foreach ($cat->children as $sub) {
                 foreach ($sub->foodItems as $food) {
                     $subLabel = $sub->persian_name ?? $sub->name;
-                    $foodOptions[] = [
+                    $opt = [
                         'value' => (string)$food->id,
                         'label' => "{$food->name} ({$subLabel})",
+                        'category_id' => (string)$sub->id,
                     ];
+                    $allFoodOptions[] = $opt;
+                    $foodsByCategory[$sub->id][] = $opt;
                     $foodDataMap[$food->id] = [
+                        'category_id' => (string)$sub->id,
                         'default_unit' => (string)$food->default_unit_id,
                         'allowed_units' => $food->allowedUnits->map(fn($u) => [
                             'value' => (string)$u->id,
@@ -57,13 +81,22 @@
         <form action="{{ route('inventory.store') }}" method="POST" class="bg-white rounded-3xl border border-slate-200/80 shadow-xs p-6 sm:p-8 space-y-6">
             @csrf
 
-            <!-- Food Item Selection with Search & Category Filter -->
+            <!-- 1. Category Selection / Creation Dropdown -->
+            <div>
+                <label for="category_id" class="block text-xs font-bold text-slate-700 uppercase tracking-wider mb-2">
+                    دسته‌بندی ماده غذایی (انتخاب یا تایپ دسته جدید)
+                </label>
+                <x-select name="category_id" id="category_id" :value="old('category_id')" :options="$categoryOptions" placeholder="انتخاب دسته‌بندی یا تایپ دسته جدید..." creatable="true" />
+                <p class="text-xs text-slate-400 mt-1">می‌توانید دسته موجود را انتخاب کنید یا در صورت عدم وجود، همان چیزی که تایپ کردید را انتخاب و ثبت کنید.</p>
+            </div>
+
+            <!-- 2. Food Item Selection / Creation Dropdown -->
             <div>
                 <label for="food_item_id" class="block text-xs font-bold text-slate-700 uppercase tracking-wider mb-2">
-                    انتخاب ماده غذایی <span class="text-rose-500">*</span>
+                    انتخاب یا ایجاد ماده غذایی <span class="text-rose-500">*</span>
                 </label>
-                <x-select name="food_item_id" id="food_item_id" :value="old('food_item_id')" :options="$foodOptions" placeholder="-- یک ماده غذایی انتخاب کنید --" />
-                <p class="text-xs text-slate-400 mt-1">ماده مورد نظر را از بانک جامع مواد غذایی انتخاب کنید (با جستجوی زنده هوشمند).</p>
+                <x-select name="food_item_id" id="food_item_id" :value="old('food_item_id')" :options="$allFoodOptions" placeholder="جستجو، انتخاب یا تایپ نام ماده جدید..." creatable="true" />
+                <p class="text-xs text-slate-400 mt-1">اگر ماده غذایی در لیست نبود، نام دلخواه خود را تایپ کرده و گزینه «افزودن» را کلیک کنید.</p>
             </div>
 
             <!-- Quantity & Dynamic Unit Input -->
@@ -83,7 +116,7 @@
                     </label>
                     <x-select name="unit_id" id="unit_id" :value="old('unit_id')" :options="$unitOptions" placeholder="-- انتخاب واحد --" />
                     <p id="unit_hint" class="text-[11px] text-emerald-600 font-semibold mt-1">
-                        واحدهای مجاز بر اساس نوع ماده انتخابی فیلتر می‌شوند.
+                        واحدهای مجاز بر اساس نوع ماده انتخابی هماهنگ می‌شوند.
                     </p>
                 </div>
             </div>
@@ -128,36 +161,67 @@
         </form>
     </div>
 
-    <!-- Client Script for Dynamic Allowed Units Update -->
+    <!-- Client Script for Category/Food Linking and Dynamic Allowed Units Update -->
     <x-slot:scripts>
         <script>
+            const allFoodOptions = {!! json_encode($allFoodOptions) !!};
+            const foodsByCategory = {!! json_encode($foodsByCategory) !!};
             const foodDataMap = {!! json_encode($foodDataMap) !!};
+            const allUnitOptions = {!! json_encode($unitOptions) !!};
 
             document.addEventListener('DOMContentLoaded', function () {
+                const catWrapper = document.getElementById('category_id_wrapper');
                 const foodWrapper = document.getElementById('food_item_id_wrapper');
                 const unitWrapper = document.getElementById('unit_id_wrapper');
 
-                function onFoodChange(foodId) {
-                    if (!foodId || !foodDataMap[foodId]) return;
-                    const data = foodDataMap[foodId];
-                    if (unitWrapper && unitWrapper._hzSelect) {
-                        unitWrapper._hzSelect.setOptions(data.allowed_units);
-                        if (data.default_unit) {
-                            unitWrapper._hzSelect.setValue(data.default_unit);
+                // When Category changes: filter Food Items
+                if (catWrapper) {
+                    catWrapper.addEventListener('change', function (e) {
+                        const catId = e.detail ? e.detail.value : catWrapper.querySelector('input[type="hidden"]')?.value;
+                        if (foodWrapper && foodWrapper._hzSelect) {
+                            if (catId && foodsByCategory[catId]) {
+                                foodWrapper._hzSelect.setOptions(foodsByCategory[catId]);
+                            } else if (!catId) {
+                                foodWrapper._hzSelect.setOptions(allFoodOptions);
+                            }
                         }
-                    }
+                    });
                 }
 
+                // When Food Item changes: select its category (if known) and update allowed units
                 if (foodWrapper) {
                     foodWrapper.addEventListener('change', function (e) {
-                        const val = e.detail ? e.detail.value : (foodWrapper.querySelector('input[type="hidden"]')?.value);
-                        onFoodChange(val);
+                        const foodVal = e.detail ? e.detail.value : foodWrapper.querySelector('input[type="hidden"]')?.value;
+                        if (foodVal && foodDataMap[foodVal]) {
+                            const data = foodDataMap[foodVal];
+                            // Sync category
+                            if (data.category_id && catWrapper && catWrapper._hzSelect) {
+                                const currentCat = catWrapper.querySelector('input[type="hidden"]')?.value;
+                                if (!currentCat || currentCat !== data.category_id) {
+                                    catWrapper._hzSelect.setValue(data.category_id);
+                                }
+                            }
+                            // Sync units
+                            if (unitWrapper && unitWrapper._hzSelect) {
+                                unitWrapper._hzSelect.setOptions(data.allowed_units);
+                                if (data.default_unit) {
+                                    unitWrapper._hzSelect.setValue(data.default_unit);
+                                }
+                            }
+                        } else {
+                            // If custom new food item: allow all units!
+                            if (unitWrapper && unitWrapper._hzSelect) {
+                                unitWrapper._hzSelect.setOptions(allUnitOptions);
+                            }
+                        }
                     });
 
                     // Trigger if initial value exists
                     const initialVal = foodWrapper.querySelector('input[type="hidden"]')?.value;
                     if (initialVal) {
-                        setTimeout(() => onFoodChange(initialVal), 100);
+                        setTimeout(() => {
+                            foodWrapper.dispatchEvent(new CustomEvent('change', { detail: { value: initialVal } }));
+                        }, 100);
                     }
                 }
             });

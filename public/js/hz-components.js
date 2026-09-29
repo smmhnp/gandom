@@ -685,6 +685,7 @@
       this.emptyEl = this.dropdown ? this.dropdown.querySelector('.hz-select__empty') : null;
       this.placeholder = this.el.dataset.placeholder || 'انتخاب کنید...';
       this.submitOnChange = this.el.dataset.submitOnChange === 'true';
+      this.creatable = this.el.dataset.creatable === 'true';
 
       const decodeEntities = (str) => {
         if (!str || typeof str !== 'string' || !str.includes('&')) return str;
@@ -787,6 +788,21 @@
           this.searchQuery = e.target.value.toLowerCase().trim();
           this.renderOptions();
         });
+        this.searchInput.addEventListener('keydown', (e) => {
+          if (e.key === 'Enter') {
+            e.preventDefault();
+            const createBtn = this.dropdown.querySelector('.hz-select__option--create');
+            if (createBtn) {
+              createBtn.click();
+              return;
+            }
+            const firstOpt = this.dropdown.querySelector('.hz-select__option:not(.hz-select__option--create)');
+            if (firstOpt) {
+              firstOpt.click();
+              return;
+            }
+          }
+        });
         if (this.searchClear) {
           this.searchClear.addEventListener('click', () => {
             this.searchInput.value = '';
@@ -879,7 +895,16 @@
       });
 
       this.optionsList.innerHTML = '';
-      if (filtered.length === 0) {
+
+      const exactMatch = this.options.find(opt => {
+        const lbl = String(opt.label || '').toLowerCase().trim();
+        const val = String(opt.value || '').toLowerCase().trim();
+        return lbl === query || val === query;
+      });
+
+      const canCreate = this.creatable && query.length > 0 && !exactMatch;
+
+      if (filtered.length === 0 && !canCreate) {
         if (this.emptyEl) this.emptyEl.style.display = 'flex';
         return;
       }
@@ -915,6 +940,25 @@
 
         this.optionsList.appendChild(item);
       });
+
+      if (canCreate) {
+        const createItem = document.createElement('div');
+        createItem.className = 'hz-select__option hz-select__option--create';
+        const customText = (this.searchInput ? this.searchInput.value : this.searchQuery).trim();
+        createItem.innerHTML = `
+          <i class="fa-solid fa-plus-circle" style="color:var(--primary); font-size:1.05rem;"></i>
+          <span class="hz-select__option-label">افزودن <strong>«${customText}»</strong> به عنوان مورد جدید</span>
+        `;
+        createItem.addEventListener('click', (e) => {
+          e.stopPropagation();
+          const newOpt = { value: customText, label: customText, isCustom: true };
+          if (!this.options.some(o => String(o.value) === customText)) {
+            this.options.unshift(newOpt);
+          }
+          this.selectOption(newOpt);
+        });
+        this.optionsList.appendChild(createItem);
+      }
     }
 
     selectOption(opt) {

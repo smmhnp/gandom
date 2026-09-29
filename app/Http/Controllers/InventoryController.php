@@ -64,9 +64,59 @@ class InventoryController extends Controller
         $user = Auth::user();
 
         try {
+            $catInput = $request->input('category_id');
+            $category = null;
+
+            if ($catInput) {
+                if (is_numeric($catInput)) {
+                    $category = FoodCategory::find($catInput);
+                } else {
+                    $category = FoodCategory::where('name', $catInput)->orWhere('slug', $catInput)->first();
+                    if (!$category) {
+                        $category = FoodCategory::create([
+                            'name' => (string)$catInput,
+                            'slug' => \Illuminate\Support\Str::slug((string)$catInput, '-', null) ?: 'cat-' . uniqid(),
+                            'icon' => '📁',
+                            'description' => 'دسته‌بندی سفارشی',
+                        ]);
+                    }
+                }
+            }
+
+            $foodInput = $request->input('food_item_id');
+            $foodItem = null;
+
+            if (is_numeric($foodInput)) {
+                $foodItem = FoodItem::find($foodInput);
+            } else {
+                $foodItem = FoodItem::where('name', $foodInput)->first();
+                if (!$foodItem) {
+                    $unit = Unit::findOrFail((int)$request->input('unit_id'));
+                    $type = $unit->type ?? 'weight';
+                    $defaultCatId = $category?->id ?? (FoodCategory::first()?->id ?? 1);
+
+                    $foodItem = FoodItem::create([
+                        'category_id' => $defaultCatId,
+                        'name' => (string)$foodInput,
+                        'slug' => \Illuminate\Support\Str::slug((string)$foodInput, '-', null) ?: 'food-' . uniqid(),
+                        'default_unit_id' => $unit->id,
+                        'inventory_type' => $type,
+                        'is_countable' => $type === 'count',
+                        'is_weighable' => $type === 'weight',
+                        'is_volumetric' => $type === 'volume',
+                    ]);
+
+                    $foodItem->allowedUnits()->syncWithoutDetaching([$unit->id]);
+                }
+            }
+
+            if (!$foodItem) {
+                throw new Exception('ماده غذایی یافت نشد.');
+            }
+
             $this->inventoryService->addOrIncrease(
                 user: $user,
-                foodItemId: (int)$request->input('food_item_id'),
+                foodItemId: $foodItem->id,
                 quantity: (float)$request->input('quantity'),
                 unitId: (int)$request->input('unit_id'),
                 minQuantity: $request->filled('minimum_quantity') ? (float)$request->input('minimum_quantity') : 0.0,
@@ -76,7 +126,7 @@ class InventoryController extends Controller
             );
 
             return redirect()->route('inventory.index')
-                ->with('success', 'ماده غذایی با موفقیت به انبار اضافه شد.');
+                ->with('success', "«{$foodItem->name}» با موفقیت به انبار اضافه شد.");
         } catch (Exception $e) {
             return back()->withInput()->with('error', $e->getMessage());
         }
