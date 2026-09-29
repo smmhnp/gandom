@@ -31,38 +31,64 @@
             ];
         })->values()->all();
 
-        $foodsData = $allFoodItems->map(function ($food) {
-            return [
-                'id' => $food->id,
-                'name' => $food->name,
-                'category' => [
-                    'id' => $food->category_id,
-                    'name' => $food->category?->persian_name ?? $food->category?->name,
-                ],
-                'default_unit_id' => $food->default_unit_id,
-                'allowed_units' => $food->allowedUnits->map(fn ($u) => [
-                    'id' => $u->id,
-                    'name' => $u->name,
-                    'symbol' => $u->symbol,
+        // Category options with hierarchy (matching inventory/create.blade.php)
+        $categoryOptions = [];
+        foreach ($categories as $cat) {
+            $categoryOptions[] = [
+                'value' => (string)$cat->id,
+                'label' => $cat->persian_name ?? $cat->name,
+            ];
+            foreach ($cat->children as $sub) {
+                $categoryOptions[] = [
+                    'value' => (string)$sub->id,
+                    'label' => '↳ ' . ($sub->persian_name ?? $sub->name),
+                ];
+            }
+        }
+
+        // Food options, foods grouped by category, and per-food metadata
+        $allFoodOptions = [];
+        $foodsByCategory = [];
+        $foodDataMap = [];
+
+        foreach ($allFoodItems as $food) {
+            $catLabel = $food->category?->persian_name ?? $food->category?->name ?? 'سایر';
+            $catId = (string)$food->category_id;
+            $opt = [
+                'value' => (string)$food->id,
+                'label' => "{$food->name} ({$catLabel})",
+                'category_id' => $catId,
+            ];
+            $allFoodOptions[] = $opt;
+            $foodsByCategory[$catId][] = $opt;
+            $foodDataMap[$food->id] = [
+                'category_id' => $catId,
+                'default_unit' => (string)$food->default_unit_id,
+                'allowed_units' => $food->allowedUnits->map(fn($u) => [
+                    'value' => (string)$u->id,
+                    'label' => ($u->persian_name ?? $u->name) . " ({$u->symbol})",
                 ])->values()->all(),
             ];
-        })->values()->all();
+        }
 
-        $unitsData = $allUnits->map(function ($u) {
-            return [
-                'id' => $u->id,
-                'name' => $u->name,
-                'symbol' => $u->symbol,
-            ];
-        })->values()->all();
+        // All available units
+        $unitOptions = $allUnits->map(fn($u) => [
+            'value' => (string)$u->id,
+            'label' => ($u->persian_name ?? $u->name) . " ({$u->symbol})",
+        ])->values()->all();
     @endphp
 
     <!-- Dynamic Vue 3 Composition API Inventory Manager -->
     <inventory-manager
         :initial-items='@json($itemsData)'
         :categories='@json($categoriesData)'
-        :available-foods='@json($foodsData)'
-        :all-units='@json($unitsData)'
+        :category-options='@json($categoryOptions)'
+        :food-options='@json($allFoodOptions)'
+        :foods-by-category='@json($foodsByCategory)'
+        :food-data-map='@json($foodDataMap)'
+        :unit-options='@json($unitOptions)'
+        :available-foods='@json($allFoodOptions)'
+        :all-units='@json($unitOptions)'
         csrf-token="{{ csrf_token() }}"
         history-url="{{ route('inventory.history') }}"
     ></inventory-manager>
