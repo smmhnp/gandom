@@ -11,6 +11,7 @@ use App\Models\Recipe;
 use App\Models\Unit;
 use App\Services\RecipeAvailabilityService;
 use App\Services\RecipeService;
+use Illuminate\Http\JsonResponse;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
@@ -24,7 +25,7 @@ class RecipeController extends Controller
         protected RecipeAvailabilityService $availabilityService
     ) {}
 
-    public function index(Request $request): View
+    public function index(Request $request): View|JsonResponse
     {
         $user = Auth::user();
 
@@ -60,8 +61,26 @@ class RecipeController extends Controller
         $evaluatedRecipes = $recipes->map(function ($recipe) use ($user, $inventory) {
             $availability = $this->availabilityService->evaluate($recipe, $user, $recipe->servings, $inventory);
             return [
-                'recipe' => $recipe,
-                'availability' => $availability,
+                'recipe' => [
+                    'id' => $recipe->id,
+                    'title' => $recipe->title,
+                    'description' => $recipe->description,
+                    'servings' => (int)$recipe->servings,
+                    'difficulty' => $recipe->difficulty,
+                    'preparation_time' => (int)$recipe->preparation_time,
+                    'cooking_time' => (int)$recipe->cooking_time,
+                    'total_time_minutes' => (int)$recipe->total_time_minutes,
+                    'ingredients_count' => $recipe->ingredients->count(),
+                    'show_url' => route('recipes.show', $recipe),
+                    'confirm_url' => route('meals.confirm', $recipe),
+                ],
+                'availability' => [
+                    'isAvailable' => (bool)$availability->isAvailable,
+                    'status' => $availability->status,
+                    'score' => (int)$availability->score,
+                    'missingCount' => (int)$availability->missingCount,
+                    'shortages' => $availability->shortages,
+                ],
             ];
         });
 
@@ -69,23 +88,36 @@ class RecipeController extends Controller
         if ($request->filled('availability')) {
             $avFilter = $request->input('availability');
             if ($avFilter === 'can_cook') {
-                $evaluatedRecipes = $evaluatedRecipes->filter(fn ($item) => $item['availability']->isAvailable);
+                $evaluatedRecipes = $evaluatedRecipes->filter(fn ($item) => $item['availability']['isAvailable']);
             } elseif ($avFilter === 'almost_available') {
                 $evaluatedRecipes = $evaluatedRecipes->filter(
-                    fn ($item) => !$item['availability']->isAvailable && $item['availability']->status === 'almost_available'
+                    fn ($item) => !$item['availability']['isAvailable'] && $item['availability']['status'] === 'almost_available'
                 );
             }
         }
 
+        $formattedRecipes = $evaluatedRecipes->values()->all();
+
+        $filters = [
+            'search' => $request->input('search', ''),
+            'difficulty' => $request->input('difficulty', ''),
+            'difficulties' => (array)$request->input('difficulties', []),
+            'max_time' => $request->input('max_time', ''),
+            'availability' => $request->input('availability', ''),
+        ];
+
+        if ($request->wantsJson() || $request->ajax() || $request->header('X-Requested-With') === 'XMLHttpRequest') {
+            return response()->json([
+                'success' => true,
+                'recipes' => $formattedRecipes,
+                'total' => count($formattedRecipes),
+                'filters' => $filters,
+            ]);
+        }
+
         return view('recipes.index', [
-            'recipes' => $evaluatedRecipes,
-            'filters' => [
-                'search' => $request->input('search'),
-                'difficulty' => $request->input('difficulty'),
-                'difficulties' => $request->input('difficulties', []),
-                'max_time' => $request->input('max_time'),
-                'availability' => $request->input('availability'),
-            ],
+            'recipes' => $formattedRecipes,
+            'filters' => $filters,
         ]);
     }
 

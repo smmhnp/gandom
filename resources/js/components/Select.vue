@@ -106,7 +106,13 @@ const selectOption = (opt) => {
 
   if (props.submitOnChange && rootRef.value) {
     const form = rootRef.value.closest('form');
-    if (form) form.submit();
+    if (form) {
+      if (typeof form.requestSubmit === 'function') {
+        form.requestSubmit();
+      } else {
+        form.dispatchEvent(new Event('submit', { cancelable: true, bubbles: true }));
+      }
+    }
   }
 };
 
@@ -119,7 +125,13 @@ const clearSelection = (e) => {
 
   if (props.submitOnChange && rootRef.value) {
     const form = rootRef.value.closest('form');
-    if (form) form.submit();
+    if (form) {
+      if (typeof form.requestSubmit === 'function') {
+        form.requestSubmit();
+      } else {
+        form.dispatchEvent(new Event('submit', { cancelable: true, bubbles: true }));
+      }
+    }
   }
 };
 

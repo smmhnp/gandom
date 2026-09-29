@@ -28,7 +28,7 @@ class MealPlannerController extends Controller
     /**
      * "What Can I Cook?" page.
      */
-    public function suggestions(Request $request): View
+    public function suggestions(Request $request): View|JsonResponse
     {
         $user = Auth::user();
         $targetServings = $request->filled('servings') ? (int)$request->input('servings') : null;
@@ -60,14 +60,61 @@ class MealPlannerController extends Controller
             usort($allRanked, $sortByDiff);
         }
 
+        $formatSuggestion = function ($item) {
+            $recipe = $item['recipe'];
+            $avail = $item['availability'];
+            return [
+                'recipe' => [
+                    'id' => $recipe->id,
+                    'title' => $recipe->title,
+                    'description' => $recipe->description,
+                    'servings' => (int)$recipe->servings,
+                    'difficulty' => $recipe->difficulty,
+                    'total_time_minutes' => (int)$recipe->total_time_minutes,
+                    'ingredients_count' => $recipe->ingredients?->count() ?? 0,
+                    'show_url' => route('recipes.show', $recipe),
+                    'confirm_url' => route('meals.confirm', $recipe),
+                ],
+                'availability' => [
+                    'isAvailable' => (bool)$avail->isAvailable,
+                    'status' => $avail->status,
+                    'score' => (int)$avail->score,
+                    'missingCount' => (int)$avail->missingCount,
+                    'shortages' => $avail->shortages,
+                ],
+                'uses_expiring' => (bool)($item['uses_expiring'] ?? false),
+                'penalty' => (float)($item['penalty'] ?? 0),
+                'penalty_reason' => (string)($item['penalty_reason'] ?? ''),
+                'score' => (float)($item['score'] ?? 0),
+            ];
+        };
+
+        $canCookFormatted = array_map($formatSuggestion, $canCook);
+        $almostAvailableFormatted = array_map($formatSuggestion, $almostAvailable);
+
+        $filters = [
+            'meal_type' => $request->input('meal_type', ''),
+            'max_time' => $request->input('max_time', ''),
+            'sort' => $request->input('sort', 'smart_score'),
+        ];
+
+        if ($request->wantsJson() || $request->ajax() || $request->header('X-Requested-With') === 'XMLHttpRequest') {
+            return response()->json([
+                'success' => true,
+                'canCook' => $canCookFormatted,
+                'almostAvailable' => $almostAvailableFormatted,
+                'filters' => $filters,
+            ]);
+        }
+
         return view('meals.suggestions', [
-            'canCook' => $canCook,
-            'canCookSuggestions' => $canCook,
-            'almostAvailable' => $almostAvailable,
-            'almostAvailableSuggestions' => $almostAvailable,
+            'canCook' => $canCookFormatted,
+            'canCookSuggestions' => $canCookFormatted,
+            'almostAvailable' => $almostAvailableFormatted,
+            'almostAvailableSuggestions' => $almostAvailableFormatted,
             'allRanked' => $allRanked,
             'targetServings' => $targetServings,
-            'filters' => $request->all(),
+            'filters' => $filters,
         ]);
     }
 

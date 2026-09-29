@@ -34,6 +34,10 @@ const props = defineProps({
     type: Boolean,
     default: false,
   },
+  submitOnChange: {
+    type: Boolean,
+    default: false,
+  },
   disabled: {
     type: Boolean,
     default: false,
@@ -109,6 +113,19 @@ const toggleDropdown = () => {
   }
 };
 
+const triggerSubmit = () => {
+  if (props.submitOnChange && rootRef.value) {
+    const form = rootRef.value.closest('form');
+    if (form) {
+      if (typeof form.requestSubmit === 'function') {
+        form.requestSubmit();
+      } else {
+        form.dispatchEvent(new Event('submit', { cancelable: true, bubbles: true }));
+      }
+    }
+  }
+};
+
 const toggleOption = (opt) => {
   const idx = selectedValues.value.indexOf(opt.value);
   if (idx > -1) {
@@ -118,6 +135,7 @@ const toggleOption = (opt) => {
   }
   emit('update:modelValue', [...selectedValues.value]);
   emit('change', [...selectedValues.value]);
+  triggerSubmit();
 };
 
 const removeTag = (val, e) => {
@@ -127,6 +145,7 @@ const removeTag = (val, e) => {
     selectedValues.value.splice(idx, 1);
     emit('update:modelValue', [...selectedValues.value]);
     emit('change', [...selectedValues.value]);
+    triggerSubmit();
   }
 };
 
@@ -136,6 +155,7 @@ const clearAll = (e) => {
   emit('update:modelValue', []);
   emit('change', []);
   searchQuery.value = '';
+  triggerSubmit();
 };
 
 const addCustomOption = () => {
@@ -145,6 +165,7 @@ const addCustomOption = () => {
     selectedValues.value.push(q);
     emit('update:modelValue', [...selectedValues.value]);
     emit('change', [...selectedValues.value]);
+    triggerSubmit();
   }
   searchQuery.value = '';
 };

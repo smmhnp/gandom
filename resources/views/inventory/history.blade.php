@@ -13,9 +13,9 @@
         </div>
     </div>
 
-    <!-- Filters -->
+    <!-- Filters (Dynamic AJAX) -->
     <div class="bg-white p-4 rounded-2xl border border-slate-200/80 shadow-xs mb-6">
-        <form method="GET" action="{{ route('inventory.history') }}" class="flex flex-col sm:flex-row flex-wrap items-center gap-3">
+        <form method="GET" action="{{ route('inventory.history') }}" data-ajax-filter="true" data-target="#ajax-history-container" class="flex flex-col sm:flex-row flex-wrap items-center gap-3">
             <div class="w-full sm:w-60">
                 @php
                     $foodOptions = [['value' => '', 'label' => 'همه اقلام غذایی']];
@@ -52,77 +52,80 @@
         </form>
     </div>
 
-    <!-- Transactions Table -->
-    @if ($transactions->count() > 0)
-        <div class="bg-white rounded-2xl border border-slate-200/80 shadow-xs overflow-hidden">
-            <div class="overflow-x-auto">
-                <table class="w-full text-right text-sm text-slate-600">
-                    <thead class="bg-slate-50/80 text-[11px] font-bold text-slate-500 uppercase tracking-wider border-b border-slate-200/80">
-                        <tr>
-                            <th class="px-6 py-3.5">ماده غذایی</th>
-                            <th class="px-4 py-3.5">نوع عملیات</th>
-                            <th class="px-4 py-3.5 text-left">میزان تغییر</th>
-                            <th class="px-4 py-3.5 text-left">قبلی → جدید</th>
-                            <th class="px-6 py-3.5">علت / مرجع</th>
-                            <th class="px-6 py-3.5 text-left">تاریخ و ساعت</th>
-                        </tr>
-                    </thead>
-                    <tbody class="divide-y divide-slate-100">
-                        @foreach ($transactions as $tx)
-                            <tr class="hover:bg-slate-50/50 transition-colors">
-                                <td class="px-6 py-4 font-bold text-slate-900 whitespace-nowrap">
-                                    <span class="ml-1.5 text-emerald-700">{!! $tx->foodItem?->category?->icon_html ?? '<i class="fa-solid fa-bowl-food"></i>' !!}</span>
-                                    {{ $tx->foodItem?->name ?? 'نامشخص' }}
-                                </td>
-                                <td class="px-4 py-4 whitespace-nowrap">
-                                    @php
-                                        $opVariant = match($tx->operation) {
-                                            'manual_add', 'increase' => 'success',
-                                            'consume' => 'primary',
-                                            'decrease' => 'warning',
-                                            'delete' => 'danger',
-                                            default => 'neutral',
-                                        };
-                                        $opLabel = match($tx->operation) {
-                                            'manual_add' => 'افزوده شد',
-                                            'increase' => 'شارژ مجدد (+)',
-                                            'consume' => 'پخت غذا',
-                                            'decrease' => 'کسر موجودی (−)',
-                                            'manual_update' => 'ویرایش دستی',
-                                            'delete' => 'حذف از انبار',
-                                            default => $tx->operation,
-                                        };
-                                    @endphp
-                                    <x-badge :variant="$opVariant" size="sm">
-                                        {{ $opLabel }}
-                                    </x-badge>
-                                </td>
-                                <td class="px-4 py-4 text-left font-black whitespace-nowrap {{ $tx->changed_quantity > 0 ? 'text-emerald-600' : ($tx->changed_quantity < 0 ? 'text-rose-600' : 'text-slate-500') }}">
-                                    {{ $tx->changed_quantity > 0 ? '+' : '' }}{{ (float)$tx->changed_quantity }} {{ $tx->unit?->symbol }}
-                                </td>
-                                <td class="px-4 py-4 text-left font-mono text-xs text-slate-500 whitespace-nowrap">
-                                    {{ (float)$tx->previous_quantity }} → <strong class="text-slate-800">{{ (float)$tx->new_quantity }}</strong> {{ $tx->unit?->symbol }}
-                                </td>
-                                <td class="px-6 py-4 text-xs text-slate-600 max-w-xs truncate">
-                                    {{ $tx->reason ?? '—' }}
-                                </td>
-                                <td class="px-6 py-4 text-left text-xs text-slate-400 whitespace-nowrap">
-                                    {{ $tx->created_at->format('Y/m/d H:i:s') }}
-                                </td>
+    <!-- Dynamic AJAX Container -->
+    <div id="ajax-history-container" class="transition-opacity duration-200">
+        <!-- Transactions Table -->
+        @if ($transactions->count() > 0)
+            <div class="bg-white rounded-2xl border border-slate-200/80 shadow-xs overflow-hidden">
+                <div class="overflow-x-auto">
+                    <table class="w-full text-right text-sm text-slate-600">
+                        <thead class="bg-slate-50/80 text-[11px] font-bold text-slate-500 uppercase tracking-wider border-b border-slate-200/80">
+                            <tr>
+                                <th class="px-6 py-3.5">ماده غذایی</th>
+                                <th class="px-4 py-3.5">نوع عملیات</th>
+                                <th class="px-4 py-3.5 text-left">میزان تغییر</th>
+                                <th class="px-4 py-3.5 text-left">قبلی → جدید</th>
+                                <th class="px-6 py-3.5">علت / مرجع</th>
+                                <th class="px-6 py-3.5 text-left">تاریخ و ساعت</th>
                             </tr>
-                        @endforeach
-                    </tbody>
-                </table>
-            </div>
+                        </thead>
+                        <tbody class="divide-y divide-slate-100">
+                            @foreach ($transactions as $tx)
+                                <tr class="hover:bg-slate-50/50 transition-colors">
+                                    <td class="px-6 py-4 font-bold text-slate-900 whitespace-nowrap">
+                                        <span class="ml-1.5 text-emerald-700">{!! $tx->foodItem?->category?->icon_html ?? '<i class="fa-solid fa-bowl-food"></i>' !!}</span>
+                                        {{ $tx->foodItem?->name ?? 'نامشخص' }}
+                                    </td>
+                                    <td class="px-4 py-4 whitespace-nowrap">
+                                        @php
+                                            $opVariant = match($tx->operation) {
+                                                'manual_add', 'increase' => 'success',
+                                                'consume' => 'primary',
+                                                'decrease' => 'warning',
+                                                'delete' => 'danger',
+                                                default => 'neutral',
+                                            };
+                                            $opLabel = match($tx->operation) {
+                                                'manual_add' => 'افزوده شد',
+                                                'increase' => 'شارژ مجدد (+)',
+                                                'consume' => 'پخت غذا',
+                                                'decrease' => 'کسر موجودی (−)',
+                                                'manual_update' => 'ویرایش دستی',
+                                                'delete' => 'حذف از انبار',
+                                                default => $tx->operation,
+                                            };
+                                        @endphp
+                                        <x-badge :variant="$opVariant" size="sm">
+                                            {{ $opLabel }}
+                                        </x-badge>
+                                    </td>
+                                    <td class="px-4 py-4 text-left font-black whitespace-nowrap {{ $tx->changed_quantity > 0 ? 'text-emerald-600' : ($tx->changed_quantity < 0 ? 'text-rose-600' : 'text-slate-500') }}">
+                                        {{ $tx->changed_quantity > 0 ? '+' : '' }}{{ (float)$tx->changed_quantity }} {{ $tx->unit?->symbol }}
+                                    </td>
+                                    <td class="px-4 py-4 text-left font-mono text-xs text-slate-500 whitespace-nowrap">
+                                        {{ (float)$tx->previous_quantity }} → <strong class="text-slate-800">{{ (float)$tx->new_quantity }}</strong> {{ $tx->unit?->symbol }}
+                                    </td>
+                                    <td class="px-6 py-4 text-xs text-slate-600 max-w-xs truncate">
+                                        {{ $tx->reason ?? '—' }}
+                                    </td>
+                                    <td class="px-6 py-4 text-left text-xs text-slate-400 whitespace-nowrap">
+                                        {{ $tx->created_at->format('Y/m/d H:i:s') }}
+                                    </td>
+                                </tr>
+                            @endforeach
+                        </tbody>
+                    </table>
+                </div>
 
-            <div class="px-6 py-4 border-t border-slate-100 bg-slate-50/50">
-                {{ $transactions->links() }}
+                <div class="px-6 py-4 border-t border-slate-100 bg-slate-50/50">
+                    {{ $transactions->links() }}
+                </div>
             </div>
-        </div>
-    @else
-        <x-empty-state 
-            title="هیچ تاریخچه‌ای ثبت نشده است" 
-            description="کلیه تراکنش‌های افزودن، ویرایش و مصرف غذا در این جدول ذخیره می‌شوند." 
-            icon="folder-open" />
-    @endif
+        @else
+            <x-empty-state 
+                title="هیچ تاریخچه‌ای ثبت نشده است" 
+                description="کلیه تراکنش‌های افزودن، ویرایش و مصرف غذا در این جدول ذخیره می‌شوند." 
+                icon="folder-open" />
+        @endif
+    </div>
 </x-layout>
