@@ -1,4 +1,46 @@
 <x-layout title="افزودن ماده اولیه به انبار">
+    @php
+        $foodOptions = [];
+        $foodDataMap = [];
+        foreach ($categories as $cat) {
+            foreach ($cat->foodItems as $food) {
+                $catLabel = $cat->persian_name ?? $cat->name;
+                $foodOptions[] = [
+                    'value' => (string)$food->id,
+                    'label' => "{$food->name} ({$catLabel})",
+                ];
+                $foodDataMap[$food->id] = [
+                    'default_unit' => (string)$food->default_unit_id,
+                    'allowed_units' => $food->allowedUnits->map(fn($u) => [
+                        'value' => (string)$u->id,
+                        'label' => ($u->persian_name ?? $u->name) . " ({$u->symbol})",
+                    ])->values()->all(),
+                ];
+            }
+            foreach ($cat->children as $sub) {
+                foreach ($sub->foodItems as $food) {
+                    $subLabel = $sub->persian_name ?? $sub->name;
+                    $foodOptions[] = [
+                        'value' => (string)$food->id,
+                        'label' => "{$food->name} ({$subLabel})",
+                    ];
+                    $foodDataMap[$food->id] = [
+                        'default_unit' => (string)$food->default_unit_id,
+                        'allowed_units' => $food->allowedUnits->map(fn($u) => [
+                            'value' => (string)$u->id,
+                            'label' => ($u->persian_name ?? $u->name) . " ({$u->symbol})",
+                        ])->values()->all(),
+                    ];
+                }
+            }
+        }
+
+        $unitOptions = $units->map(fn($u) => [
+            'value' => (string)$u->id,
+            'label' => ($u->persian_name ?? $u->name) . " ({$u->symbol})",
+        ])->values()->all();
+    @endphp
+
     <div class="max-w-2xl mx-auto">
         <div class="mb-6 flex items-center justify-between">
             <div>
@@ -20,42 +62,8 @@
                 <label for="food_item_id" class="block text-xs font-bold text-slate-700 uppercase tracking-wider mb-2">
                     انتخاب ماده غذایی <span class="text-rose-500">*</span>
                 </label>
-
-                <!-- Search helper filter -->
-                <div class="mb-2">
-                    <input type="text" id="food_search_filter" placeholder="فیلتر سریع (مثلاً پیاز، مرغ، تخم‌مرغ)..." 
-                           class="w-full px-3.5 py-2 rounded-xl border border-slate-200 text-xs focus:outline-none focus:ring-2 focus:ring-emerald-500 bg-slate-50/50">
-                </div>
-
-                <select id="food_item_id" name="food_item_id" required 
-                        class="w-full px-4 py-2.5 rounded-xl border border-slate-200 text-sm focus:outline-none focus:ring-2 focus:ring-emerald-500">
-                    <option value="">-- یک ماده غذایی انتخاب کنید --</option>
-                    @foreach ($categories as $cat)
-                        <optgroup label="{{ $cat->icon ?? '📁' }} {{ $cat->persian_name }}">
-                            @foreach ($cat->foodItems as $food)
-                                <option value="{{ $food->id }}" 
-                                        data-default-unit="{{ $food->default_unit_id }}"
-                                        data-allowed-units="{{ json_encode($food->allowedUnits->map(fn($u) => ['id' => $u->id, 'symbol' => $u->symbol, 'name' => $u->persian_name ?? $u->name])) }}"
-                                        {{ old('food_item_id') == $food->id ? 'selected' : '' }}>
-                                    {{ $food->name }} ({{ $food->category?->persian_name ?? $food->category?->name }})
-                                </option>
-                            @endforeach
-                        </optgroup>
-                        @foreach ($cat->children as $sub)
-                            <optgroup label="&nbsp;&nbsp;↳ {{ $sub->persian_name }}">
-                                @foreach ($sub->foodItems as $food)
-                                    <option value="{{ $food->id }}" 
-                                            data-default-unit="{{ $food->default_unit_id }}"
-                                            data-allowed-units="{{ json_encode($food->allowedUnits->map(fn($u) => ['id' => $u->id, 'symbol' => $u->symbol, 'name' => $u->persian_name ?? $u->name])) }}"
-                                            {{ old('food_item_id') == $food->id ? 'selected' : '' }}>
-                                        {{ $food->name }}
-                                    </option>
-                                @endforeach
-                            </optgroup>
-                        @endforeach
-                    @endforeach
-                </select>
-                <p class="text-xs text-slate-400 mt-1">ماده مورد نظر را از بانک جامع مواد غذایی انتخاب کنید.</p>
+                <x-select name="food_item_id" id="food_item_id" :value="old('food_item_id')" :options="$foodOptions" placeholder="-- یک ماده غذایی انتخاب کنید --" />
+                <p class="text-xs text-slate-400 mt-1">ماده مورد نظر را از بانک جامع مواد غذایی انتخاب کنید (با جستجوی زنده هوشمند).</p>
             </div>
 
             <!-- Quantity & Dynamic Unit Input -->
@@ -73,15 +81,7 @@
                     <label for="unit_id" class="block text-xs font-bold text-slate-700 uppercase tracking-wider mb-2">
                         واحد اندازه‌گیری <span class="text-rose-500">*</span>
                     </label>
-                    <select id="unit_id" name="unit_id" required 
-                            class="w-full px-4 py-2.5 rounded-xl border border-slate-200 text-sm focus:outline-none focus:ring-2 focus:ring-emerald-500 bg-white">
-                        <option value="">-- انتخاب واحد --</option>
-                        @foreach ($units as $unit)
-                            <option value="{{ $unit->id }}" {{ old('unit_id') == $unit->id ? 'selected' : '' }}>
-                                {{ $unit->name }} ({{ $unit->symbol }})
-                            </option>
-                        @endforeach
-                    </select>
+                    <x-select name="unit_id" id="unit_id" :value="old('unit_id')" :options="$unitOptions" placeholder="-- انتخاب واحد --" />
                     <p id="unit_hint" class="text-[11px] text-emerald-600 font-semibold mt-1">
                         واحدهای مجاز بر اساس نوع ماده انتخابی فیلتر می‌شوند.
                     </p>
@@ -128,58 +128,37 @@
         </form>
     </div>
 
-    <!-- Client Script for Food Search Filtering and Dynamic Allowed Units Update -->
+    <!-- Client Script for Dynamic Allowed Units Update -->
     <x-slot:scripts>
         <script>
+            const foodDataMap = {!! json_encode($foodDataMap) !!};
+
             document.addEventListener('DOMContentLoaded', function () {
-                const foodSelect = document.getElementById('food_item_id');
-                const unitSelect = document.getElementById('unit_id');
-                const searchFilter = document.getElementById('food_search_filter');
-                const allFoodOptions = Array.from(foodSelect.querySelectorAll('option:not([value=""])'));
+                const foodWrapper = document.getElementById('food_item_id_wrapper');
+                const unitWrapper = document.getElementById('unit_id_wrapper');
 
-                function updateAllowedUnits() {
-                    const selected = foodSelect.selectedOptions[0];
-                    if (!selected || !selected.value) return;
-
-                    const allowedData = selected.getAttribute('data-allowed-units');
-                    const defaultUnitId = selected.getAttribute('data-default-unit');
-
-                    if (allowedData) {
-                        try {
-                            const allowedUnits = JSON.parse(allowedData);
-                            unitSelect.innerHTML = '<option value="">-- انتخاب واحد --</option>';
-                            allowedUnits.forEach(u => {
-                                const opt = document.createElement('option');
-                                opt.value = u.id;
-                                opt.textContent = `${u.name} (${u.symbol})`;
-                                if (u.id == defaultUnitId) {
-                                    opt.selected = true;
-                                }
-                                unitSelect.appendChild(opt);
-                            });
-                        } catch (e) {
-                            console.error('Error parsing allowed units', e);
+                function onFoodChange(foodId) {
+                    if (!foodId || !foodDataMap[foodId]) return;
+                    const data = foodDataMap[foodId];
+                    if (unitWrapper && unitWrapper._hzSelect) {
+                        unitWrapper._hzSelect.setOptions(data.allowed_units);
+                        if (data.default_unit) {
+                            unitWrapper._hzSelect.setValue(data.default_unit);
                         }
                     }
                 }
 
-                foodSelect.addEventListener('change', updateAllowedUnits);
-                if (foodSelect.value) {
-                    updateAllowedUnits();
-                }
-
-                if (searchFilter) {
-                    searchFilter.addEventListener('input', function (e) {
-                        const term = e.target.value.toLowerCase().trim();
-                        allFoodOptions.forEach(opt => {
-                            const text = opt.textContent.toLowerCase();
-                            if (text.includes(term)) {
-                                opt.style.display = '';
-                            } else {
-                                opt.style.display = 'none';
-                            }
-                        });
+                if (foodWrapper) {
+                    foodWrapper.addEventListener('change', function (e) {
+                        const val = e.detail ? e.detail.value : (foodWrapper.querySelector('input[type="hidden"]')?.value);
+                        onFoodChange(val);
                     });
+
+                    // Trigger if initial value exists
+                    const initialVal = foodWrapper.querySelector('input[type="hidden"]')?.value;
+                    if (initialVal) {
+                        setTimeout(() => onFoodChange(initialVal), 100);
+                    }
                 }
             });
         </script>

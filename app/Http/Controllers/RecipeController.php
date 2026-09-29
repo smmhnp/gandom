@@ -39,7 +39,12 @@ class RecipeController extends Controller
             });
         }
 
-        if ($request->filled('difficulty')) {
+        if ($request->filled('difficulties')) {
+            $diffs = array_filter((array)$request->input('difficulties'));
+            if (!empty($diffs)) {
+                $query->whereIn('difficulty', $diffs);
+            }
+        } elseif ($request->filled('difficulty')) {
             $query->where('difficulty', $request->input('difficulty'));
         }
 
@@ -74,7 +79,7 @@ class RecipeController extends Controller
 
         return view('recipes.index', [
             'recipes' => $evaluatedRecipes,
-            'filters' => $request->only(['search', 'difficulty', 'max_time', 'availability']),
+            'filters' => $request->only(['search', 'difficulty', 'difficulties', 'max_time', 'availability']),
         ]);
     }
 

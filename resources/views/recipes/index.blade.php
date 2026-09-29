@@ -31,14 +31,13 @@
                        class="w-full pr-10 pl-4 py-2 rounded-xl border border-slate-200 text-sm focus:outline-none focus:ring-2 focus:ring-emerald-500">
             </div>
 
-            <!-- Difficulty -->
-            <div class="w-full md:w-44">
-                <x-select name="difficulty" :value="$filters['difficulty'] ?? ''" :options="[
-                    '' => 'همه درجه‌ها',
-                    'easy' => 'ساده',
-                    'medium' => 'متوسط',
-                    'hard' => 'سخت',
-                ]" placeholder="همه درجه‌ها" submit-on-change />
+            <!-- Difficulty Multi-Select -->
+            <div class="w-full md:w-56">
+                <x-multi-select name="difficulties" :value="$filters['difficulties'] ?? ($filters['difficulty'] ? [$filters['difficulty']] : [])" :options="[
+                    ['value' => 'easy', 'label' => 'ساده'],
+                    ['value' => 'medium', 'label' => 'متوسط'],
+                    ['value' => 'hard', 'label' => 'سخت'],
+                ]" placeholder="درجه سختی..." />
             </div>
 
             <!-- Max Time -->

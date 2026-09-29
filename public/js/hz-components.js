@@ -959,6 +959,38 @@
         }
       }
     }
+
+    setOptions(newOptions) {
+      this.options = newOptions;
+      this.el.dataset.options = JSON.stringify(newOptions);
+      const exists = this.isMulti
+        ? this.modelValue.some(v => this.options.some(o => String(o.value) === String(v)))
+        : this.options.some(o => String(o.value) === String(this.modelValue));
+      if (!exists) {
+        this.modelValue = this.isMulti ? [] : '';
+        this.updateValue();
+      }
+      this.renderOptions();
+      this.updateDisplay();
+    }
+
+    setValue(val) {
+      if (this.isMulti) {
+        this.modelValue = Array.isArray(val) ? val.map(String) : (val ? [String(val)] : []);
+      } else {
+        this.modelValue = val !== null && val !== undefined ? String(val) : '';
+      }
+      this.updateValue();
+      this.renderOptions();
+      this.updateDisplay();
+    }
+
+    clear() {
+      this.modelValue = this.isMulti ? [] : '';
+      this.updateValue();
+      this.renderOptions();
+      this.updateDisplay();
+    }
   }
 
   // ==========================================================================

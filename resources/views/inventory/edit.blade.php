@@ -42,14 +42,13 @@
                     <label for="unit_id" class="block text-xs font-bold text-slate-700 uppercase tracking-wider mb-2">
                         واحد اندازه‌گیری <span class="text-rose-500">*</span>
                     </label>
-                    <select id="unit_id" name="unit_id" required 
-                            class="w-full px-4 py-2.5 rounded-xl border border-slate-200 text-sm focus:outline-none focus:ring-2 focus:ring-emerald-500 bg-white">
-                        @foreach ($units as $unit)
-                            <option value="{{ $unit->id }}" {{ old('unit_id', $inventory->unit_id) == $unit->id ? 'selected' : '' }}>
-                                {{ $unit->persian_name ?? $unit->name }} ({{ $unit->symbol }})
-                            </option>
-                        @endforeach
-                    </select>
+                    @php
+                        $unitOptions = $units->map(fn($u) => [
+                            'value' => (string)$u->id,
+                            'label' => ($u->persian_name ?? $u->name) . " ({$u->symbol})",
+                        ])->values()->all();
+                    @endphp
+                    <x-select name="unit_id" id="unit_id" :value="old('unit_id', $inventory->unit_id)" :options="$unitOptions" placeholder="انتخاب واحد..." />
                 </div>
             </div>
 

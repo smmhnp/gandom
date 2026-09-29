@@ -39,10 +39,10 @@
                        class="w-full pr-10 pl-4 py-2 rounded-xl border border-slate-200 text-sm focus:outline-none focus:ring-2 focus:ring-emerald-500">
             </div>
 
-            <!-- Category Filter Dropdown -->
-            <div class="w-full md:w-60">
+            <!-- Category Filter Multi-Select -->
+            <div class="w-full md:w-64">
                 @php
-                    $catOptions = [['value' => '', 'label' => 'همه دسته‌بندی‌ها']];
+                    $catOptions = [];
                     foreach ($categories as $cat) {
                         $catOptions[] = [
                             'value' => (string)$cat->id,
@@ -56,7 +56,7 @@
                         }
                     }
                 @endphp
-                <x-select name="category" :value="$filters['category'] ?? ''" :options="$catOptions" placeholder="همه دسته‌بندی‌ها" submit-on-change />
+                <x-multi-select name="categories" :value="$filters['categories'] ?? ($filters['category'] ? [$filters['category']] : [])" :options="$catOptions" placeholder="انتخاب دسته‌بندی‌ها..." />
             </div>
 
             <!-- Sort By -->

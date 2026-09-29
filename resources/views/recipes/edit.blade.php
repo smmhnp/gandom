@@ -172,34 +172,71 @@
                 row.className = 'ingredient-row p-4 rounded-2xl bg-slate-50 border border-slate-200/80 flex flex-col md:flex-row items-start md:items-center gap-3';
                 row.dataset.index = index;
 
-                let foodOptions = '<option value="">-- انتخاب ماده غذایی --</option>';
-                availableFoods.forEach(f => {
-                    const sel = (initial.food_item_id == f.id) ? 'selected' : '';
-                    foodOptions += `<option value="${f.id}" ${sel}>${f.name} (${f.category})</option>`;
-                });
+                const foodSelectOptions = availableFoods.map(f => ({
+                    value: String(f.id),
+                    label: `${f.name} (${f.category})`
+                }));
+
+                let initialUnitOptions = [];
+                if (initial.food_item_id) {
+                    const f = availableFoods.find(item => item.id == initial.food_item_id);
+                    if (f) {
+                        initialUnitOptions = f.allowed_units.map(u => ({
+                            value: String(u.id),
+                            label: `${u.name} (${u.symbol})`
+                        }));
+                    }
+                }
+
+                const foodOptionsJson = JSON.stringify(foodSelectOptions).replace(/"/g, '&quot;');
+                const unitOptionsJson = JSON.stringify(initialUnitOptions).replace(/"/g, '&quot;');
 
                 row.innerHTML = `
                     <div class="flex-1 w-full md:w-auto">
-                        <select name="ingredients[${index}][food_item_id]" required class="food-select w-full px-3 py-2 rounded-xl border border-slate-200 text-xs focus:ring-2 focus:ring-emerald-500 bg-white">
-                            ${foodOptions}
-                        </select>
+                        <div class="hz-select food-hz-select" data-hz-select data-name="ingredients[${index}][food_item_id]" data-value="${initial.food_item_id || ''}" data-placeholder="انتخاب ماده غذایی..." data-options="${foodOptionsJson}">
+                            <div class="hz-select__hidden-inputs">
+                                <input type="hidden" name="ingredients[${index}][food_item_id]" value="${initial.food_item_id || ''}">
+                            </div>
+                            <div class="hz-select__trigger" tabindex="0">
+                                <span class="hz-select__value hz-select__value--placeholder">انتخاب ماده غذایی...</span>
+                                <span class="hz-select__arrow"><i class="fa-solid fa-chevron-down"></i></span>
+                            </div>
+                            <div class="hz-select__dropdown" style="display: none;">
+                                <div class="hz-select__search-wrapper">
+                                    <i class="fa-solid fa-magnifying-glass hz-select__search-icon"></i>
+                                    <input type="text" class="hz-select__search" placeholder="جستجو..." autocomplete="off">
+                                    <button type="button" class="hz-select__search-clear" title="پاک کردن"><i class="fa-solid fa-xmark"></i></button>
+                                </div>
+                                <div class="hz-select__options"></div>
+                                <div class="hz-select__empty" style="display: none;"><i class="fa-regular fa-folder-open"></i><span>موردی یافت نشد</span></div>
+                            </div>
+                        </div>
                     </div>
 
                     <div class="w-full md:w-28 flex items-center">
                         <input type="number" step="any" min="0.0001" name="ingredients[${index}][quantity]" required 
                                value="${initial.quantity || ''}" placeholder="مقدار" 
-                               class="w-full px-3 py-2 rounded-xl border border-slate-200 text-xs focus:ring-2 focus:ring-emerald-500 bg-white">
+                               class="w-full px-3 py-2.5 rounded-xl border border-slate-200 text-xs focus:ring-2 focus:ring-emerald-500 bg-white">
                     </div>
 
-                    <div class="w-full md:w-36">
-                        <select name="ingredients[${index}][unit_id]" required class="unit-select w-full px-3 py-2 rounded-xl border border-slate-200 text-xs focus:ring-2 focus:ring-emerald-500 bg-white">
-                            <option value="">واحد</option>
-                        </select>
+                    <div class="w-full md:w-44">
+                        <div class="hz-select unit-hz-select" data-hz-select data-name="ingredients[${index}][unit_id]" data-value="${initial.unit_id || ''}" data-placeholder="انتخاب واحد..." data-options="${unitOptionsJson}">
+                            <div class="hz-select__hidden-inputs">
+                                <input type="hidden" name="ingredients[${index}][unit_id]" value="${initial.unit_id || ''}">
+                            </div>
+                            <div class="hz-select__trigger" tabindex="0">
+                                <span class="hz-select__value hz-select__value--placeholder">انتخاب واحد...</span>
+                                <span class="hz-select__arrow"><i class="fa-solid fa-chevron-down"></i></span>
+                            </div>
+                            <div class="hz-select__dropdown" style="display: none;">
+                                <div class="hz-select__options"></div>
+                            </div>
+                        </div>
                     </div>
 
                     <div class="flex-1 w-full md:w-auto">
                         <input type="text" name="ingredients[${index}][notes]" value="${initial.notes || ''}" placeholder="توضیحات (مثلاً نگینی خرد شده)"
-                               class="w-full px-3 py-2 rounded-xl border border-slate-200 text-xs focus:ring-2 focus:ring-emerald-500 bg-white">
+                               class="w-full px-3 py-2.5 rounded-xl border border-slate-200 text-xs focus:ring-2 focus:ring-emerald-500 bg-white">
                     </div>
 
                     <div class="flex items-center space-x-2 space-x-reverse shrink-0">
@@ -216,32 +253,26 @@
                 `;
 
                 container.appendChild(row);
+                window.initHzComponents(row);
 
-                const foodSelect = row.querySelector('.food-select');
-                const unitSelect = row.querySelector('.unit-select');
+                const foodWrapper = row.querySelector('.food-hz-select');
+                const unitWrapper = row.querySelector('.unit-hz-select');
                 const removeBtn = row.querySelector('.remove-btn');
 
-                function updateUnits() {
-                    const foodId = foodSelect.value;
-                    const food = availableFoods.find(f => f.id == foodId);
-                    unitSelect.innerHTML = '<option value="">واحد</option>';
-                    if (food) {
-                        food.allowed_units.forEach(u => {
-                            const opt = document.createElement('option');
-                            opt.value = u.id;
-                            opt.textContent = `${u.name} (${u.symbol})`;
-                            if (initial.unit_id == u.id || (!initial.unit_id && u.id == food.default_unit_id)) {
-                                opt.selected = true;
-                            }
-                            unitSelect.appendChild(opt);
-                        });
+                foodWrapper.addEventListener('change', function (e) {
+                    const foodId = e.detail ? e.detail.value : foodWrapper.querySelector('input[type="hidden"]')?.value;
+                    const food = availableFoods.find(f => String(f.id) === String(foodId));
+                    if (food && unitWrapper && unitWrapper._hzSelect) {
+                        const allowed = food.allowed_units.map(u => ({
+                            value: String(u.id),
+                            label: `${u.name} (${u.symbol})`
+                        }));
+                        unitWrapper._hzSelect.setOptions(allowed);
+                        if (food.default_unit_id) {
+                            unitWrapper._hzSelect.setValue(food.default_unit_id);
+                        }
                     }
-                }
-
-                foodSelect.addEventListener('change', updateUnits);
-                if (initial.food_item_id) {
-                    updateUnits();
-                }
+                });
 
                 removeBtn.addEventListener('click', () => row.remove());
             }

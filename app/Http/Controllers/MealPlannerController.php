@@ -34,12 +34,37 @@ class MealPlannerController extends Controller
 
         $suggestions = $this->suggestionService->getSuggestions($user, $targetServings);
 
+        $canCook = $suggestions['can_cook'];
+        $almostAvailable = $suggestions['almost_available'];
+        $allRanked = $suggestions['all_ranked'];
+
+        if ($request->filled('max_time')) {
+            $maxTime = (int)$request->input('max_time');
+            $canCook = array_values(array_filter($canCook, fn($s) => $s['recipe']->total_time_minutes <= $maxTime));
+            $almostAvailable = array_values(array_filter($almostAvailable, fn($s) => $s['recipe']->total_time_minutes <= $maxTime));
+            $allRanked = array_values(array_filter($allRanked, fn($s) => $s['recipe']->total_time_minutes <= $maxTime));
+        }
+
+        $sort = $request->input('sort');
+        if ($sort === 'time') {
+            $sortByTime = fn($a, $b) => $a['recipe']->total_time_minutes <=> $b['recipe']->total_time_minutes;
+            usort($canCook, $sortByTime);
+            usort($almostAvailable, $sortByTime);
+            usort($allRanked, $sortByTime);
+        } elseif ($sort === 'difficulty') {
+            $diffWeights = ['easy' => 1, 'medium' => 2, 'hard' => 3];
+            $sortByDiff = fn($a, $b) => ($diffWeights[$a['recipe']->difficulty] ?? 2) <=> ($diffWeights[$b['recipe']->difficulty] ?? 2);
+            usort($canCook, $sortByDiff);
+            usort($almostAvailable, $sortByDiff);
+            usort($allRanked, $sortByDiff);
+        }
+
         return view('meals.suggestions', [
-            'canCook' => $suggestions['can_cook'],
-            'canCookSuggestions' => $suggestions['can_cook'],
-            'almostAvailable' => $suggestions['almost_available'],
-            'almostAvailableSuggestions' => $suggestions['almost_available'],
-            'allRanked' => $suggestions['all_ranked'],
+            'canCook' => $canCook,
+            'canCookSuggestions' => $canCook,
+            'almostAvailable' => $almostAvailable,
+            'almostAvailableSuggestions' => $almostAvailable,
+            'allRanked' => $allRanked,
             'targetServings' => $targetServings,
             'filters' => $request->all(),
         ]);

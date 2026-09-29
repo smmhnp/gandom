@@ -36,7 +36,14 @@ class InventoryService
             });
         }
 
-        if (!empty($filters['category'])) {
+        if (!empty($filters['categories'])) {
+            $catIds = array_filter((array)$filters['categories']);
+            if (!empty($catIds)) {
+                $query->whereHas('foodItem.category', function (Builder $q) use ($catIds) {
+                    $q->whereIn('id', $catIds)->orWhereIn('parent_id', $catIds);
+                });
+            }
+        } elseif (!empty($filters['category'])) {
             $cat = $filters['category'];
             $query->whereHas('foodItem.category', function (Builder $q) use ($cat) {
                 if (is_numeric($cat)) {

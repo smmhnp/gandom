@@ -30,6 +30,7 @@ class InventoryController extends Controller
         $filters = [
             'search' => $request->input('search'),
             'category' => $request->input('category'),
+            'categories' => $request->input('categories'),
             'low_stock' => $request->boolean('low_stock'),
             'expiring_soon' => $request->boolean('expiring_soon'),
             'expired' => $request->boolean('expired'),
