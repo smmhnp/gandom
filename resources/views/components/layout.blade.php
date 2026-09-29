@@ -105,7 +105,8 @@
         svg:not(.svg-inline--fa) { max-width: 100%; display: inline-block; vertical-align: middle; }
     </style>
 </head>
-<body class="h-full flex flex-col text-slate-800 antialiased font-sans selection:bg-emerald-500 selection:text-white">
+<body class="h-full text-slate-800 antialiased font-sans selection:bg-emerald-500 selection:text-white">
+<div id="app" class="h-full flex flex-col">
 
     <!-- Top Navigation Bar -->
     <header class="sticky top-0 z-40 bg-white/95 backdrop-blur-md border-b border-slate-200 shadow-xs">
@@ -274,6 +275,7 @@
             </div>
         </div>
     </footer>
+</div>
 
     <!-- Vanilla JS for Mobile Menu Toggle -->
     <script>
