@@ -10,6 +10,7 @@ import Select from './components/Select.vue';
 import MultiSelect from './components/MultiSelect.vue';
 import Navbar from './components/Navbar.vue';
 import FlashAlert from './components/FlashAlert.vue';
+import QuickAdjust from './components/QuickAdjust.vue';
 
 const app = createApp({});
 
@@ -39,6 +40,7 @@ app.component('AppNavbar', Navbar);
 app.component('Navbar', Navbar);
 
 app.component('FlashAlert', FlashAlert);
+app.component('QuickAdjust', QuickAdjust);
 
 // Mount to #app in layout
 if (document.getElementById('app')) {
