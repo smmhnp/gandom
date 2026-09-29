@@ -65,4 +65,48 @@ class FoodItemController extends Controller
             ]),
         ]);
     }
+
+    /**
+     * Create a new food item dynamically.
+     */
+    public function store(Request $request): JsonResponse
+    {
+        $validated = $request->validate([
+            'name' => 'required|string|max:255',
+            'category_id' => 'required|exists:food_categories,id',
+            'default_unit_id' => 'required|exists:units,id',
+        ]);
+
+        $unit = \App\Models\Unit::findOrFail($validated['default_unit_id']);
+        $type = $unit->type ?? 'weight';
+
+        $food = FoodItem::create([
+            'category_id' => $validated['category_id'],
+            'name' => $validated['name'],
+            'slug' => \Illuminate\Support\Str::slug($validated['name'], '-', null) ?: 'food-' . uniqid(),
+            'default_unit_id' => $unit->id,
+            'inventory_type' => $type,
+            'is_countable' => $type === 'count',
+            'is_weighable' => $type === 'weight',
+            'is_volumetric' => $type === 'volume',
+        ]);
+
+        $food->allowedUnits()->syncWithoutDetaching([$unit->id]);
+
+        return response()->json([
+            'success' => true,
+            'message' => "ماده غذایی «{$food->name}» با موفقیت افزوده شد.",
+            'food' => [
+                'id' => $food->id,
+                'name' => $food->name,
+                'default_unit_id' => $food->default_unit_id,
+                'category_id' => $food->category_id,
+                'allowed_units' => [[
+                    'id' => $unit->id,
+                    'name' => $unit->name,
+                    'symbol' => $unit->symbol,
+                ]],
+            ],
+        ]);
+    }
 }

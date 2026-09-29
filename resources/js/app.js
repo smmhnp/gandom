@@ -11,6 +11,8 @@ import MultiSelect from './components/MultiSelect.vue';
 import Navbar from './components/Navbar.vue';
 import FlashAlert from './components/FlashAlert.vue';
 import QuickAdjust from './components/QuickAdjust.vue';
+import InventoryManager from './components/InventoryManager.vue';
+import RecipeBuilder from './components/RecipeBuilder.vue';
 
 const app = createApp({});
 
@@ -41,6 +43,8 @@ app.component('Navbar', Navbar);
 
 app.component('FlashAlert', FlashAlert);
 app.component('QuickAdjust', QuickAdjust);
+app.component('InventoryManager', InventoryManager);
+app.component('RecipeBuilder', RecipeBuilder);
 
 // Mount to #app in layout
 if (document.getElementById('app')) {

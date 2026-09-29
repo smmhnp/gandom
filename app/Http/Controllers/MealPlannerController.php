@@ -10,6 +10,7 @@ use App\Services\MealConsumptionService;
 use App\Services\MealSuggestionService;
 use App\Services\RecipeAvailabilityService;
 use Exception;
+use Illuminate\Http\JsonResponse;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
@@ -95,7 +96,7 @@ class MealPlannerController extends Controller
     /**
      * Execute confirmed meal: Deduct inventory transactionally.
      */
-    public function consume(ConfirmMealRequest $request): RedirectResponse
+    public function consume(ConfirmMealRequest $request): RedirectResponse|JsonResponse
     {
         $user = Auth::user();
         $recipe = Recipe::findOrFail($request->input('recipe_id'));
@@ -115,14 +116,37 @@ class MealPlannerController extends Controller
                 eatenAt: $eatenAt
             );
 
+            if ($request->wantsJson() || $request->ajax()) {
+                return response()->json([
+                    'success' => true,
+                    'message' => "پخت وعده غذایی ({$recipe->title}) با موفقیت ثبت شد و مقادیر از موجودی انبار کسر گردید.",
+                    'redirect_url' => route('meals.history'),
+                ]);
+            }
+
             return redirect()->route('meals.history')
                 ->with('success', "پخت وعده غذایی ({$recipe->title}) با موفقیت ثبت شد و مقادیر از موجودی انبار کسر گردید.");
         } catch (InsufficientInventoryException $e) {
+            if ($request->wantsJson() || $request->ajax()) {
+                return response()->json([
+                    'success' => false,
+                    'message' => $e->getMessage(),
+                    'shortages' => $e->getShortages(),
+                ], 422);
+            }
+
             return back()->withInput()->with('insufficient_error', [
                 'message' => $e->getMessage(),
                 'shortages' => $e->getShortages(),
             ]);
         } catch (Exception $e) {
+            if ($request->wantsJson() || $request->ajax()) {
+                return response()->json([
+                    'success' => false,
+                    'message' => $e->getMessage(),
+                ], 422);
+            }
+
             return back()->withInput()->with('error', $e->getMessage());
         }
     }

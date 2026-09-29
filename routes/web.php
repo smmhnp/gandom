@@ -62,5 +62,6 @@ Route::middleware([EnsureAuthenticated::class])->group(function () {
 
     // Food Helpers & Live Search
     Route::get('/foods/search', [FoodItemController::class, 'search'])->name('foods.search');
+    Route::post('/foods', [FoodItemController::class, 'store'])->name('foods.store');
     Route::get('/foods/{foodItem}/units', [FoodItemController::class, 'showUnits'])->name('foods.units');
 });

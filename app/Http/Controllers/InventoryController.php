@@ -12,6 +12,7 @@ use App\Models\InventoryTransaction;
 use App\Models\Unit;
 use App\Services\InventoryService;
 use Exception;
+use Illuminate\Http\JsonResponse;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
@@ -41,13 +42,16 @@ class InventoryController extends Controller
         $groupedItems = $this->inventoryService->getGroupedByCategory($items);
         $categories = FoodCategory::roots()->with('children')->orderBy('name')->get();
 
+        $allFoodItems = FoodItem::with(['allowedUnits', 'defaultUnit', 'category'])->orderBy('name')->get();
+        $allUnits = Unit::orderBy('name')->get();
+
         $stats = [
             'total_items' => $items->count(),
             'low_stock_count' => $items->filter->isLowStock()->count(),
             'expiring_count' => $items->filter->isExpiringSoon(7)->count(),
         ];
 
-        return view('inventory.index', compact('items', 'groupedItems', 'categories', 'filters', 'stats'));
+        return view('inventory.index', compact('items', 'groupedItems', 'categories', 'filters', 'stats', 'allFoodItems', 'allUnits'));
     }
 
     public function create(): View
@@ -59,7 +63,7 @@ class InventoryController extends Controller
         return view('inventory.create', compact('categories', 'foodItems', 'units'));
     }
 
-    public function store(StoreInventoryItemRequest $request): RedirectResponse
+    public function store(StoreInventoryItemRequest $request): RedirectResponse|JsonResponse
     {
         $user = Auth::user();
 
@@ -114,7 +118,7 @@ class InventoryController extends Controller
                 throw new Exception('ماده غذایی یافت نشد.');
             }
 
-            $this->inventoryService->addOrIncrease(
+            $inventoryItem = $this->inventoryService->addOrIncrease(
                 user: $user,
                 foodItemId: $foodItem->id,
                 quantity: (float)$request->input('quantity'),
@@ -125,9 +129,42 @@ class InventoryController extends Controller
                 reason: 'افزودن به موجودی انبار'
             );
 
+            if ($request->wantsJson() || $request->ajax()) {
+                $inventoryItem->refresh()->load(['foodItem.category', 'unit']);
+                return response()->json([
+                    'success' => true,
+                    'message' => "«{$foodItem->name}» با موفقیت به انبار اضافه شد.",
+                    'item' => [
+                        'id' => $inventoryItem->id,
+                        'food_item_id' => $inventoryItem->food_item_id,
+                        'food_name' => $foodItem->name,
+                        'category_name' => $foodItem->category?->persian_name ?? 'سایر',
+                        'category_id' => $foodItem->category_id,
+                        'category_icon' => $foodItem->category?->fa_icon ?? 'fa-solid fa-bowl-food',
+                        'quantity' => (float)$inventoryItem->quantity,
+                        'unit_id' => $inventoryItem->unit_id,
+                        'unit_symbol' => $inventoryItem->unit?->symbol,
+                        'unit_name' => $inventoryItem->unit?->name,
+                        'minimum_quantity' => (float)$inventoryItem->minimum_quantity,
+                        'expiration_date' => $inventoryItem->expiration_date?->format('Y-m-d'),
+                        'formatted_expiration' => $inventoryItem->expiration_date?->format('Y/m/d'),
+                        'notes' => $inventoryItem->notes,
+                        'is_low_stock' => $inventoryItem->isLowStock(),
+                        'is_expired' => $inventoryItem->isExpired(),
+                        'is_expiring_soon' => $inventoryItem->isExpiringSoon(7),
+                    ],
+                ]);
+            }
+
             return redirect()->route('inventory.index')
                 ->with('success', "«{$foodItem->name}» با موفقیت به انبار اضافه شد.");
         } catch (Exception $e) {
+            if ($request->wantsJson() || $request->ajax()) {
+                return response()->json([
+                    'success' => false,
+                    'message' => $e->getMessage(),
+                ], 422);
+            }
             return back()->withInput()->with('error', $e->getMessage());
         }
     }
@@ -142,7 +179,7 @@ class InventoryController extends Controller
         return view('inventory.edit', compact('inventory', 'units'));
     }
 
-    public function update(UpdateInventoryItemRequest $request, InventoryItem $inventory): RedirectResponse
+    public function update(UpdateInventoryItemRequest $request, InventoryItem $inventory): RedirectResponse|JsonResponse
     {
         Gate::authorize('update', $inventory);
 
@@ -157,25 +194,67 @@ class InventoryController extends Controller
                 reason: 'ویرایش مشخصات کالا'
             );
 
+            if ($request->wantsJson() || $request->ajax()) {
+                $inventory->refresh()->load(['foodItem.category', 'unit']);
+                return response()->json([
+                    'success' => true,
+                    'message' => 'موجودی انبار با موفقیت به‌روزرسانی شد.',
+                    'item' => [
+                        'id' => $inventory->id,
+                        'food_item_id' => $inventory->food_item_id,
+                        'food_name' => $inventory->foodItem?->name,
+                        'category_name' => $inventory->foodItem?->category?->persian_name ?? 'سایر',
+                        'category_id' => $inventory->foodItem?->category_id,
+                        'category_icon' => $inventory->foodItem?->category?->fa_icon ?? 'fa-solid fa-bowl-food',
+                        'quantity' => (float)$inventory->quantity,
+                        'unit_id' => $inventory->unit_id,
+                        'unit_symbol' => $inventory->unit?->symbol,
+                        'unit_name' => $inventory->unit?->name,
+                        'minimum_quantity' => (float)$inventory->minimum_quantity,
+                        'expiration_date' => $inventory->expiration_date?->format('Y-m-d'),
+                        'formatted_expiration' => $inventory->expiration_date?->format('Y/m/d'),
+                        'notes' => $inventory->notes,
+                        'is_low_stock' => $inventory->isLowStock(),
+                        'is_expired' => $inventory->isExpired(),
+                        'is_expiring_soon' => $inventory->isExpiringSoon(7),
+                    ],
+                ]);
+            }
+
             return redirect()->route('inventory.index')
                 ->with('success', 'موجودی انبار با موفقیت به‌روزرسانی شد.');
         } catch (Exception $e) {
+            if ($request->wantsJson() || $request->ajax()) {
+                return response()->json([
+                    'success' => false,
+                    'message' => $e->getMessage(),
+                ], 422);
+            }
             return back()->withInput()->with('error', $e->getMessage());
         }
     }
 
-    public function destroy(InventoryItem $inventory): RedirectResponse
+    public function destroy(Request $request, InventoryItem $inventory): RedirectResponse|JsonResponse
     {
         Gate::authorize('delete', $inventory);
 
         $foodName = $inventory->foodItem?->name ?? 'کالا';
+        $itemId = $inventory->id;
         $this->inventoryService->delete($inventory, 'حذف از انبار آشپزخانه');
+
+        if ($request->wantsJson() || $request->ajax()) {
+            return response()->json([
+                'success' => true,
+                'message' => "«{$foodName}» با موفقیت از انبار حذف شد.",
+                'id' => $itemId,
+            ]);
+        }
 
         return redirect()->route('inventory.index')
             ->with('success', "«{$foodName}» با موفقیت از انبار حذف شد.");
     }
 
-    public function adjust(AdjustInventoryQuantityRequest $request, InventoryItem $inventory): RedirectResponse
+    public function adjust(AdjustInventoryQuantityRequest $request, InventoryItem $inventory): RedirectResponse|JsonResponse
     {
         Gate::authorize('update', $inventory);
 
@@ -193,8 +272,30 @@ class InventoryController extends Controller
                 $msg = 'موجودی با موفقیت کاهش یافت.';
             }
 
+            if ($request->wantsJson() || $request->ajax()) {
+                $inventory->refresh()->load(['foodItem.category', 'unit']);
+                return response()->json([
+                    'success' => true,
+                    'message' => $msg,
+                    'item' => [
+                        'id' => $inventory->id,
+                        'quantity' => (float)$inventory->quantity,
+                        'unit_symbol' => $inventory->unit?->symbol,
+                        'is_low_stock' => $inventory->isLowStock(),
+                        'is_expired' => $inventory->isExpired(),
+                        'is_expiring_soon' => $inventory->isExpiringSoon(7),
+                    ],
+                ]);
+            }
+
             return back()->with('success', $msg);
         } catch (Exception $e) {
+            if ($request->wantsJson() || $request->ajax()) {
+                return response()->json([
+                    'success' => false,
+                    'message' => $e->getMessage(),
+                ], 422);
+            }
             return back()->with('error', $e->getMessage());
         }
     }
