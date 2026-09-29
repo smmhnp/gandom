@@ -14,6 +14,7 @@
 
     <!-- Font Awesome 7 Free Icons -->
     <link rel="stylesheet" href="/vendor/fontawesome/css/all.min.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.3.1/css/all.min.css">
 
     <!-- HZ Components Styles (hz-select & hz-datepicker) -->
     <link rel="stylesheet" href="/css/hz-components.css">
@@ -29,9 +30,66 @@
     <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
     
     <style>
-        * {
-            font-family: 'Vazirmatn', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif !important;
+        @font-face {
+            font-family: 'Font Awesome 7 Free';
+            font-style: normal;
+            font-weight: 900;
+            font-display: block;
+            src: url('/vendor/fontawesome/webfonts/fa-solid-900.woff2') format('woff2'),
+                 url('/webfonts/fa-solid-900.woff2') format('woff2'),
+                 url('https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.3.1/webfonts/fa-solid-900.woff2') format('woff2');
         }
+        @font-face {
+            font-family: 'Font Awesome 7 Free';
+            font-style: normal;
+            font-weight: 400;
+            font-display: block;
+            src: url('/vendor/fontawesome/webfonts/fa-regular-400.woff2') format('woff2'),
+                 url('/webfonts/fa-regular-400.woff2') format('woff2'),
+                 url('https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.3.1/webfonts/fa-regular-400.woff2') format('woff2');
+        }
+        @font-face {
+            font-family: 'Font Awesome 7 Brands';
+            font-style: normal;
+            font-weight: 400;
+            font-display: block;
+            src: url('/vendor/fontawesome/webfonts/fa-brands-400.woff2') format('woff2'),
+                 url('/webfonts/fa-brands-400.woff2') format('woff2'),
+                 url('https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.3.1/webfonts/fa-brands-400.woff2') format('woff2');
+        }
+
+        html, body, button, input, select, textarea {
+            font-family: 'Vazirmatn', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+        }
+
+        /* Ensure Font Awesome icons ALWAYS render Font Awesome fonts and are never overridden by text fonts */
+        .fa,
+        .fa-solid,
+        .fa-regular,
+        .fa-brands,
+        .fa-classic,
+        .fas,
+        .far,
+        .fab,
+        [class*="fa-"],
+        [class*="fa-"]::before,
+        [class*="fa-"]:before {
+            font-family: 'Font Awesome 7 Free', 'Font Awesome 6 Free', 'FontAwesome' !important;
+            display: inline-block;
+            font-style: normal;
+            font-variant: normal;
+            text-rendering: auto;
+            line-height: 1;
+        }
+
+        .fa-brands,
+        .fab,
+        [class*="fa-brands"],
+        [class*="fa-brands"]::before,
+        [class*="fa-brands"]:before {
+            font-family: 'Font Awesome 7 Brands', 'Font Awesome 6 Brands', 'FontAwesome' !important;
+        }
+
         [x-cloak] { display: none !important; }
         svg { max-width: 100%; display: inline-block; vertical-align: middle; }
     </style>
