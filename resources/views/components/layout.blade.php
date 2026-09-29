@@ -15,9 +15,6 @@
     <!-- Font Awesome 7 Free Icons (CSS & Webfonts) -->
     <link rel="stylesheet" href="/vendor/fontawesome/css/all.min.css">
 
-    <!-- Font Awesome 7 Free SVG Engine (Client-side SVG replacement for 100% reliable rendering) -->
-    <script src="/vendor/fontawesome/js/all.min.js" defer></script>
-
     <!-- HZ Components Styles (hz-select & hz-datepicker) -->
     <link rel="stylesheet" href="/css/hz-components.css">
 

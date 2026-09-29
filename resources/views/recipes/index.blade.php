@@ -29,7 +29,7 @@
 
             <!-- Difficulty Multi-Select -->
             <div class="w-full md:w-56">
-                <x-multi-select name="difficulties" :value="$filters['difficulties'] ?? ($filters['difficulty'] ? [$filters['difficulty']] : [])" :options="[
+                <x-multi-select name="difficulties" :value="!empty($filters['difficulties']) ? $filters['difficulties'] : (!empty($filters['difficulty']) ? [$filters['difficulty']] : [])" :options="[
                     ['value' => 'easy', 'label' => 'ساده'],
                     ['value' => 'medium', 'label' => 'متوسط'],
                     ['value' => 'hard', 'label' => 'سخت'],

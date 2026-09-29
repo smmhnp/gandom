@@ -79,7 +79,13 @@ class RecipeController extends Controller
 
         return view('recipes.index', [
             'recipes' => $evaluatedRecipes,
-            'filters' => $request->only(['search', 'difficulty', 'difficulties', 'max_time', 'availability']),
+            'filters' => [
+                'search' => $request->input('search'),
+                'difficulty' => $request->input('difficulty'),
+                'difficulties' => $request->input('difficulties', []),
+                'max_time' => $request->input('max_time'),
+                'availability' => $request->input('availability'),
+            ],
         ]);
     }
 

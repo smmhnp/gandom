@@ -1,5 +1,7 @@
 import { createApp } from 'vue';
-import '@fortawesome/fontawesome-free/js/all.min.js';
+
+// Disable automatic SVG replacement to prevent DOM mutations from conflicting with Vue VDOM
+window.FontAwesomeConfig = { autoReplaceSvg: false };
 
 import Badge from './components/Badge.vue';
 import Button from './components/Button.vue';
@@ -46,7 +48,20 @@ app.component('QuickAdjust', QuickAdjust);
 app.component('InventoryManager', InventoryManager);
 app.component('RecipeBuilder', RecipeBuilder);
 
-// Mount to #app in layout
-if (document.getElementById('app')) {
-    app.mount('#app');
+// Mount to #app in layout safely
+const mountApp = () => {
+    const appEl = document.getElementById('app');
+    if (appEl && !appEl.__vue_app__) {
+        try {
+            app.mount(appEl);
+        } catch (e) {
+            console.error('Error mounting Vue application:', e);
+        }
+    }
+};
+
+if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', mountApp);
+} else {
+    mountApp();
 }
