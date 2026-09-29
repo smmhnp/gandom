@@ -3,8 +3,11 @@
     "private": true,
     "type": "module",
     "scripts": {
-        "build": "vite build",
-        "dev": "vite"
+        "dev": "vite",
+        "build": "vite build && node scripts/copy-fontawesome.js",
+        "prod": "npm run build",
+        "production": "npm run build",
+        "postinstall": "node scripts/copy-fontawesome.js"
     },
     "devDependencies": {
         "@tailwindcss/vite": "^4.0.0",

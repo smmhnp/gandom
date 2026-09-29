@@ -19,8 +19,8 @@
     <!-- HZ Components Styles (hz-select & hz-datepicker) -->
     <link rel="stylesheet" href="/css/hz-components.css">
 
-    <!-- Tailwind CSS (Direct root-relative asset for universal port/proxy compatibility) -->
-    <link rel="stylesheet" href="/build/assets/app-BD701ipq.css">
+    <!-- Tailwind & FontAwesome CSS (Direct root-relative asset for universal port/proxy compatibility) -->
+    <link rel="stylesheet" href="/build/assets/app-rHDGjlJG.css">
     @vite(['resources/css/app.css', 'resources/js/app.js'])
     
     <!-- Fallback Tailwind engine in case Vite assets are blocked by proxy/port -->
