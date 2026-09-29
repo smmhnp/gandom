@@ -1,13 +1,52 @@
 <x-layout title="موجودی انبار آشپزخانه">
     @php
+        // 1. Build Category options & Descendant Hierarchy Map
+        $categoryDescendantMap = [];
+        $categoryOptions = [];
+
+        foreach ($categories as $cat) {
+            $childIds = $cat->children->pluck('id')->map(fn($id) => (string)$id)->all();
+            $allIds = array_values(array_unique(array_merge([(string)$cat->id], $childIds)));
+            $categoryDescendantMap[(string)$cat->id] = $allIds;
+
+            $categoryOptions[] = [
+                'value' => (string)$cat->id,
+                'label' => $cat->persian_name ?? $cat->name,
+                'sub_ids' => $allIds,
+            ];
+
+            foreach ($cat->children as $sub) {
+                $categoryDescendantMap[(string)$sub->id] = [(string)$sub->id];
+                $categoryOptions[] = [
+                    'value' => (string)$sub->id,
+                    'label' => '↳ ' . ($sub->persian_name ?? $sub->name),
+                    'sub_ids' => [(string)$sub->id],
+                ];
+            }
+        }
+
+        // 2. Build itemsData with category_id, parent_category_id, and category_ids array
         $itemsData = $items->map(function ($item) {
+            $food = $item->foodItem;
+            $cat = $food?->category;
+            $catId = $cat ? (string)$cat->id : null;
+            $parentCatId = ($cat && $cat->parent_id) ? (string)$cat->parent_id : null;
+
+            $catName = $cat?->persian_name ?? $cat?->name ?? 'سایر اقلام';
+            $parentCatName = $cat?->parent?->persian_name ?? $cat?->parent?->name ?? null;
+
+            $catIds = array_values(array_filter([$catId, $parentCatId]));
+
             return [
                 'id' => $item->id,
                 'food_item_id' => $item->food_item_id,
-                'food_name' => $item->foodItem?->name ?? 'کالا',
-                'category_name' => $item->foodItem?->category?->persian_name ?? 'سایر اقلام',
-                'category_id' => $item->foodItem?->category_id,
-                'category_icon' => $item->foodItem?->category?->fa_icon ?? 'fa-solid fa-bowl-food',
+                'food_name' => $food?->name ?? 'کالا',
+                'category_name' => $parentCatName ? "{$parentCatName} (↳ {$catName})" : $catName,
+                'group_category_name' => $parentCatName ?? $catName,
+                'category_id' => $catId,
+                'parent_category_id' => $parentCatId,
+                'category_ids' => $catIds,
+                'category_icon' => $cat?->fa_icon ?? $cat?->parent?->fa_icon ?? 'fa-solid fa-bowl-food',
                 'quantity' => (float)$item->quantity,
                 'unit_id' => $item->unit_id,
                 'unit_symbol' => $item->unit?->symbol,
@@ -31,22 +70,7 @@
             ];
         })->values()->all();
 
-        // Category options with hierarchy (matching inventory/create.blade.php)
-        $categoryOptions = [];
-        foreach ($categories as $cat) {
-            $categoryOptions[] = [
-                'value' => (string)$cat->id,
-                'label' => $cat->persian_name ?? $cat->name,
-            ];
-            foreach ($cat->children as $sub) {
-                $categoryOptions[] = [
-                    'value' => (string)$sub->id,
-                    'label' => '↳ ' . ($sub->persian_name ?? $sub->name),
-                ];
-            }
-        }
-
-        // Food options, foods grouped by category, and per-food metadata
+        // 3. Food options, foods grouped by category, and per-food metadata
         $allFoodOptions = [];
         $foodsByCategory = [];
         $foodDataMap = [];
@@ -71,7 +95,7 @@
             ];
         }
 
-        // All available units
+        // 4. All available units
         $unitOptions = $allUnits->map(fn($u) => [
             'value' => (string)$u->id,
             'label' => ($u->persian_name ?? $u->name) . " ({$u->symbol})",
@@ -83,6 +107,7 @@
         :initial-items='@json($itemsData)'
         :categories='@json($categoriesData)'
         :category-options='@json($categoryOptions)'
+        :category-descendant-map='@json($categoryDescendantMap)'
         :food-options='@json($allFoodOptions)'
         :foods-by-category='@json($foodsByCategory)'
         :food-data-map='@json($foodDataMap)'

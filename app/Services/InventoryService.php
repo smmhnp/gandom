@@ -24,7 +24,7 @@ class InventoryService
     public function getUserInventory(User $user, array $filters = []): Collection
     {
         $query = InventoryItem::where('user_id', $user->id)
-            ->with(['foodItem.category', 'foodItem.allowedUnits', 'unit']);
+            ->with(['foodItem.category.parent', 'foodItem.allowedUnits', 'unit']);
 
         if (!empty($filters['search'])) {
             $search = trim($filters['search']);

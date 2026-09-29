@@ -1,5 +1,5 @@
 <script setup>
-import { ref, computed, onMounted, onBeforeUnmount } from 'vue';
+import { ref, computed, watch, onMounted, onBeforeUnmount } from 'vue';
 
 const props = defineProps({
   name: {
@@ -65,7 +65,16 @@ const initValues = () => {
 
 const selectedValues = ref(initValues());
 
-// Parse options
+// Keep selectedValues in sync with external modelValue changes
+watch(
+  () => props.modelValue,
+  () => {
+    selectedValues.value = initValues();
+  },
+  { deep: true }
+);
+
+// Parse options safely into uniform string-based objects
 const parsedOptions = computed(() => {
   let opts = props.options;
   if (typeof opts === 'string') {
@@ -92,8 +101,8 @@ const parsedOptions = computed(() => {
 
 const selectedOptions = computed(() => {
   return selectedValues.value.map((val) => {
-    const found = parsedOptions.value.find((o) => o.value === val);
-    return found || { value: val, label: val };
+    const found = parsedOptions.value.find((o) => String(o.value) === String(val));
+    return found || { value: String(val), label: String(val) };
   });
 });
 
@@ -127,11 +136,12 @@ const triggerSubmit = () => {
 };
 
 const toggleOption = (opt) => {
-  const idx = selectedValues.value.indexOf(opt.value);
+  const optVal = String(opt.value);
+  const idx = selectedValues.value.indexOf(optVal);
   if (idx > -1) {
     selectedValues.value.splice(idx, 1);
   } else {
-    selectedValues.value.push(opt.value);
+    selectedValues.value.push(optVal);
   }
   emit('update:modelValue', [...selectedValues.value]);
   emit('change', [...selectedValues.value]);
@@ -140,7 +150,8 @@ const toggleOption = (opt) => {
 
 const removeTag = (val, e) => {
   e.stopPropagation();
-  const idx = selectedValues.value.indexOf(val);
+  const strVal = String(val);
+  const idx = selectedValues.value.indexOf(strVal);
   if (idx > -1) {
     selectedValues.value.splice(idx, 1);
     emit('update:modelValue', [...selectedValues.value]);
@@ -150,7 +161,7 @@ const removeTag = (val, e) => {
 };
 
 const clearAll = (e) => {
-  e.stopPropagation();
+  if (e) e.stopPropagation();
   selectedValues.value = [];
   emit('update:modelValue', []);
   emit('change', []);
@@ -280,12 +291,12 @@ onBeforeUnmount(() => {
           v-for="opt in filteredOptions"
           :key="opt.value"
           class="px-3 py-2 text-xs font-medium cursor-pointer flex items-center justify-between transition-colors hover:bg-emerald-50 hover:text-emerald-900"
-          :class="{ 'bg-emerald-50/70 text-emerald-800 font-bold': selectedValues.includes(opt.value) }"
+          :class="{ 'bg-emerald-50/70 text-emerald-800 font-bold': selectedValues.includes(String(opt.value)) }"
           @click="toggleOption(opt)"
         >
           <span>{{ opt.label }}</span>
           <i
-            v-if="selectedValues.includes(opt.value)"
+            v-if="selectedValues.includes(String(opt.value))"
             class="fa-solid fa-check text-emerald-600 text-xs"
           ></i>
         </li>

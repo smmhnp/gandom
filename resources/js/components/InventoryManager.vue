@@ -17,6 +17,10 @@ const props = defineProps({
     type: [Array, String],
     default: () => [],
   },
+  categoryDescendantMap: {
+    type: [Object, String],
+    default: () => ({}),
+  },
   foodOptions: {
     type: [Array, String],
     default: () => [],
@@ -73,6 +77,10 @@ const parsedCategoryOptions = computed(() => {
     value: String(cat.id),
     label: cat.persian_name || cat.name,
   }));
+});
+const parsedCategoryDescendantMap = computed(() => {
+  const map = parseProp(props.categoryDescendantMap, {});
+  return typeof map === 'object' && map !== null ? map : {};
 });
 const parsedFoodOptions = computed(() => parseProp(props.foodOptions, []));
 const parsedFoodsByCategory = computed(() => parseProp(props.foodsByCategory, {}));
@@ -393,24 +401,74 @@ const deleteItem = async (item) => {
 // Dynamic Multi-Category & Search Filtering
 const filteredItems = computed(() => {
   return items.value.filter((item) => {
-    // Search
+    // 1. Search filter
     if (searchQuery.value.trim()) {
       const q = searchQuery.value.trim().toLowerCase();
       const matchName = item.food_name?.toLowerCase().includes(q);
       const matchCat = item.category_name?.toLowerCase().includes(q);
+      const matchGroupCat = item.group_category_name?.toLowerCase().includes(q);
       const matchNotes = item.notes?.toLowerCase().includes(q);
-      if (!matchName && !matchCat && !matchNotes) return false;
+      if (!matchName && !matchCat && !matchGroupCat && !matchNotes) return false;
     }
 
-    // Multi-Category Filter
+    // 2. Multi-Category Filter (Handles parent categories, subcategories & names)
     if (selectedCategories.value && selectedCategories.value.length > 0) {
-      const selected = selectedCategories.value.map(String);
-      if (!selected.includes(String(item.category_id))) {
+      // Build set of target category IDs (including all subcategories)
+      const targetCategoryIds = new Set();
+      selectedCategories.value.forEach((catVal) => {
+        const valStr = String(catVal);
+        targetCategoryIds.add(valStr);
+
+        // Include all subcategories/children of this category
+        const subIds = parsedCategoryDescendantMap.value[valStr];
+        if (Array.isArray(subIds)) {
+          subIds.forEach((id) => targetCategoryIds.add(String(id)));
+        }
+      });
+
+      // Collect item's category IDs
+      const itemCategoryIds = new Set();
+      if (item.category_id !== null && item.category_id !== undefined && item.category_id !== '') {
+        itemCategoryIds.add(String(item.category_id));
+      }
+      if (item.parent_category_id !== null && item.parent_category_id !== undefined && item.parent_category_id !== '') {
+        itemCategoryIds.add(String(item.parent_category_id));
+      }
+      if (Array.isArray(item.category_ids)) {
+        item.category_ids.forEach((id) => itemCategoryIds.add(String(id)));
+      }
+
+      // Check for ID overlap
+      let hasCatMatch = false;
+      for (const id of itemCategoryIds) {
+        if (targetCategoryIds.has(id)) {
+          hasCatMatch = true;
+          break;
+        }
+      }
+
+      // Fallback match by category name or label
+      if (!hasCatMatch) {
+        const itemNames = [
+          item.category_name ? String(item.category_name).toLowerCase() : '',
+          item.group_category_name ? String(item.group_category_name).toLowerCase() : '',
+        ];
+        for (const selectedVal of selectedCategories.value) {
+          const opt = parsedCategoryOptions.value.find((o) => String(o.value) === String(selectedVal));
+          const optLabel = opt ? opt.label.replace('↳ ', '').trim().toLowerCase() : String(selectedVal).toLowerCase();
+          if (itemNames.some((n) => n.includes(optLabel))) {
+            hasCatMatch = true;
+            break;
+          }
+        }
+      }
+
+      if (!hasCatMatch) {
         return false;
       }
     }
 
-    // Quick filter
+    // 3. Quick filter
     if (quickFilter.value === 'low_stock' && !item.is_low_stock) {
       return false;
     }
@@ -426,7 +484,7 @@ const filteredItems = computed(() => {
 const groupedItems = computed(() => {
   const groups = {};
   filteredItems.value.forEach((item) => {
-    const cat = item.category_name || 'سایر اقلام';
+    const cat = item.group_category_name || item.category_name || 'سایر اقلام';
     if (!groups[cat]) {
       groups[cat] = [];
     }
