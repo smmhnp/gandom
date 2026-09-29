@@ -103,7 +103,7 @@
         <div class="space-y-6">
             @foreach ($groupedItems as $categoryName => $catItems)
                 @php
-                    $firstItem = $catItems->first();
+                    $firstItem = collect($catItems)->first();
                     $displayCatName = $firstItem?->foodItem?->category?->persian_name ?? $categoryName;
                 @endphp
                 <div class="bg-white rounded-2xl border border-slate-200/80 shadow-xs overflow-hidden">

@@ -29,7 +29,7 @@ class InventoryServiceTest extends TestCase
 
     public function test_add_new_inventory_item_creates_record_and_audit_transaction(): void
     {
-        $rice = FoodItem::where('name', 'Basmati Rice')->firstOrFail();
+        $rice = FoodItem::where('slug', 'rice')->firstOrFail();
         $kg = Unit::where('symbol', 'kg')->firstOrFail();
 
         $item = $this->inventoryService->addOrIncrease(
@@ -62,7 +62,7 @@ class InventoryServiceTest extends TestCase
 
     public function test_adjust_quantity_increase_and_decrease(): void
     {
-        $eggs = FoodItem::where('name', 'Eggs')->firstOrFail();
+        $eggs = FoodItem::where('slug', 'egg')->firstOrFail();
         $piece = Unit::where('symbol', 'piece')->firstOrFail();
 
         $item = $this->inventoryService->addOrIncrease(
@@ -87,7 +87,7 @@ class InventoryServiceTest extends TestCase
 
     public function test_low_stock_and_expiration_helpers(): void
     {
-        $garlic = FoodItem::where('name', 'Garlic')->firstOrFail();
+        $garlic = FoodItem::where('slug', 'garlic')->firstOrFail();
         $piece = Unit::where('symbol', 'piece')->firstOrFail();
 
         $item = InventoryItem::create([

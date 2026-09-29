@@ -36,9 +36,9 @@ class MealSuggestionServiceTest extends TestCase
         $this->suggestionService = app(MealSuggestionService::class);
         $this->user = User::factory()->create();
 
-        $this->eggs = FoodItem::where('name', 'Eggs')->firstOrFail();
-        $this->milk = FoodItem::where('name', 'Milk')->firstOrFail();
-        $this->oats = FoodItem::where('name', 'Rolled Oats')->firstOrFail();
+        $this->eggs = FoodItem::where('slug', 'egg')->firstOrFail();
+        $this->milk = FoodItem::where('slug', 'milk')->firstOrFail();
+        $this->oats = FoodItem::where('slug', 'oats')->firstOrFail();
         $this->piece = Unit::where('symbol', 'piece')->firstOrFail();
         $this->l = Unit::where('symbol', 'l')->firstOrFail();
         $this->g = Unit::where('symbol', 'g')->firstOrFail();

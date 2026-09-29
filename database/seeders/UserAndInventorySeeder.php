@@ -55,6 +55,21 @@ class UserAndInventorySeeder extends Seeder
             ['slug' => 'garlic', 'qty' => 2.0, 'unit' => 'piece', 'min' => 5.0, 'exp' => null, 'notes' => 'نیاز به خرید سیر بیشتر'],
             // Expiring Soon example (expires in 2 days):
             ['slug' => 'milk', 'qty' => 1.0, 'unit' => 'l', 'min' => 0.5, 'exp' => Carbon::now()->addDays(2)->toDateString(), 'notes' => 'نزدیک به انقضا، مناسب برای پخت اوتمیل!'],
+            // Authentic Iranian items:
+            ['slug' => 'barberry', 'qty' => 200.0, 'unit' => 'g', 'min' => 50.0, 'exp' => null, 'notes' => 'زرشک پفکی قائنات'],
+            ['slug' => 'kashk', 'qty' => 400.0, 'unit' => 'g', 'min' => 100.0, 'exp' => Carbon::now()->addDays(30)->toDateString(), 'notes' => 'کشک سنتی سمیه'],
+            ['slug' => 'reshteh', 'qty' => 500.0, 'unit' => 'g', 'min' => 200.0, 'exp' => null, 'notes' => 'رشته آشی سنتی'],
+            ['slug' => 'split-peas', 'qty' => 450.0, 'unit' => 'g', 'min' => 150.0, 'exp' => null, 'notes' => 'لپه آذرشهر'],
+            ['slug' => 'pinto-beans', 'qty' => 500.0, 'unit' => 'g', 'min' => 200.0, 'exp' => null, 'notes' => 'لوبیا چیتی خمین'],
+            ['slug' => 'pomegranate-molasses', 'qty' => 300.0, 'unit' => 'g', 'min' => 100.0, 'exp' => null, 'notes' => 'رب انار ترش و ملس ساوه'],
+            ['slug' => 'dried-mint', 'qty' => 60.0, 'unit' => 'g', 'min' => 20.0, 'exp' => null, 'notes' => 'نعنا خشک معطر خانگی'],
+            ['slug' => 'dried-lime', 'qty' => 12.0, 'unit' => 'piece', 'min' => 4.0, 'exp' => null, 'notes' => 'لیمو عمانی جهرم'],
+            ['slug' => 'cinnamon', 'qty' => 60.0, 'unit' => 'g', 'min' => 15.0, 'exp' => null, 'notes' => 'پودر دارچین هندی'],
+            ['slug' => 'green-beans', 'qty' => 500.0, 'unit' => 'g', 'min' => 200.0, 'exp' => Carbon::now()->addDays(6)->toDateString(), 'notes' => 'لوبیا سبز تازه خردشده'],
+            ['slug' => 'kookoo-herbs', 'qty' => 500.0, 'unit' => 'g', 'min' => 200.0, 'exp' => Carbon::now()->addDays(4)->toDateString(), 'notes' => 'سبزی کوکو تازه ساطوری'],
+            ['slug' => 'aash-herbs', 'qty' => 500.0, 'unit' => 'g', 'min' => 200.0, 'exp' => Carbon::now()->addDays(5)->toDateString(), 'notes' => 'سبزی آش تازه'],
+            ['slug' => 'raisins', 'qty' => 300.0, 'unit' => 'g', 'min' => 100.0, 'exp' => null, 'notes' => 'کشمش پلویی آفتابی'],
+            ['slug' => 'dates', 'qty' => 24.0, 'unit' => 'piece', 'min' => 6.0, 'exp' => null, 'notes' => 'خرمای مضافتی درجه یک بم'],
         ];
 
         foreach ($startingInventory as $row) {

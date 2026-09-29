@@ -68,7 +68,7 @@ class UnitConversionTest extends TestCase
 
     public function test_food_specific_custom_conversion_bottle_to_liter(): void
     {
-        $milk = FoodItem::where('name', 'Milk')->firstOrFail();
+        $milk = FoodItem::where('slug', 'milk')->firstOrFail();
         $bottle = Unit::where('symbol', 'bottle')->firstOrFail();
         $l = Unit::where('symbol', 'l')->firstOrFail();
 
@@ -79,7 +79,7 @@ class UnitConversionTest extends TestCase
 
     public function test_cross_system_piece_to_weight_with_piece_weight(): void
     {
-        $egg = FoodItem::where('name', 'Eggs')->firstOrFail();
+        $egg = FoodItem::where('slug', 'egg')->firstOrFail();
         $piece = Unit::where('symbol', 'piece')->firstOrFail();
         $g = Unit::where('symbol', 'g')->firstOrFail();
 

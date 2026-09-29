@@ -84,4 +84,56 @@ class FoodItem extends Model
 
         return $query->where('units.symbol', $unitSymbol)->exists();
     }
+
+    public static array $englishToPersian = [
+        'Potato' => 'سیب‌زمینی',
+        'Onion' => 'پیاز',
+        'Garlic' => 'سیر',
+        'Carrot' => 'هویج',
+        'Tomato' => 'گوجه‌فرنگی',
+        'Bell Pepper' => 'فلفل دلمه‌ای',
+        'Eggplant' => 'بادمجان',
+        'Cucumber' => 'خیار',
+        'Mushroom' => 'قارچ',
+        'Spinach' => 'اسفناج تازه',
+        'Lettuce' => 'کاهو',
+        'Apple' => 'سیب',
+        'Banana' => 'موز',
+        'Orange' => 'پرتقال',
+        'Lemon' => 'لیمو ترش',
+        'Beef' => 'گوشت خورشتی',
+        'Ground Beef' => 'گوشت چرخ‌کرده',
+        'Chicken' => 'سینه و فیله مرغ',
+        'Chicken Breast' => 'سینه و فیله مرغ',
+        'Salmon' => 'فیله سالمون',
+        'Milk' => 'شیر تازه',
+        'Butter' => 'کره حیوانی',
+        'Eggs' => 'تخم‌مرغ',
+        'Basmati Rice' => 'برنج طارم و باسماتی',
+        'Flour' => 'آرد گندم',
+        'Rolled Oats' => 'جو دوسر پرک',
+        'Spaghetti' => 'اسپاگتی',
+        'Kidney Beans' => 'لوبیا قرمز',
+        'Lentils' => 'عدس',
+        'Chickpeas' => 'نخود',
+        'Table Salt' => 'نمک خوراکی',
+        'Black Pepper' => 'فلفل سیاه',
+        'Turmeric Powder' => 'زردچوبه ممتاز',
+        'Saffron' => 'زعفران سرگل قائنات',
+        'Cinnamon Powder' => 'دارچین',
+        'Tomato Paste' => 'رب گوجه‌فرنگی',
+        'Natural Honey' => 'عسل طبیعی',
+        'Walnut' => 'مغز گردو',
+        'Olive Oil' => 'روغن زیتون',
+        'Vegetable Oil' => 'روغن مایع',
+        'Dried Herb Mix (Ghormeh Sabzi)' => 'سبزی قرمه',
+    ];
+
+    public function scopeByNameOrAlias($query, string $name)
+    {
+        $persian = self::$englishToPersian[$name] ?? $name;
+        return $query->where(function ($q) use ($name, $persian) {
+            $q->where('name', $name)->orWhere('name', $persian);
+        });
+    }
 }

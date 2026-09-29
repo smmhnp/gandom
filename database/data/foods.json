@@ -1,135 +1,291 @@
 {
   "units": [
-    { "name": "Gram", "symbol": "g", "type": "weight", "base_unit": "g", "base_conversion_factor": 1.0 },
-    { "name": "Kilogram", "symbol": "kg", "type": "weight", "base_unit": "g", "base_conversion_factor": 1000.0 },
-    { "name": "Milligram", "symbol": "mg", "type": "weight", "base_unit": "g", "base_conversion_factor": 0.001 },
-    { "name": "Milliliter", "symbol": "ml", "type": "volume", "base_unit": "ml", "base_conversion_factor": 1.0 },
-    { "name": "Liter", "symbol": "l", "type": "volume", "base_unit": "ml", "base_conversion_factor": 1000.0 },
-    { "name": "Piece", "symbol": "piece", "type": "count", "base_unit": "piece", "base_conversion_factor": 1.0 },
-    { "name": "Pack", "symbol": "pack", "type": "count", "base_unit": "piece", "base_conversion_factor": 1.0 },
-    { "name": "Can", "symbol": "can", "type": "count", "base_unit": "piece", "base_conversion_factor": 1.0 },
-    { "name": "Bottle", "symbol": "bottle", "type": "count", "base_unit": "piece", "base_conversion_factor": 1.0 },
-    { "name": "Box", "symbol": "box", "type": "count", "base_unit": "piece", "base_conversion_factor": 1.0 },
-    { "name": "Bunch", "symbol": "bunch", "type": "count", "base_unit": "piece", "base_conversion_factor": 1.0 },
-    { "name": "Dozen", "symbol": "dozen", "type": "count", "base_unit": "piece", "base_conversion_factor": 12.0 }
+    {
+      "name": "گرم",
+      "symbol": "g",
+      "type": "weight",
+      "base_unit": "g",
+      "base_conversion_factor": 1.0
+    },
+    {
+      "name": "کیلوگرم",
+      "symbol": "kg",
+      "type": "weight",
+      "base_unit": "g",
+      "base_conversion_factor": 1000.0
+    },
+    {
+      "name": "میلی‌گرم",
+      "symbol": "mg",
+      "type": "weight",
+      "base_unit": "g",
+      "base_conversion_factor": 0.001
+    },
+    {
+      "name": "میلی‌لیتر",
+      "symbol": "ml",
+      "type": "volume",
+      "base_unit": "ml",
+      "base_conversion_factor": 1.0
+    },
+    {
+      "name": "لیتر",
+      "symbol": "l",
+      "type": "volume",
+      "base_unit": "ml",
+      "base_conversion_factor": 1000.0
+    },
+    {
+      "name": "عدد",
+      "symbol": "piece",
+      "type": "count",
+      "base_unit": "piece",
+      "base_conversion_factor": 1.0
+    },
+    {
+      "name": "بسته",
+      "symbol": "pack",
+      "type": "count",
+      "base_unit": "piece",
+      "base_conversion_factor": 1.0
+    },
+    {
+      "name": "قوطی",
+      "symbol": "can",
+      "type": "count",
+      "base_unit": "piece",
+      "base_conversion_factor": 1.0
+    },
+    {
+      "name": "بطری",
+      "symbol": "bottle",
+      "type": "count",
+      "base_unit": "piece",
+      "base_conversion_factor": 1.0
+    },
+    {
+      "name": "جعبه",
+      "symbol": "box",
+      "type": "count",
+      "base_unit": "piece",
+      "base_conversion_factor": 1.0
+    },
+    {
+      "name": "دسته",
+      "symbol": "bunch",
+      "type": "count",
+      "base_unit": "piece",
+      "base_conversion_factor": 1.0
+    },
+    {
+      "name": "دست (دوجین)",
+      "symbol": "dozen",
+      "type": "count",
+      "base_unit": "piece",
+      "base_conversion_factor": 12.0
+    }
   ],
   "categories": [
     {
-      "name": "Vegetables",
+      "name": "سبزیجات و صیفی‌جات",
       "slug": "vegetables",
       "icon": "🥕",
       "subcategories": [
         {
-          "name": "Root & Bulb Vegetables",
+          "name": "ریشه‌ای و پیازی",
           "slug": "root-bulb-vegetables",
           "items": [
             {
-              "name": "Potato",
+              "name": "سیب‌زمینی",
               "slug": "potato",
               "default_unit": "kg",
-              "allowed_units": ["kg", "g", "piece"],
+              "allowed_units": [
+                "kg",
+                "g",
+                "piece"
+              ],
               "inventory_type": "weight",
               "is_countable": true,
               "is_weighable": true,
               "is_volumetric": false,
               "piece_weight_g": 150.0,
-              "conversions": [{ "from_unit": "piece", "to_unit": "g", "factor": 150.0 }]
+              "conversions": [
+                {
+                  "from_unit": "piece",
+                  "to_unit": "g",
+                  "factor": 150.0
+                }
+              ]
             },
             {
-              "name": "Onion",
+              "name": "پیاز",
               "slug": "onion",
               "default_unit": "piece",
-              "allowed_units": ["piece", "g", "kg"],
+              "allowed_units": [
+                "piece",
+                "g",
+                "kg"
+              ],
               "inventory_type": "count",
               "is_countable": true,
               "is_weighable": true,
               "is_volumetric": false,
               "piece_weight_g": 100.0,
-              "conversions": [{ "from_unit": "piece", "to_unit": "g", "factor": 100.0 }]
+              "conversions": [
+                {
+                  "from_unit": "piece",
+                  "to_unit": "g",
+                  "factor": 100.0
+                }
+              ]
             },
             {
-              "name": "Garlic",
+              "name": "سیر",
               "slug": "garlic",
               "default_unit": "piece",
-              "allowed_units": ["piece", "g", "kg"],
+              "allowed_units": [
+                "piece",
+                "g",
+                "kg"
+              ],
               "inventory_type": "count",
               "is_countable": true,
               "is_weighable": true,
               "is_volumetric": false,
               "piece_weight_g": 40.0,
-              "conversions": [{ "from_unit": "piece", "to_unit": "g", "factor": 40.0 }]
+              "conversions": [
+                {
+                  "from_unit": "piece",
+                  "to_unit": "g",
+                  "factor": 40.0
+                }
+              ]
             },
             {
-              "name": "Carrot",
+              "name": "هویج",
               "slug": "carrot",
               "default_unit": "kg",
-              "allowed_units": ["kg", "g", "piece"],
+              "allowed_units": [
+                "kg",
+                "g",
+                "piece"
+              ],
               "inventory_type": "weight",
               "is_countable": true,
               "is_weighable": true,
               "is_volumetric": false,
               "piece_weight_g": 75.0,
-              "conversions": [{ "from_unit": "piece", "to_unit": "g", "factor": 75.0 }]
+              "conversions": [
+                {
+                  "from_unit": "piece",
+                  "to_unit": "g",
+                  "factor": 75.0
+                }
+              ]
             }
           ]
         },
         {
-          "name": "Nightshades & Fruiting Vegetables",
+          "name": "صیفی‌جات و بوته‌ای",
           "slug": "nightshades-fruiting",
           "items": [
             {
-              "name": "Tomato",
+              "name": "گوجه‌فرنگی",
               "slug": "tomato",
               "default_unit": "kg",
-              "allowed_units": ["kg", "g", "piece"],
+              "allowed_units": [
+                "kg",
+                "g",
+                "piece"
+              ],
               "inventory_type": "weight",
               "is_countable": true,
               "is_weighable": true,
               "is_volumetric": false,
               "piece_weight_g": 120.0,
-              "conversions": [{ "from_unit": "piece", "to_unit": "g", "factor": 120.0 }]
+              "conversions": [
+                {
+                  "from_unit": "piece",
+                  "to_unit": "g",
+                  "factor": 120.0
+                }
+              ]
             },
             {
-              "name": "Bell Pepper",
+              "name": "فلفل دلمه‌ای",
               "slug": "bell-pepper",
               "default_unit": "piece",
-              "allowed_units": ["piece", "g", "kg"],
+              "allowed_units": [
+                "piece",
+                "g",
+                "kg"
+              ],
               "inventory_type": "count",
               "is_countable": true,
               "is_weighable": true,
               "is_volumetric": false,
               "piece_weight_g": 150.0,
-              "conversions": [{ "from_unit": "piece", "to_unit": "g", "factor": 150.0 }]
+              "conversions": [
+                {
+                  "from_unit": "piece",
+                  "to_unit": "g",
+                  "factor": 150.0
+                }
+              ]
             },
             {
-              "name": "Eggplant",
+              "name": "بادمجان",
               "slug": "eggplant",
               "default_unit": "piece",
-              "allowed_units": ["piece", "g", "kg"],
+              "allowed_units": [
+                "piece",
+                "g",
+                "kg"
+              ],
               "inventory_type": "count",
               "is_countable": true,
               "is_weighable": true,
               "is_volumetric": false,
               "piece_weight_g": 250.0,
-              "conversions": [{ "from_unit": "piece", "to_unit": "g", "factor": 250.0 }]
+              "conversions": [
+                {
+                  "from_unit": "piece",
+                  "to_unit": "g",
+                  "factor": 250.0
+                }
+              ]
             },
             {
-              "name": "Cucumber",
+              "name": "خیار",
               "slug": "cucumber",
               "default_unit": "piece",
-              "allowed_units": ["piece", "g", "kg"],
+              "allowed_units": [
+                "piece",
+                "g",
+                "kg"
+              ],
               "inventory_type": "count",
               "is_countable": true,
               "is_weighable": true,
               "is_volumetric": false,
               "piece_weight_g": 100.0,
-              "conversions": [{ "from_unit": "piece", "to_unit": "g", "factor": 100.0 }]
+              "conversions": [
+                {
+                  "from_unit": "piece",
+                  "to_unit": "g",
+                  "factor": 100.0
+                }
+              ]
             },
             {
-              "name": "Mushroom",
+              "name": "قارچ",
               "slug": "mushroom",
               "default_unit": "g",
-              "allowed_units": ["g", "kg", "pack"],
+              "allowed_units": [
+                "g",
+                "kg",
+                "pack"
+              ],
               "inventory_type": "weight",
               "is_countable": false,
               "is_weighable": true,
@@ -138,49 +294,111 @@
           ]
         },
         {
-          "name": "Leafy Greens",
+          "name": "سبزیجات تازه و برگی",
           "slug": "leafy-greens",
           "items": [
             {
-              "name": "Spinach",
+              "name": "اسفناج تازه",
               "slug": "spinach",
               "default_unit": "g",
-              "allowed_units": ["g", "kg", "bunch"],
+              "allowed_units": [
+                "g",
+                "kg",
+                "bunch"
+              ],
               "inventory_type": "weight",
               "is_countable": false,
               "is_weighable": true,
               "is_volumetric": false,
-              "conversions": [{ "from_unit": "bunch", "to_unit": "g", "factor": 200.0 }]
+              "conversions": [
+                {
+                  "from_unit": "bunch",
+                  "to_unit": "g",
+                  "factor": 200.0
+                }
+              ]
             },
             {
-              "name": "Lettuce",
+              "name": "کاهو",
               "slug": "lettuce",
               "default_unit": "piece",
-              "allowed_units": ["piece", "g"],
+              "allowed_units": [
+                "piece",
+                "g"
+              ],
               "inventory_type": "count",
               "is_countable": true,
               "is_weighable": true,
               "is_volumetric": false,
               "piece_weight_g": 300.0
+            },
+            {
+              "name": "سبزی کوکو",
+              "slug": "kookoo-herbs",
+              "default_unit": "g",
+              "allowed_units": [
+                "g",
+                "kg"
+              ],
+              "inventory_type": "weight",
+              "is_countable": false,
+              "is_weighable": true,
+              "is_volumetric": false,
+              "piece_weight_g": null,
+              "conversions": []
+            },
+            {
+              "name": "سبزی آش",
+              "slug": "aash-herbs",
+              "default_unit": "g",
+              "allowed_units": [
+                "g",
+                "kg"
+              ],
+              "inventory_type": "weight",
+              "is_countable": false,
+              "is_weighable": true,
+              "is_volumetric": false,
+              "piece_weight_g": null,
+              "conversions": []
+            },
+            {
+              "name": "لوبیا سبز خردشده",
+              "slug": "green-beans",
+              "default_unit": "g",
+              "allowed_units": [
+                "g",
+                "kg"
+              ],
+              "inventory_type": "weight",
+              "is_countable": false,
+              "is_weighable": true,
+              "is_volumetric": false,
+              "piece_weight_g": null,
+              "conversions": []
             }
           ]
         }
       ]
     },
     {
-      "name": "Fruits",
+      "name": "میوه‌ها",
       "slug": "fruits",
       "icon": "🍎",
       "subcategories": [
         {
-          "name": "Citrus & Orchard",
+          "name": "مرکبات و میوه‌های باغی",
           "slug": "citrus-orchard",
           "items": [
             {
-              "name": "Apple",
+              "name": "سیب",
               "slug": "apple",
               "default_unit": "piece",
-              "allowed_units": ["piece", "kg", "g"],
+              "allowed_units": [
+                "piece",
+                "kg",
+                "g"
+              ],
               "inventory_type": "count",
               "is_countable": true,
               "is_weighable": true,
@@ -188,10 +406,14 @@
               "piece_weight_g": 180.0
             },
             {
-              "name": "Banana",
+              "name": "موز",
               "slug": "banana",
               "default_unit": "piece",
-              "allowed_units": ["piece", "kg", "g"],
+              "allowed_units": [
+                "piece",
+                "kg",
+                "g"
+              ],
               "inventory_type": "count",
               "is_countable": true,
               "is_weighable": true,
@@ -199,10 +421,14 @@
               "piece_weight_g": 120.0
             },
             {
-              "name": "Orange",
+              "name": "پرتقال",
               "slug": "orange",
               "default_unit": "piece",
-              "allowed_units": ["piece", "kg", "g"],
+              "allowed_units": [
+                "piece",
+                "kg",
+                "g"
+              ],
               "inventory_type": "count",
               "is_countable": true,
               "is_weighable": true,
@@ -210,10 +436,14 @@
               "piece_weight_g": 150.0
             },
             {
-              "name": "Lemon",
+              "name": "لیمو ترش",
               "slug": "lemon",
               "default_unit": "piece",
-              "allowed_units": ["piece", "g", "kg"],
+              "allowed_units": [
+                "piece",
+                "g",
+                "kg"
+              ],
               "inventory_type": "count",
               "is_countable": true,
               "is_weighable": true,
@@ -221,10 +451,13 @@
               "piece_weight_g": 60.0
             },
             {
-              "name": "Lime",
+              "name": "لیمو سبز",
               "slug": "lime",
               "default_unit": "piece",
-              "allowed_units": ["piece", "g"],
+              "allowed_units": [
+                "piece",
+                "g"
+              ],
               "inventory_type": "count",
               "is_countable": true,
               "is_weighable": true,
@@ -234,24 +467,32 @@
           ]
         },
         {
-          "name": "Berries & Tropical",
+          "name": "توت‌ها و میوه‌های فصلی",
           "slug": "berries-tropical",
           "items": [
             {
-              "name": "Strawberry",
+              "name": "توت‌فرنگی",
               "slug": "strawberry",
               "default_unit": "g",
-              "allowed_units": ["g", "kg", "pack"],
+              "allowed_units": [
+                "g",
+                "kg",
+                "pack"
+              ],
               "inventory_type": "weight",
               "is_countable": false,
               "is_weighable": true,
               "is_volumetric": false
             },
             {
-              "name": "Mango",
+              "name": "انبه",
               "slug": "mango",
               "default_unit": "piece",
-              "allowed_units": ["piece", "kg", "g"],
+              "allowed_units": [
+                "piece",
+                "kg",
+                "g"
+              ],
               "inventory_type": "count",
               "is_countable": true,
               "is_weighable": true,
@@ -259,10 +500,13 @@
               "piece_weight_g": 250.0
             },
             {
-              "name": "Pineapple",
+              "name": "آناناس",
               "slug": "pineapple",
               "default_unit": "piece",
-              "allowed_units": ["piece", "kg"],
+              "allowed_units": [
+                "piece",
+                "kg"
+              ],
               "inventory_type": "count",
               "is_countable": true,
               "is_weighable": true,
@@ -270,10 +514,13 @@
               "piece_weight_g": 1000.0
             },
             {
-              "name": "Watermelon",
+              "name": "هندوانه",
               "slug": "watermelon",
               "default_unit": "kg",
-              "allowed_units": ["kg", "piece"],
+              "allowed_units": [
+                "kg",
+                "piece"
+              ],
               "inventory_type": "weight",
               "is_countable": true,
               "is_weighable": true,
@@ -285,49 +532,62 @@
       ]
     },
     {
-      "name": "Meat & Poultry",
+      "name": "گوشت و مرغ",
       "slug": "meat",
       "icon": "🥩",
       "subcategories": [
         {
-          "name": "Red Meat",
+          "name": "گوشت قرمز",
           "slug": "red-meat",
           "items": [
             {
-              "name": "Beef Stew Meat",
+              "name": "گوشت خورشتی",
               "slug": "beef",
               "default_unit": "g",
-              "allowed_units": ["g", "kg"],
+              "allowed_units": [
+                "g",
+                "kg"
+              ],
               "inventory_type": "weight",
               "is_countable": false,
               "is_weighable": true,
               "is_volumetric": false
             },
             {
-              "name": "Ground Beef",
+              "name": "گوشت چرخ‌کرده",
               "slug": "ground-beef",
               "default_unit": "g",
-              "allowed_units": ["g", "kg", "pack"],
+              "allowed_units": [
+                "g",
+                "kg",
+                "pack"
+              ],
               "inventory_type": "weight",
               "is_countable": false,
               "is_weighable": true,
               "is_volumetric": false
             },
             {
-              "name": "Lamb",
+              "name": "گوشت گوسفندی",
               "slug": "lamb",
               "default_unit": "g",
-              "allowed_units": ["g", "kg"],
+              "allowed_units": [
+                "g",
+                "kg"
+              ],
               "inventory_type": "weight",
               "is_countable": false,
               "is_weighable": true,
               "is_volumetric": false
             },
             {
-              "name": "Veal",
+              "name": "گوشت فیله/راسته",
               "slug": "veal",
               "default_unit": "g",
-              "allowed_units": ["g", "kg"],
+              "allowed_units": [
+                "g",
+                "kg"
+              ],
               "inventory_type": "weight",
               "is_countable": false,
               "is_weighable": true,
@@ -336,26 +596,39 @@
           ]
         },
         {
-          "name": "Poultry",
+          "name": "ماکیان و مرغ",
           "slug": "poultry",
           "items": [
             {
-              "name": "Chicken Breast",
+              "name": "سینه و فیله مرغ",
               "slug": "chicken",
               "default_unit": "g",
-              "allowed_units": ["g", "kg", "piece"],
+              "allowed_units": [
+                "g",
+                "kg",
+                "piece"
+              ],
               "inventory_type": "weight",
               "is_countable": true,
               "is_weighable": true,
               "is_volumetric": false,
               "piece_weight_g": 200.0,
-              "conversions": [{ "from_unit": "piece", "to_unit": "g", "factor": 200.0 }]
+              "conversions": [
+                {
+                  "from_unit": "piece",
+                  "to_unit": "g",
+                  "factor": 200.0
+                }
+              ]
             },
             {
-              "name": "Turkey Breast",
+              "name": "گوشت بوقلمون",
               "slug": "turkey",
               "default_unit": "g",
-              "allowed_units": ["g", "kg"],
+              "allowed_units": [
+                "g",
+                "kg"
+              ],
               "inventory_type": "weight",
               "is_countable": false,
               "is_weighable": true,
@@ -366,19 +639,23 @@
       ]
     },
     {
-      "name": "Seafood",
+      "name": "آبزیان و غذاهای دریایی",
       "slug": "seafood",
       "icon": "🐟",
       "subcategories": [
         {
-          "name": "Fish & Shellfish",
+          "name": "ماهی و میگو",
           "slug": "fish-shellfish",
           "items": [
             {
-              "name": "Salmon Fillet",
+              "name": "فیله سالمون",
               "slug": "salmon",
               "default_unit": "g",
-              "allowed_units": ["g", "kg", "piece"],
+              "allowed_units": [
+                "g",
+                "kg",
+                "piece"
+              ],
               "inventory_type": "weight",
               "is_countable": true,
               "is_weighable": true,
@@ -386,31 +663,48 @@
               "piece_weight_g": 180.0
             },
             {
-              "name": "Canned Tuna",
+              "name": "تن ماهی",
               "slug": "tuna",
               "default_unit": "can",
-              "allowed_units": ["can", "g", "pack"],
+              "allowed_units": [
+                "can",
+                "g",
+                "pack"
+              ],
               "inventory_type": "count",
               "is_countable": true,
               "is_weighable": true,
               "is_volumetric": false,
-              "conversions": [{ "from_unit": "can", "to_unit": "g", "factor": 160.0 }]
+              "conversions": [
+                {
+                  "from_unit": "can",
+                  "to_unit": "g",
+                  "factor": 160.0
+                }
+              ]
             },
             {
-              "name": "Shrimp",
+              "name": "میگو",
               "slug": "shrimp",
               "default_unit": "g",
-              "allowed_units": ["g", "kg", "pack"],
+              "allowed_units": [
+                "g",
+                "kg",
+                "pack"
+              ],
               "inventory_type": "weight",
               "is_countable": false,
               "is_weighable": true,
               "is_volumetric": false
             },
             {
-              "name": "Cod Fillet",
+              "name": "فیله ماهی سفید",
               "slug": "cod",
               "default_unit": "g",
-              "allowed_units": ["g", "kg"],
+              "allowed_units": [
+                "g",
+                "kg"
+              ],
               "inventory_type": "weight",
               "is_countable": false,
               "is_weighable": true,
@@ -421,89 +715,140 @@
       ]
     },
     {
-      "name": "Dairy & Eggs",
+      "name": "لبنیات و تخم‌مرغ",
       "slug": "dairy",
       "icon": "🧀",
       "subcategories": [
         {
-          "name": "Milk & Cream",
+          "name": "شیر، خامه و ماست",
           "slug": "milk-cream",
           "items": [
             {
-              "name": "Milk",
+              "name": "شیر تازه",
               "slug": "milk",
               "default_unit": "l",
-              "allowed_units": ["l", "ml", "bottle"],
+              "allowed_units": [
+                "l",
+                "ml",
+                "bottle"
+              ],
               "inventory_type": "volume",
               "is_countable": false,
               "is_weighable": false,
               "is_volumetric": true,
-              "conversions": [{ "from_unit": "bottle", "to_unit": "l", "factor": 1.0 }]
+              "conversions": [
+                {
+                  "from_unit": "bottle",
+                  "to_unit": "l",
+                  "factor": 1.0
+                }
+              ]
             },
             {
-              "name": "Heavy Cream",
+              "name": "خامه صبحانه",
               "slug": "cream",
               "default_unit": "ml",
-              "allowed_units": ["ml", "l", "pack"],
+              "allowed_units": [
+                "ml",
+                "l",
+                "pack"
+              ],
               "inventory_type": "volume",
               "is_countable": false,
               "is_weighable": false,
               "is_volumetric": true,
-              "conversions": [{ "from_unit": "pack", "to_unit": "ml", "factor": 200.0 }]
+              "conversions": [
+                {
+                  "from_unit": "pack",
+                  "to_unit": "ml",
+                  "factor": 200.0
+                }
+              ]
             },
             {
-              "name": "Plain Yogurt",
+              "name": "ماست سنتی",
               "slug": "yogurt",
               "default_unit": "g",
-              "allowed_units": ["g", "kg", "pack"],
+              "allowed_units": [
+                "g",
+                "kg",
+                "pack"
+              ],
               "inventory_type": "weight",
               "is_countable": false,
               "is_weighable": true,
               "is_volumetric": false,
-              "conversions": [{ "from_unit": "pack", "to_unit": "g", "factor": 500.0 }]
+              "conversions": [
+                {
+                  "from_unit": "pack",
+                  "to_unit": "g",
+                  "factor": 500.0
+                }
+              ]
             }
           ]
         },
         {
-          "name": "Cheese & Fats",
+          "name": "پنیر و چربی‌های لبنی",
           "slug": "cheese-fats",
           "items": [
             {
-              "name": "Butter",
+              "name": "کره حیوانی",
               "slug": "butter",
               "default_unit": "g",
-              "allowed_units": ["g", "kg", "pack"],
+              "allowed_units": [
+                "g",
+                "kg",
+                "pack"
+              ],
               "inventory_type": "weight",
               "is_countable": false,
               "is_weighable": true,
               "is_volumetric": false,
-              "conversions": [{ "from_unit": "pack", "to_unit": "g", "factor": 100.0 }]
+              "conversions": [
+                {
+                  "from_unit": "pack",
+                  "to_unit": "g",
+                  "factor": 100.0
+                }
+              ]
             },
             {
-              "name": "Mozzarella Cheese",
+              "name": "پنیر پیتزا موزارلا",
               "slug": "mozzarella-cheese",
               "default_unit": "g",
-              "allowed_units": ["g", "kg", "pack"],
+              "allowed_units": [
+                "g",
+                "kg",
+                "pack"
+              ],
               "inventory_type": "weight",
               "is_countable": false,
               "is_weighable": true,
               "is_volumetric": false
             },
             {
-              "name": "Parmesan Cheese",
+              "name": "پنیر پارمزان",
               "slug": "parmesan-cheese",
               "default_unit": "g",
-              "allowed_units": ["g", "kg"],
+              "allowed_units": [
+                "g",
+                "kg"
+              ],
               "inventory_type": "weight",
               "is_countable": false,
               "is_weighable": true,
               "is_volumetric": false
             },
             {
-              "name": "Cheddar Cheese",
+              "name": "پنیر صبحانه",
               "slug": "cheese",
               "default_unit": "g",
-              "allowed_units": ["g", "kg", "pack"],
+              "allowed_units": [
+                "g",
+                "kg",
+                "pack"
+              ],
               "inventory_type": "weight",
               "is_countable": false,
               "is_weighable": true,
@@ -512,22 +857,34 @@
           ]
         },
         {
-          "name": "Eggs",
+          "name": "تخم‌مرغ",
           "slug": "eggs",
           "items": [
             {
-              "name": "Eggs",
+              "name": "تخم‌مرغ",
               "slug": "egg",
               "default_unit": "piece",
-              "allowed_units": ["piece", "pack", "dozen"],
+              "allowed_units": [
+                "piece",
+                "pack",
+                "dozen"
+              ],
               "inventory_type": "count",
               "is_countable": true,
               "is_weighable": false,
               "is_volumetric": false,
               "piece_weight_g": 55.0,
               "conversions": [
-                { "from_unit": "dozen", "to_unit": "piece", "factor": 12.0 },
-                { "from_unit": "pack", "to_unit": "piece", "factor": 6.0 }
+                {
+                  "from_unit": "dozen",
+                  "to_unit": "piece",
+                  "factor": 12.0
+                },
+                {
+                  "from_unit": "pack",
+                  "to_unit": "piece",
+                  "factor": 6.0
+                }
               ]
             }
           ]
@@ -535,59 +892,76 @@
       ]
     },
     {
-      "name": "Grains, Pasta & Bakery",
+      "name": "غلات، برنج و پاستا",
       "slug": "grains",
       "icon": "🌾",
       "subcategories": [
         {
-          "name": "Grains & Flours",
+          "name": "برنج، آرد و غلات",
           "slug": "grains-flours",
           "items": [
             {
-              "name": "Basmati Rice",
+              "name": "برنج طارم و باسماتی",
               "slug": "rice",
               "default_unit": "kg",
-              "allowed_units": ["kg", "g"],
+              "allowed_units": [
+                "kg",
+                "g"
+              ],
               "inventory_type": "weight",
               "is_countable": false,
               "is_weighable": true,
               "is_volumetric": false
             },
             {
-              "name": "All-Purpose Flour",
+              "name": "آرد گندم",
               "slug": "flour",
               "default_unit": "kg",
-              "allowed_units": ["kg", "g"],
+              "allowed_units": [
+                "kg",
+                "g"
+              ],
               "inventory_type": "weight",
               "is_countable": false,
               "is_weighable": true,
               "is_volumetric": false
             },
             {
-              "name": "Rolled Oats",
+              "name": "جو دوسر پرک",
               "slug": "oats",
               "default_unit": "g",
-              "allowed_units": ["g", "kg", "pack"],
+              "allowed_units": [
+                "g",
+                "kg",
+                "pack"
+              ],
               "inventory_type": "weight",
               "is_countable": false,
               "is_weighable": true,
               "is_volumetric": false
             },
             {
-              "name": "Barley",
+              "name": "جو پرک",
               "slug": "barley",
               "default_unit": "g",
-              "allowed_units": ["g", "kg"],
+              "allowed_units": [
+                "g",
+                "kg"
+              ],
               "inventory_type": "weight",
               "is_countable": false,
               "is_weighable": true,
               "is_volumetric": false
             },
             {
-              "name": "Sweet Corn",
+              "name": "ذرت",
               "slug": "corn",
               "default_unit": "can",
-              "allowed_units": ["can", "g", "piece"],
+              "allowed_units": [
+                "can",
+                "g",
+                "piece"
+              ],
               "inventory_type": "count",
               "is_countable": true,
               "is_weighable": true,
@@ -596,419 +970,785 @@
           ]
         },
         {
-          "name": "Pasta & Bakery",
+          "name": "پاستا، رشته و نان",
           "slug": "pasta-bakery",
           "items": [
             {
-              "name": "Spaghetti Pasta",
+              "name": "اسپاگتی",
               "slug": "spaghetti",
               "default_unit": "g",
-              "allowed_units": ["g", "kg", "pack"],
-              "inventory_type": "weight",
-              "is_countable": false,
-              "is_weighable": true,
-              "is_volumetric": false,
-              "conversions": [{ "from_unit": "pack", "to_unit": "g", "factor": 500.0 }]
-            },
-            {
-              "name": "Bread",
-              "slug": "bread",
-              "default_unit": "piece",
-              "allowed_units": ["piece", "pack"],
-              "inventory_type": "count",
-              "is_countable": true,
-              "is_weighable": false,
-              "is_volumetric": false
-            }
-          ]
-        }
-      ]
-    },
-    {
-      "name": "Legumes",
-      "slug": "legumes",
-      "icon": "🫘",
-      "subcategories": [
-        {
-          "name": "Beans & Lentils",
-          "slug": "beans-lentils",
-          "items": [
-            {
-              "name": "Kidney Beans",
-              "slug": "kidney-beans",
-              "default_unit": "g",
-              "allowed_units": ["g", "kg", "can"],
-              "inventory_type": "weight",
-              "is_countable": false,
-              "is_weighable": true,
-              "is_volumetric": false,
-              "conversions": [{ "from_unit": "can", "to_unit": "g", "factor": 400.0 }]
-            },
-            {
-              "name": "Red Lentils",
-              "slug": "lentils",
-              "default_unit": "g",
-              "allowed_units": ["g", "kg"],
-              "inventory_type": "weight",
-              "is_countable": false,
-              "is_weighable": true,
-              "is_volumetric": false
-            },
-            {
-              "name": "Chickpeas",
-              "slug": "chickpeas",
-              "default_unit": "g",
-              "allowed_units": ["g", "kg", "can"],
-              "inventory_type": "weight",
-              "is_countable": false,
-              "is_weighable": true,
-              "is_volumetric": false,
-              "conversions": [{ "from_unit": "can", "to_unit": "g", "factor": 400.0 }]
-            },
-            {
-              "name": "Black Beans",
-              "slug": "black-beans",
-              "default_unit": "g",
-              "allowed_units": ["g", "kg", "can"],
-              "inventory_type": "weight",
-              "is_countable": false,
-              "is_weighable": true,
-              "is_volumetric": false
-            },
-            {
-              "name": "Green Peas",
-              "slug": "peas",
-              "default_unit": "g",
-              "allowed_units": ["g", "kg", "can", "pack"],
-              "inventory_type": "weight",
-              "is_countable": false,
-              "is_weighable": true,
-              "is_volumetric": false
-            }
-          ]
-        }
-      ]
-    },
-    {
-      "name": "Spices & Seasonings",
-      "slug": "spices",
-      "icon": "🧂",
-      "subcategories": [
-        {
-          "name": "Basic Spices",
-          "slug": "basic-spices",
-          "items": [
-            {
-              "name": "Table Salt",
-              "slug": "salt",
-              "default_unit": "g",
-              "allowed_units": ["g", "kg"],
-              "inventory_type": "weight",
-              "is_countable": false,
-              "is_weighable": true,
-              "is_volumetric": false
-            },
-            {
-              "name": "Black Pepper",
-              "slug": "black-pepper",
-              "default_unit": "g",
-              "allowed_units": ["g", "mg"],
-              "inventory_type": "weight",
-              "is_countable": false,
-              "is_weighable": true,
-              "is_volumetric": false
-            },
-            {
-              "name": "Turmeric Powder",
-              "slug": "turmeric",
-              "default_unit": "g",
-              "allowed_units": ["g", "kg"],
-              "inventory_type": "weight",
-              "is_countable": false,
-              "is_weighable": true,
-              "is_volumetric": false
-            },
-            {
-              "name": "Saffron",
-              "slug": "saffron",
-              "default_unit": "g",
-              "allowed_units": ["g", "mg"],
-              "inventory_type": "weight",
-              "is_countable": false,
-              "is_weighable": true,
-              "is_volumetric": false
-            },
-            {
-              "name": "Cinnamon Powder",
-              "slug": "cinnamon",
-              "default_unit": "g",
-              "allowed_units": ["g", "mg"],
-              "inventory_type": "weight",
-              "is_countable": false,
-              "is_weighable": true,
-              "is_volumetric": false
-            },
-            {
-              "name": "Paprika",
-              "slug": "paprika",
-              "default_unit": "g",
-              "allowed_units": ["g"],
-              "inventory_type": "weight",
-              "is_countable": false,
-              "is_weighable": true,
-              "is_volumetric": false
-            },
-            {
-              "name": "Cumin Powder",
-              "slug": "cumin",
-              "default_unit": "g",
-              "allowed_units": ["g"],
-              "inventory_type": "weight",
-              "is_countable": false,
-              "is_weighable": true,
-              "is_volumetric": false
-            },
-            {
-              "name": "Garlic Powder",
-              "slug": "garlic-powder",
-              "default_unit": "g",
-              "allowed_units": ["g"],
-              "inventory_type": "weight",
-              "is_countable": false,
-              "is_weighable": true,
-              "is_volumetric": false
-            },
-            {
-              "name": "Dried Oregano",
-              "slug": "oregano",
-              "default_unit": "g",
-              "allowed_units": ["g"],
-              "inventory_type": "weight",
-              "is_countable": false,
-              "is_weighable": true,
-              "is_volumetric": false
-            }
-          ]
-        }
-      ]
-    },
-    {
-      "name": "Oils & Fats",
-      "slug": "oils",
-      "icon": "🫒",
-      "subcategories": [
-        {
-          "name": "Cooking Oils",
-          "slug": "cooking-oils",
-          "items": [
-            {
-              "name": "Olive Oil",
-              "slug": "olive-oil",
-              "default_unit": "ml",
-              "allowed_units": ["ml", "l", "bottle"],
-              "inventory_type": "volume",
-              "is_countable": false,
-              "is_weighable": false,
-              "is_volumetric": true,
-              "conversions": [{ "from_unit": "bottle", "to_unit": "ml", "factor": 750.0 }]
-            },
-            {
-              "name": "Vegetable Oil",
-              "slug": "vegetable-oil",
-              "default_unit": "ml",
-              "allowed_units": ["ml", "l", "bottle"],
-              "inventory_type": "volume",
-              "is_countable": false,
-              "is_weighable": false,
-              "is_volumetric": true,
-              "conversions": [{ "from_unit": "bottle", "to_unit": "l", "factor": 1.0 }]
-            },
-            {
-              "name": "Sesame Oil",
-              "slug": "sesame-oil",
-              "default_unit": "ml",
-              "allowed_units": ["ml", "bottle"],
-              "inventory_type": "volume",
-              "is_countable": false,
-              "is_weighable": false,
-              "is_volumetric": true
-            },
-            {
-              "name": "Coconut Oil",
-              "slug": "coconut-oil",
-              "default_unit": "g",
-              "allowed_units": ["g", "ml"],
-              "inventory_type": "weight",
-              "is_countable": false,
-              "is_weighable": true,
-              "is_volumetric": true
-            }
-          ]
-        }
-      ]
-    },
-    {
-      "name": "Nuts & Seeds",
-      "slug": "nuts",
-      "icon": "🥜",
-      "subcategories": [
-        {
-          "name": "Tree Nuts",
-          "slug": "tree-nuts",
-          "items": [
-            {
-              "name": "Walnut",
-              "slug": "walnut",
-              "default_unit": "g",
-              "allowed_units": ["g", "kg", "pack"],
-              "inventory_type": "weight",
-              "is_countable": false,
-              "is_weighable": true,
-              "is_volumetric": false
-            },
-            {
-              "name": "Almond",
-              "slug": "almond",
-              "default_unit": "g",
-              "allowed_units": ["g", "kg", "pack"],
-              "inventory_type": "weight",
-              "is_countable": false,
-              "is_weighable": true,
-              "is_volumetric": false
-            },
-            {
-              "name": "Pistachio",
-              "slug": "pistachio",
-              "default_unit": "g",
-              "allowed_units": ["g", "kg"],
-              "inventory_type": "weight",
-              "is_countable": false,
-              "is_weighable": true,
-              "is_volumetric": false
-            },
-            {
-              "name": "Cashew",
-              "slug": "cashew",
-              "default_unit": "g",
-              "allowed_units": ["g", "kg"],
-              "inventory_type": "weight",
-              "is_countable": false,
-              "is_weighable": true,
-              "is_volumetric": false
-            },
-            {
-              "name": "Hazelnut",
-              "slug": "hazelnut",
-              "default_unit": "g",
-              "allowed_units": ["g", "kg"],
-              "inventory_type": "weight",
-              "is_countable": false,
-              "is_weighable": true,
-              "is_volumetric": false
-            }
-          ]
-        }
-      ]
-    },
-    {
-      "name": "Sweeteners",
-      "slug": "sweeteners",
-      "icon": "🍯",
-      "subcategories": [
-        {
-          "name": "Sugars & Syrups",
-          "slug": "sugars-syrups",
-          "items": [
-            {
-              "name": "Granulated Sugar",
-              "slug": "sugar",
-              "default_unit": "kg",
-              "allowed_units": ["kg", "g"],
-              "inventory_type": "weight",
-              "is_countable": false,
-              "is_weighable": true,
-              "is_volumetric": false
-            },
-            {
-              "name": "Natural Honey",
-              "slug": "honey",
-              "default_unit": "g",
-              "allowed_units": ["g", "kg", "bottle"],
-              "inventory_type": "weight",
-              "is_countable": false,
-              "is_weighable": true,
-              "is_volumetric": false,
-              "conversions": [{ "from_unit": "bottle", "to_unit": "g", "factor": 500.0 }]
-            },
-            {
-              "name": "Maple Syrup",
-              "slug": "syrup",
-              "default_unit": "ml",
-              "allowed_units": ["ml", "bottle"],
-              "inventory_type": "volume",
-              "is_countable": false,
-              "is_weighable": false,
-              "is_volumetric": true
-            }
-          ]
-        }
-      ]
-    },
-    {
-      "name": "Sauces & Pantry",
-      "slug": "pantry",
-      "icon": "🥫",
-      "subcategories": [
-        {
-          "name": "Pastes & Condiments",
-          "slug": "pastes-condiments",
-          "items": [
-            {
-              "name": "Tomato Paste",
-              "slug": "tomato-paste",
-              "default_unit": "g",
-              "allowed_units": ["g", "can", "pack"],
+              "allowed_units": [
+                "g",
+                "kg",
+                "pack"
+              ],
               "inventory_type": "weight",
               "is_countable": false,
               "is_weighable": true,
               "is_volumetric": false,
               "conversions": [
-                { "from_unit": "can", "to_unit": "g", "factor": 400.0 },
-                { "from_unit": "pack", "to_unit": "g", "factor": 800.0 }
+                {
+                  "from_unit": "pack",
+                  "to_unit": "g",
+                  "factor": 500.0
+                }
               ]
             },
             {
-              "name": "Soy Sauce",
-              "slug": "soy-sauce",
+              "name": "نان",
+              "slug": "bread",
+              "default_unit": "piece",
+              "allowed_units": [
+                "piece",
+                "pack"
+              ],
+              "inventory_type": "count",
+              "is_countable": true,
+              "is_weighable": false,
+              "is_volumetric": false
+            },
+            {
+              "name": "رشته آشی",
+              "slug": "reshteh",
+              "default_unit": "g",
+              "allowed_units": [
+                "g",
+                "kg"
+              ],
+              "inventory_type": "weight",
+              "is_countable": false,
+              "is_weighable": true,
+              "is_volumetric": false,
+              "piece_weight_g": null,
+              "conversions": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "حبوبات",
+      "slug": "legumes",
+      "icon": "🫘",
+      "subcategories": [
+        {
+          "name": "انواع لوبیا و حبوبات",
+          "slug": "beans-lentils",
+          "items": [
+            {
+              "name": "لوبیا قرمز",
+              "slug": "kidney-beans",
+              "default_unit": "g",
+              "allowed_units": [
+                "g",
+                "kg",
+                "can"
+              ],
+              "inventory_type": "weight",
+              "is_countable": false,
+              "is_weighable": true,
+              "is_volumetric": false,
+              "conversions": [
+                {
+                  "from_unit": "can",
+                  "to_unit": "g",
+                  "factor": 400.0
+                }
+              ]
+            },
+            {
+              "name": "عدس",
+              "slug": "lentils",
+              "default_unit": "g",
+              "allowed_units": [
+                "g",
+                "kg"
+              ],
+              "inventory_type": "weight",
+              "is_countable": false,
+              "is_weighable": true,
+              "is_volumetric": false
+            },
+            {
+              "name": "نخود",
+              "slug": "chickpeas",
+              "default_unit": "g",
+              "allowed_units": [
+                "g",
+                "kg",
+                "can"
+              ],
+              "inventory_type": "weight",
+              "is_countable": false,
+              "is_weighable": true,
+              "is_volumetric": false,
+              "conversions": [
+                {
+                  "from_unit": "can",
+                  "to_unit": "g",
+                  "factor": 400.0
+                }
+              ]
+            },
+            {
+              "name": "لوبیا سیاه",
+              "slug": "black-beans",
+              "default_unit": "g",
+              "allowed_units": [
+                "g",
+                "kg",
+                "can"
+              ],
+              "inventory_type": "weight",
+              "is_countable": false,
+              "is_weighable": true,
+              "is_volumetric": false
+            },
+            {
+              "name": "نخود فرنگی",
+              "slug": "peas",
+              "default_unit": "g",
+              "allowed_units": [
+                "g",
+                "kg",
+                "can",
+                "pack"
+              ],
+              "inventory_type": "weight",
+              "is_countable": false,
+              "is_weighable": true,
+              "is_volumetric": false
+            },
+            {
+              "name": "لپه",
+              "slug": "split-peas",
+              "default_unit": "g",
+              "allowed_units": [
+                "g",
+                "kg"
+              ],
+              "inventory_type": "weight",
+              "is_countable": false,
+              "is_weighable": true,
+              "is_volumetric": false,
+              "piece_weight_g": null,
+              "conversions": []
+            },
+            {
+              "name": "لوبیا چیتی",
+              "slug": "pinto-beans",
+              "default_unit": "g",
+              "allowed_units": [
+                "g",
+                "kg"
+              ],
+              "inventory_type": "weight",
+              "is_countable": false,
+              "is_weighable": true,
+              "is_volumetric": false,
+              "piece_weight_g": null,
+              "conversions": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "ادویه‌جات و چاشنی‌ها",
+      "slug": "spices",
+      "icon": "🧂",
+      "subcategories": [
+        {
+          "name": "ادویه‌های اصلی و سنتی",
+          "slug": "basic-spices",
+          "items": [
+            {
+              "name": "نمک خوراکی",
+              "slug": "salt",
+              "default_unit": "g",
+              "allowed_units": [
+                "g",
+                "kg"
+              ],
+              "inventory_type": "weight",
+              "is_countable": false,
+              "is_weighable": true,
+              "is_volumetric": false
+            },
+            {
+              "name": "فلفل سیاه",
+              "slug": "black-pepper",
+              "default_unit": "g",
+              "allowed_units": [
+                "g",
+                "mg"
+              ],
+              "inventory_type": "weight",
+              "is_countable": false,
+              "is_weighable": true,
+              "is_volumetric": false
+            },
+            {
+              "name": "زردچوبه ممتاز",
+              "slug": "turmeric",
+              "default_unit": "g",
+              "allowed_units": [
+                "g",
+                "kg"
+              ],
+              "inventory_type": "weight",
+              "is_countable": false,
+              "is_weighable": true,
+              "is_volumetric": false
+            },
+            {
+              "name": "زعفران سرگل قائنات",
+              "slug": "saffron",
+              "default_unit": "g",
+              "allowed_units": [
+                "g",
+                "mg"
+              ],
+              "inventory_type": "weight",
+              "is_countable": false,
+              "is_weighable": true,
+              "is_volumetric": false
+            },
+            {
+              "name": "دارچین",
+              "slug": "cinnamon",
+              "default_unit": "g",
+              "allowed_units": [
+                "g",
+                "mg"
+              ],
+              "inventory_type": "weight",
+              "is_countable": false,
+              "is_weighable": true,
+              "is_volumetric": false
+            },
+            {
+              "name": "پاپریکا",
+              "slug": "paprika",
+              "default_unit": "g",
+              "allowed_units": [
+                "g"
+              ],
+              "inventory_type": "weight",
+              "is_countable": false,
+              "is_weighable": true,
+              "is_volumetric": false
+            },
+            {
+              "name": "زیره",
+              "slug": "cumin",
+              "default_unit": "g",
+              "allowed_units": [
+                "g"
+              ],
+              "inventory_type": "weight",
+              "is_countable": false,
+              "is_weighable": true,
+              "is_volumetric": false
+            },
+            {
+              "name": "پودر سیر",
+              "slug": "garlic-powder",
+              "default_unit": "g",
+              "allowed_units": [
+                "g"
+              ],
+              "inventory_type": "weight",
+              "is_countable": false,
+              "is_weighable": true,
+              "is_volumetric": false
+            },
+            {
+              "name": "اورگانو (پونه کوهی)",
+              "slug": "oregano",
+              "default_unit": "g",
+              "allowed_units": [
+                "g"
+              ],
+              "inventory_type": "weight",
+              "is_countable": false,
+              "is_weighable": true,
+              "is_volumetric": false
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "روغن‌ها و چربی‌ها",
+      "slug": "oils",
+      "icon": "🫒",
+      "subcategories": [
+        {
+          "name": "روغن‌های خوراکی",
+          "slug": "cooking-oils",
+          "items": [
+            {
+              "name": "روغن زیتون",
+              "slug": "olive-oil",
               "default_unit": "ml",
-              "allowed_units": ["ml", "bottle"],
+              "allowed_units": [
+                "ml",
+                "l",
+                "bottle"
+              ],
               "inventory_type": "volume",
               "is_countable": false,
               "is_weighable": false,
               "is_volumetric": true,
-              "conversions": [{ "from_unit": "bottle", "to_unit": "ml", "factor": 250.0 }]
+              "conversions": [
+                {
+                  "from_unit": "bottle",
+                  "to_unit": "ml",
+                  "factor": 750.0
+                }
+              ]
             },
             {
-              "name": "Active Dry Yeast",
+              "name": "روغن مایع",
+              "slug": "vegetable-oil",
+              "default_unit": "ml",
+              "allowed_units": [
+                "ml",
+                "l",
+                "bottle"
+              ],
+              "inventory_type": "volume",
+              "is_countable": false,
+              "is_weighable": false,
+              "is_volumetric": true,
+              "conversions": [
+                {
+                  "from_unit": "bottle",
+                  "to_unit": "l",
+                  "factor": 1.0
+                }
+              ]
+            },
+            {
+              "name": "روغن کنجد",
+              "slug": "sesame-oil",
+              "default_unit": "ml",
+              "allowed_units": [
+                "ml",
+                "bottle"
+              ],
+              "inventory_type": "volume",
+              "is_countable": false,
+              "is_weighable": false,
+              "is_volumetric": true
+            },
+            {
+              "name": "روغن نارگیل",
+              "slug": "coconut-oil",
+              "default_unit": "g",
+              "allowed_units": [
+                "g",
+                "ml"
+              ],
+              "inventory_type": "weight",
+              "is_countable": false,
+              "is_weighable": true,
+              "is_volumetric": true
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "مغزیجات و خشکبار",
+      "slug": "nuts",
+      "icon": "🥜",
+      "subcategories": [
+        {
+          "name": "مغزیجات آجیلی",
+          "slug": "tree-nuts",
+          "items": [
+            {
+              "name": "مغز گردو",
+              "slug": "walnut",
+              "default_unit": "g",
+              "allowed_units": [
+                "g",
+                "kg",
+                "pack"
+              ],
+              "inventory_type": "weight",
+              "is_countable": false,
+              "is_weighable": true,
+              "is_volumetric": false
+            },
+            {
+              "name": "مغز بادام",
+              "slug": "almond",
+              "default_unit": "g",
+              "allowed_units": [
+                "g",
+                "kg",
+                "pack"
+              ],
+              "inventory_type": "weight",
+              "is_countable": false,
+              "is_weighable": true,
+              "is_volumetric": false
+            },
+            {
+              "name": "خلال پسته",
+              "slug": "pistachio",
+              "default_unit": "g",
+              "allowed_units": [
+                "g",
+                "kg"
+              ],
+              "inventory_type": "weight",
+              "is_countable": false,
+              "is_weighable": true,
+              "is_volumetric": false
+            },
+            {
+              "name": "بادام هندی",
+              "slug": "cashew",
+              "default_unit": "g",
+              "allowed_units": [
+                "g",
+                "kg"
+              ],
+              "inventory_type": "weight",
+              "is_countable": false,
+              "is_weighable": true,
+              "is_volumetric": false
+            },
+            {
+              "name": "فندق",
+              "slug": "hazelnut",
+              "default_unit": "g",
+              "allowed_units": [
+                "g",
+                "kg"
+              ],
+              "inventory_type": "weight",
+              "is_countable": false,
+              "is_weighable": true,
+              "is_volumetric": false
+            },
+            {
+              "name": "کشمش پلویی",
+              "slug": "raisins",
+              "default_unit": "g",
+              "allowed_units": [
+                "g",
+                "kg"
+              ],
+              "inventory_type": "weight",
+              "is_countable": false,
+              "is_weighable": true,
+              "is_volumetric": false,
+              "piece_weight_g": null,
+              "conversions": []
+            },
+            {
+              "name": "خرما مضافتی",
+              "slug": "dates",
+              "default_unit": "piece",
+              "allowed_units": [
+                "piece",
+                "g",
+                "kg"
+              ],
+              "inventory_type": "count",
+              "is_countable": true,
+              "is_weighable": true,
+              "is_volumetric": false,
+              "piece_weight_g": 12.0,
+              "conversions": [
+                {
+                  "from_unit": "piece",
+                  "to_unit": "g",
+                  "factor": 12.0
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "شیرین‌کننده‌ها",
+      "slug": "sweeteners",
+      "icon": "🍯",
+      "subcategories": [
+        {
+          "name": "شکر و عسل",
+          "slug": "sugars-syrups",
+          "items": [
+            {
+              "name": "شکر",
+              "slug": "sugar",
+              "default_unit": "kg",
+              "allowed_units": [
+                "kg",
+                "g"
+              ],
+              "inventory_type": "weight",
+              "is_countable": false,
+              "is_weighable": true,
+              "is_volumetric": false
+            },
+            {
+              "name": "عسل طبیعی",
+              "slug": "honey",
+              "default_unit": "g",
+              "allowed_units": [
+                "g",
+                "kg",
+                "bottle"
+              ],
+              "inventory_type": "weight",
+              "is_countable": false,
+              "is_weighable": true,
+              "is_volumetric": false,
+              "conversions": [
+                {
+                  "from_unit": "bottle",
+                  "to_unit": "g",
+                  "factor": 500.0
+                }
+              ]
+            },
+            {
+              "name": "شیره انگور/خرما",
+              "slug": "syrup",
+              "default_unit": "ml",
+              "allowed_units": [
+                "ml",
+                "bottle"
+              ],
+              "inventory_type": "volume",
+              "is_countable": false,
+              "is_weighable": false,
+              "is_volumetric": true
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "چاشنی‌ها و اقلام انبار",
+      "slug": "pantry",
+      "icon": "🥫",
+      "subcategories": [
+        {
+          "name": "رب‌ها و چاشنی‌ها",
+          "slug": "pastes-condiments",
+          "items": [
+            {
+              "name": "رب گوجه‌فرنگی",
+              "slug": "tomato-paste",
+              "default_unit": "g",
+              "allowed_units": [
+                "g",
+                "can",
+                "pack"
+              ],
+              "inventory_type": "weight",
+              "is_countable": false,
+              "is_weighable": true,
+              "is_volumetric": false,
+              "conversions": [
+                {
+                  "from_unit": "can",
+                  "to_unit": "g",
+                  "factor": 400.0
+                },
+                {
+                  "from_unit": "pack",
+                  "to_unit": "g",
+                  "factor": 800.0
+                }
+              ]
+            },
+            {
+              "name": "سس سویا",
+              "slug": "soy-sauce",
+              "default_unit": "ml",
+              "allowed_units": [
+                "ml",
+                "bottle"
+              ],
+              "inventory_type": "volume",
+              "is_countable": false,
+              "is_weighable": false,
+              "is_volumetric": true,
+              "conversions": [
+                {
+                  "from_unit": "bottle",
+                  "to_unit": "ml",
+                  "factor": 250.0
+                }
+              ]
+            },
+            {
+              "name": "خمیرمایه",
               "slug": "yeast",
               "default_unit": "g",
-              "allowed_units": ["g", "pack"],
+              "allowed_units": [
+                "g",
+                "pack"
+              ],
               "inventory_type": "weight",
               "is_countable": false,
               "is_weighable": true,
               "is_volumetric": false,
-              "conversions": [{ "from_unit": "pack", "to_unit": "g", "factor": 11.0 }]
+              "conversions": [
+                {
+                  "from_unit": "pack",
+                  "to_unit": "g",
+                  "factor": 11.0
+                }
+              ]
             },
             {
-              "name": "Dried Herb Mix (Ghormeh Sabzi)",
+              "name": "سبزی قرمه",
               "slug": "dried-herbs",
               "default_unit": "g",
-              "allowed_units": ["g", "pack"],
+              "allowed_units": [
+                "g",
+                "pack"
+              ],
               "inventory_type": "weight",
               "is_countable": false,
               "is_weighable": true,
               "is_volumetric": false,
-              "conversions": [{ "from_unit": "pack", "to_unit": "g", "factor": 100.0 }]
+              "conversions": [
+                {
+                  "from_unit": "pack",
+                  "to_unit": "g",
+                  "factor": 100.0
+                }
+              ]
+            },
+            {
+              "name": "زرشک پفکی",
+              "slug": "barberry",
+              "default_unit": "g",
+              "allowed_units": [
+                "g",
+                "kg"
+              ],
+              "inventory_type": "weight",
+              "is_countable": false,
+              "is_weighable": true,
+              "is_volumetric": false,
+              "piece_weight_g": null,
+              "conversions": []
+            },
+            {
+              "name": "کشک سنتی",
+              "slug": "kashk",
+              "default_unit": "g",
+              "allowed_units": [
+                "g",
+                "kg"
+              ],
+              "inventory_type": "weight",
+              "is_countable": false,
+              "is_weighable": true,
+              "is_volumetric": false,
+              "piece_weight_g": null,
+              "conversions": []
+            },
+            {
+              "name": "رب انار ملس",
+              "slug": "pomegranate-molasses",
+              "default_unit": "g",
+              "allowed_units": [
+                "g",
+                "kg",
+                "ml"
+              ],
+              "inventory_type": "weight",
+              "is_countable": false,
+              "is_weighable": true,
+              "is_volumetric": false,
+              "piece_weight_g": null,
+              "conversions": []
+            },
+            {
+              "name": "لیمو عمانی",
+              "slug": "dried-lime",
+              "default_unit": "piece",
+              "allowed_units": [
+                "piece",
+                "g"
+              ],
+              "inventory_type": "count",
+              "is_countable": true,
+              "is_weighable": false,
+              "is_volumetric": false,
+              "piece_weight_g": 15.0,
+              "conversions": []
+            },
+            {
+              "name": "نعنا خشک",
+              "slug": "dried-mint",
+              "default_unit": "g",
+              "allowed_units": [
+                "g"
+              ],
+              "inventory_type": "weight",
+              "is_countable": false,
+              "is_weighable": true,
+              "is_volumetric": false,
+              "piece_weight_g": null,
+              "conversions": []
+            },
+            {
+              "name": "گلاب کاشان",
+              "slug": "rose-water",
+              "default_unit": "ml",
+              "allowed_units": [
+                "ml",
+                "l"
+              ],
+              "inventory_type": "volume",
+              "is_countable": false,
+              "is_weighable": false,
+              "is_volumetric": true,
+              "piece_weight_g": null,
+              "conversions": []
+            },
+            {
+              "name": "پودر هل",
+              "slug": "cardamom",
+              "default_unit": "g",
+              "allowed_units": [
+                "g"
+              ],
+              "inventory_type": "weight",
+              "is_countable": false,
+              "is_weighable": true,
+              "is_volumetric": false,
+              "piece_weight_g": null,
+              "conversions": []
+            },
+            {
+              "name": "سماق",
+              "slug": "sumac",
+              "default_unit": "g",
+              "allowed_units": [
+                "g"
+              ],
+              "inventory_type": "weight",
+              "is_countable": false,
+              "is_weighable": true,
+              "is_volumetric": false,
+              "piece_weight_g": null,
+              "conversions": []
             }
           ]
         }

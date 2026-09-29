@@ -42,7 +42,7 @@ class KitchenWorkflowFeatureTest extends TestCase
 
     public function test_inventory_crud_and_adjust(): void
     {
-        $bellPepper = FoodItem::where('name', 'Bell Pepper')->firstOrFail();
+        $bellPepper = FoodItem::where('slug', 'bell-pepper')->firstOrFail();
         $piece = Unit::where('symbol', 'piece')->firstOrFail();
 
         // 1. Add new inventory item

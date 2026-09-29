@@ -37,8 +37,8 @@ class RecipeAvailabilityAndConsumptionTest extends TestCase
         $this->consumptionService = app(MealConsumptionService::class);
         $this->user = User::factory()->create();
 
-        $this->eggs = FoodItem::where('name', 'Eggs')->firstOrFail();
-        $this->butter = FoodItem::where('name', 'Butter')->firstOrFail();
+        $this->eggs = FoodItem::where('slug', 'egg')->firstOrFail();
+        $this->butter = FoodItem::where('slug', 'butter')->firstOrFail();
         $this->piece = Unit::where('symbol', 'piece')->firstOrFail();
         $this->g = Unit::where('symbol', 'g')->firstOrFail();
 

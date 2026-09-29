@@ -45,7 +45,7 @@ class User extends Authenticatable
         if (isset($this->attributes['email'])) {
             return explode('@', $this->attributes['email'])[0];
         }
-        return 'Chef Alice';
+        return 'سرآشپز دمو';
     }
 
     public static function findOrCreateDemoUser(): self
@@ -71,7 +71,7 @@ class User extends Authenticatable
         ];
 
         if (\Illuminate\Support\Facades\Schema::hasColumn('users', 'name')) {
-            $data['name'] = 'Chef Alice';
+            $data['name'] = 'سرآشپز دمو';
         }
 
         return static::create($data);
