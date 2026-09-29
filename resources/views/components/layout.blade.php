@@ -12,9 +12,11 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://cdn.jsdelivr.net/gh/rastikerdar/vazirmatn@v33.003/Vazirmatn-font-face.css" rel="stylesheet" type="text/css" />
 
-    <!-- Font Awesome 7 Free Icons -->
+    <!-- Font Awesome 7 Free Icons (CSS & Webfonts) -->
     <link rel="stylesheet" href="/vendor/fontawesome/css/all.min.css">
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.3.1/css/all.min.css">
+
+    <!-- Font Awesome 7 Free SVG Engine (Client-side SVG replacement for 100% reliable rendering) -->
+    <script src="/vendor/fontawesome/js/all.min.js" defer></script>
 
     <!-- HZ Components Styles (hz-select & hz-datepicker) -->
     <link rel="stylesheet" href="/css/hz-components.css">
@@ -24,6 +26,7 @@
         @vite(['resources/css/app.css', 'resources/js/app.js'])
     @else
         <link rel="stylesheet" href="/css/app.css">
+        <script src="/js/app.js" defer></script>
     @endif
     
     <!-- Fallback Tailwind engine in case Vite assets are blocked by proxy/port -->
@@ -36,8 +39,7 @@
             font-weight: 900;
             font-display: block;
             src: url('/vendor/fontawesome/webfonts/fa-solid-900.woff2') format('woff2'),
-                 url('/webfonts/fa-solid-900.woff2') format('woff2'),
-                 url('https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.3.1/webfonts/fa-solid-900.woff2') format('woff2');
+                 url('/webfonts/fa-solid-900.woff2') format('woff2');
         }
         @font-face {
             font-family: 'Font Awesome 7 Free';
@@ -45,8 +47,7 @@
             font-weight: 400;
             font-display: block;
             src: url('/vendor/fontawesome/webfonts/fa-regular-400.woff2') format('woff2'),
-                 url('/webfonts/fa-regular-400.woff2') format('woff2'),
-                 url('https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.3.1/webfonts/fa-regular-400.woff2') format('woff2');
+                 url('/webfonts/fa-regular-400.woff2') format('woff2');
         }
         @font-face {
             font-family: 'Font Awesome 7 Brands';
@@ -54,15 +55,14 @@
             font-weight: 400;
             font-display: block;
             src: url('/vendor/fontawesome/webfonts/fa-brands-400.woff2') format('woff2'),
-                 url('/webfonts/fa-brands-400.woff2') format('woff2'),
-                 url('https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.3.1/webfonts/fa-brands-400.woff2') format('woff2');
+                 url('/webfonts/fa-brands-400.woff2') format('woff2');
         }
 
         html, body, button, input, select, textarea {
             font-family: 'Vazirmatn', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
         }
 
-        /* Ensure Font Awesome icons ALWAYS render Font Awesome fonts and are never overridden by text fonts */
+        /* Ensure Font Awesome webfont icons ALWAYS render properly */
         .fa,
         .fa-solid,
         .fa-regular,
@@ -70,10 +70,7 @@
         .fa-classic,
         .fas,
         .far,
-        .fab,
-        [class*="fa-"],
-        [class*="fa-"]::before,
-        [class*="fa-"]:before {
+        .fab {
             font-family: 'Font Awesome 7 Free', 'Font Awesome 6 Free', 'FontAwesome' !important;
             display: inline-block;
             font-style: normal;
@@ -82,16 +79,30 @@
             line-height: 1;
         }
 
+        .fa-solid, .fas {
+            font-weight: 900 !important;
+        }
+
+        .fa-regular, .far {
+            font-weight: 400 !important;
+        }
+
         .fa-brands,
-        .fab,
-        [class*="fa-brands"],
-        [class*="fa-brands"]::before,
-        [class*="fa-brands"]:before {
+        .fab {
             font-family: 'Font Awesome 7 Brands', 'Font Awesome 6 Brands', 'FontAwesome' !important;
+            font-weight: 400 !important;
+        }
+
+        /* Font Awesome SVG rendering styles */
+        .svg-inline--fa {
+            display: inline-block;
+            height: 1em;
+            overflow: visible;
+            vertical-align: -0.125em;
         }
 
         [x-cloak] { display: none !important; }
-        svg { max-width: 100%; display: inline-block; vertical-align: middle; }
+        svg:not(.svg-inline--fa) { max-width: 100%; display: inline-block; vertical-align: middle; }
     </style>
 </head>
 <body class="h-full flex flex-col text-slate-800 antialiased font-sans selection:bg-emerald-500 selection:text-white">
