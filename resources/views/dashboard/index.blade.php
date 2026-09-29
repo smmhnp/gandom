@@ -248,7 +248,7 @@
                     <div class="divide-y divide-slate-100 -mx-6 -my-4">
                         @foreach ($expiringSoonItems->take(4) as $item)
                             @php
-                                $daysLeft = \Carbon\Carbon::now()->diffInDays($item->expiration_date, false);
+                                $daysLeft = $item->daysUntilExpiration();
                             @endphp
                             <div class="px-6 py-3 flex items-center justify-between hover:bg-slate-50/60 transition-colors">
                                 <div class="flex items-center space-x-3 space-x-reverse">
@@ -263,14 +263,14 @@
                                     </div>
                                 </div>
                                 <div>
-                                    @if ($daysLeft < 0)
+                                    @if ($daysLeft !== null && $daysLeft < 0)
                                         <x-badge variant="danger" size="sm">منقضی شده</x-badge>
-                                    @elseif ($daysLeft == 0)
+                                    @elseif ($daysLeft === 0)
                                         <x-badge variant="danger" size="sm">انقضا: امروز!</x-badge>
-                                    @elseif ($daysLeft == 1)
+                                    @elseif ($daysLeft === 1)
                                         <x-badge variant="warning" size="sm">انقضا: فردا</x-badge>
-                                    @else
-                                        <x-badge variant="warning" size="sm">تا {{ $daysLeft }} روز دیگر</x-badge>
+                                    @elseif ($daysLeft !== null)
+                                        <x-badge variant="warning" size="sm">تا {{ (int) $daysLeft }} روز دیگر</x-badge>
                                     @endif
                                 </div>
                             </div>

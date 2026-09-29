@@ -102,10 +102,14 @@ class InventoryServiceTest extends TestCase
         $this->assertTrue($item->isLowStock());
         $this->assertTrue($item->isExpiringSoon(5));
         $this->assertFalse($item->isExpired());
+        $this->assertSame(2, $item->daysUntilExpiration());
+        $this->assertIsInt($item->daysUntilExpiration());
 
         // Expired item
         $item->expiration_date = now()->subDay();
         $item->save();
         $this->assertTrue($item->isExpired());
+        $this->assertSame(-1, $item->daysUntilExpiration());
+        $this->assertIsInt($item->daysUntilExpiration());
     }
 }

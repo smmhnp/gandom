@@ -69,6 +69,18 @@ class InventoryItem extends Model
         return $this->expiration_date->betweenIncluded($now, $target);
     }
 
+    public function daysUntilExpiration(): ?int
+    {
+        if (!$this->expiration_date) {
+            return null;
+        }
+
+        $now = Carbon::now()->startOfDay();
+        $target = Carbon::parse($this->expiration_date)->startOfDay();
+
+        return (int) round($now->diffInDays($target, false));
+    }
+
     public function isExpired(): bool
     {
         if (!$this->expiration_date) {
