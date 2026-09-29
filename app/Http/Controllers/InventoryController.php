@@ -164,6 +164,14 @@ class InventoryController extends Controller
             $query->where('operation', $request->input('operation'));
         }
 
+        if ($request->filled('from')) {
+            $query->whereDate('created_at', '>=', $request->input('from'));
+        }
+
+        if ($request->filled('to')) {
+            $query->whereDate('created_at', '<=', $request->input('to'));
+        }
+
         $transactions = $query->paginate(20)->withQueryString();
         $foodItems = FoodItem::orderBy('name')->get();
 

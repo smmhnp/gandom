@@ -104,9 +104,8 @@
                     <label for="expiration_date" class="block text-xs font-bold text-slate-700 uppercase tracking-wider mb-2">
                         تاریخ انقضا (اختیاری)
                     </label>
-                    <input type="date" id="expiration_date" name="expiration_date" value="{{ old('expiration_date') }}"
-                           class="w-full px-4 py-2.5 rounded-xl border border-slate-200 text-sm focus:outline-none focus:ring-2 focus:ring-emerald-500">
-                    <p class="text-[11px] text-slate-400 mt-1">به پیشنهاد غذاهای دارای مواد روبه‌انقضا کمک می‌کند.</p>
+                    <x-datepicker name="expiration_date" :value="old('expiration_date')" placeholder="انتخاب تاریخ انقضا..." />
+                    <p class="text-[11px] text-slate-400 mt-1">به پیشنهاد غذاهای دارای مواد روبه‌انقضا کمک می‌کند (شمسی، میلادی، قمری).</p>
                 </div>
             </div>
 

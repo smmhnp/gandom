@@ -23,30 +23,30 @@
     <div class="bg-white p-4 rounded-2xl border border-slate-200/80 shadow-xs mb-8">
         <form method="GET" action="{{ route('meals.suggestions') }}" class="flex flex-col sm:flex-row sm:items-center gap-3">
             <div class="w-full sm:w-48">
-                <select name="meal_type" onchange="this.form.submit()" class="w-full px-3 py-2 rounded-xl border border-slate-200 text-sm focus:ring-2 focus:ring-emerald-500 bg-white">
-                    <option value="">همه وعده‌ها</option>
-                    <option value="breakfast" {{ ($filters['meal_type'] ?? '') === 'breakfast' ? 'selected' : '' }}>🍳 صبحانه</option>
-                    <option value="lunch" {{ ($filters['meal_type'] ?? '') === 'lunch' ? 'selected' : '' }}>🥗 ناهار</option>
-                    <option value="dinner" {{ ($filters['meal_type'] ?? '') === 'dinner' ? 'selected' : '' }}>🍲 شام</option>
-                    <option value="snack" {{ ($filters['meal_type'] ?? '') === 'snack' ? 'selected' : '' }}>🍎 میان‌وعده</option>
-                </select>
+                <x-select name="meal_type" :value="$filters['meal_type'] ?? ''" :options="[
+                    '' => 'همه وعده‌ها',
+                    'breakfast' => '🍳 صبحانه',
+                    'lunch' => '🥗 ناهار',
+                    'dinner' => '🍲 شام',
+                    'snack' => '🍎 میان‌وعده',
+                ]" placeholder="همه وعده‌ها" submit-on-change />
             </div>
 
             <div class="w-full sm:w-48">
-                <select name="max_time" onchange="this.form.submit()" class="w-full px-3 py-2 rounded-xl border border-slate-200 text-sm focus:ring-2 focus:ring-emerald-500 bg-white">
-                    <option value="">هر مدت زمان</option>
-                    <option value="20" {{ ($filters['max_time'] ?? '') == '20' ? 'selected' : '' }}>⚡ فوری (تا ۲۰ دقیقه)</option>
-                    <option value="35" {{ ($filters['max_time'] ?? '') == '35' ? 'selected' : '' }}>⏱️ کمتر از ۳۵ دقیقه</option>
-                    <option value="50" {{ ($filters['max_time'] ?? '') == '50' ? 'selected' : '' }}>⏱️ کمتر از ۵۰ دقیقه</option>
-                </select>
+                <x-select name="max_time" :value="$filters['max_time'] ?? ''" :options="[
+                    '' => 'هر مدت زمان',
+                    '20' => '⚡ فوری (تا ۲۰ دقیقه)',
+                    '35' => '⏱️ کمتر از ۳۵ دقیقه',
+                    '50' => '⏱️ کمتر از ۵۰ دقیقه',
+                ]" placeholder="هر مدت زمان" submit-on-change />
             </div>
 
             <div class="w-full sm:w-60">
-                <select name="sort" onchange="this.form.submit()" class="w-full px-3 py-2 rounded-xl border border-slate-200 text-sm focus:ring-2 focus:ring-emerald-500 bg-white">
-                    <option value="smart_score" {{ ($filters['sort'] ?? '') === 'smart_score' ? 'selected' : '' }}>امتیاز هوشمند (موجودی و تازگی)</option>
-                    <option value="time" {{ ($filters['sort'] ?? '') === 'time' ? 'selected' : '' }}>سریع‌ترین زمان پخت</option>
-                    <option value="difficulty" {{ ($filters['sort'] ?? '') === 'difficulty' ? 'selected' : '' }}>ساده‌ترین ابتدا</option>
-                </select>
+                <x-select name="sort" :value="$filters['sort'] ?? 'smart_score'" :options="[
+                    'smart_score' => 'امتیاز هوشمند (موجودی و تازگی)',
+                    'time' => 'سریع‌ترین زمان پخت',
+                    'difficulty' => 'ساده‌ترین ابتدا',
+                ]" placeholder="مرتب‌سازی..." submit-on-change />
             </div>
 
             @if (!empty($filters['meal_type']) || !empty($filters['max_time']))

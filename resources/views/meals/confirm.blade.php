@@ -47,13 +47,12 @@
                         <label for="meal_type" class="block text-xs font-bold text-slate-700 uppercase tracking-wider mb-2">
                             وعده غذایی <span class="text-rose-500">*</span>
                         </label>
-                        <select id="meal_type" name="meal_type" required 
-                                class="w-full px-4 py-2.5 rounded-xl border border-slate-200 text-sm focus:ring-2 focus:ring-emerald-500 bg-white">
-                            <option value="dinner" {{ ($mealType ?? 'dinner') === 'dinner' ? 'selected' : '' }}>🍲 شام</option>
-                            <option value="lunch" {{ ($mealType ?? 'dinner') === 'lunch' ? 'selected' : '' }}>🥗 ناهار</option>
-                            <option value="breakfast" {{ ($mealType ?? 'dinner') === 'breakfast' ? 'selected' : '' }}>🍳 صبحانه</option>
-                            <option value="snack" {{ ($mealType ?? 'dinner') === 'snack' ? 'selected' : '' }}>🍎 میان‌وعده</option>
-                        </select>
+                        <x-select name="meal_type" :value="$mealType ?? 'dinner'" :options="[
+                            'dinner' => '🍲 شام',
+                            'lunch' => '🥗 ناهار',
+                            'breakfast' => '🍳 صبحانه',
+                            'snack' => '🍎 میان‌وعده',
+                        ]" placeholder="انتخاب وعده..." />
                     </div>
 
                     <!-- Eaten At Timestamp -->
@@ -61,9 +60,7 @@
                         <label for="eaten_at" class="block text-xs font-bold text-slate-700 uppercase tracking-wider mb-2">
                             زمان پخت
                         </label>
-                        <input type="datetime-local" id="eaten_at" name="eaten_at" 
-                               value="{{ \Carbon\Carbon::now()->format('Y-m-d\TH:i') }}"
-                               class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 text-sm focus:ring-2 focus:ring-emerald-500 text-slate-700">
+                        <x-datepicker name="eaten_at" :value="now()->format('Y-m-d H:i:s')" with-time placeholder="انتخاب زمان پخت..." />
                     </div>
                 </div>
 

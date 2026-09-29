@@ -18,23 +18,21 @@
     <div class="bg-white p-4 rounded-2xl border border-slate-200/80 shadow-xs mb-6">
         <form method="GET" action="{{ route('meals.history') }}" class="flex flex-col sm:flex-row sm:items-center gap-3">
             <div class="w-full sm:w-48">
-                <select name="meal_type" onchange="this.form.submit()" class="w-full px-3 py-2 rounded-xl border border-slate-200 text-sm focus:ring-2 focus:ring-emerald-500 bg-white">
-                    <option value="">همه وعده‌ها</option>
-                    <option value="breakfast" {{ request('meal_type') === 'breakfast' ? 'selected' : '' }}>🍳 صبحانه</option>
-                    <option value="lunch" {{ request('meal_type') === 'lunch' ? 'selected' : '' }}>🥗 ناهار</option>
-                    <option value="dinner" {{ request('meal_type') === 'dinner' ? 'selected' : '' }}>🍲 شام</option>
-                    <option value="snack" {{ request('meal_type') === 'snack' ? 'selected' : '' }}>🍎 میان‌وعده</option>
-                </select>
+                <x-select name="meal_type" :value="request('meal_type')" :options="[
+                    '' => 'همه وعده‌ها',
+                    'breakfast' => '🍳 صبحانه',
+                    'lunch' => '🥗 ناهار',
+                    'dinner' => '🍲 شام',
+                    'snack' => '🍎 میان‌وعده',
+                ]" placeholder="همه وعده‌ها" submit-on-change />
             </div>
 
-            <div class="w-full sm:w-48">
-                <input type="date" name="from" value="{{ request('from') }}" placeholder="از تاریخ" onchange="this.form.submit()"
-                       class="w-full px-3 py-2 rounded-xl border border-slate-200 text-sm focus:ring-2 focus:ring-emerald-500">
+            <div class="w-full sm:w-52">
+                <x-datepicker name="from" :value="request('from')" placeholder="از تاریخ..." submit-on-change />
             </div>
 
-            <div class="w-full sm:w-48">
-                <input type="date" name="to" value="{{ request('to') }}" placeholder="تا تاریخ" onchange="this.form.submit()"
-                       class="w-full px-3 py-2 rounded-xl border border-slate-200 text-sm focus:ring-2 focus:ring-emerald-500">
+            <div class="w-full sm:w-52">
+                <x-datepicker name="to" :value="request('to')" placeholder="تا تاریخ..." submit-on-change />
             </div>
 
             @if (request()->hasAny(['meal_type', 'from', 'to']))

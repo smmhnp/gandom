@@ -68,9 +68,9 @@
                     <label for="expiration_date" class="block text-xs font-bold text-slate-700 uppercase tracking-wider mb-2">
                         تاریخ انقضا
                     </label>
-                    <input type="date" id="expiration_date" name="expiration_date" 
-                           value="{{ old('expiration_date', $inventory->expiration_date?->format('Y-m-d')) }}"
-                           class="w-full px-4 py-2.5 rounded-xl border border-slate-200 text-sm focus:outline-none focus:ring-2 focus:ring-emerald-500">
+                    <x-datepicker name="expiration_date" 
+                                  :value="old('expiration_date', $inventory->expiration_date?->format('Y-m-d'))"
+                                  placeholder="انتخاب تاریخ انقضا..." />
                 </div>
             </div>
 

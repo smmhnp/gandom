@@ -17,32 +17,39 @@
 
     <!-- Filters -->
     <div class="bg-white p-4 rounded-2xl border border-slate-200/80 shadow-xs mb-6">
-        <form method="GET" action="{{ route('inventory.history') }}" class="flex flex-col sm:flex-row items-center gap-3">
-            <div class="w-full sm:w-64">
-                <select name="food_item_id" onchange="this.form.submit()" class="w-full px-3 py-2 rounded-xl border border-slate-200 text-sm focus:outline-none focus:ring-2 focus:ring-emerald-500">
-                    <option value="">همه اقلام غذایی</option>
-                    @foreach ($foodItems as $food)
-                        <option value="{{ $food->id }}" {{ request('food_item_id') == $food->id ? 'selected' : '' }}>
-                            {{ $food->name }}
-                        </option>
-                    @endforeach
-                </select>
+        <form method="GET" action="{{ route('inventory.history') }}" class="flex flex-col sm:flex-row flex-wrap items-center gap-3">
+            <div class="w-full sm:w-60">
+                @php
+                    $foodOptions = [['value' => '', 'label' => 'همه اقلام غذایی']];
+                    foreach ($foodItems as $food) {
+                        $foodOptions[] = ['value' => (string)$food->id, 'label' => $food->name];
+                    }
+                @endphp
+                <x-select name="food_item_id" :value="request('food_item_id')" :options="$foodOptions" placeholder="همه اقلام غذایی" submit-on-change />
             </div>
 
             <div class="w-full sm:w-48">
-                <select name="operation" onchange="this.form.submit()" class="w-full px-3 py-2 rounded-xl border border-slate-200 text-sm focus:outline-none focus:ring-2 focus:ring-emerald-500">
-                    <option value="">همه عملیات‌ها</option>
-                    <option value="manual_add" {{ request('operation') === 'manual_add' ? 'selected' : '' }}>افزودن جدید</option>
-                    <option value="increase" {{ request('operation') === 'increase' ? 'selected' : '' }}>افزایش موجودی (+)</option>
-                    <option value="decrease" {{ request('operation') === 'decrease' ? 'selected' : '' }}>کاهش موجودی (−)</option>
-                    <option value="consume" {{ request('operation') === 'consume' ? 'selected' : '' }}>مصرف در وعده غذا</option>
-                    <option value="manual_update" {{ request('operation') === 'manual_update' ? 'selected' : '' }}>ویرایش دستی</option>
-                    <option value="delete" {{ request('operation') === 'delete' ? 'selected' : '' }}>حذف قلم</option>
-                </select>
+                <x-select name="operation" :value="request('operation')" :options="[
+                    '' => 'همه عملیات‌ها',
+                    'manual_add' => 'افزودن جدید',
+                    'increase' => 'افزایش موجودی (+)',
+                    'decrease' => 'کاهش موجودی (−)',
+                    'consume' => 'مصرف در وعده غذا',
+                    'manual_update' => 'ویرایش دستی',
+                    'delete' => 'حذف قلم',
+                ]" placeholder="همه عملیات‌ها" submit-on-change />
             </div>
 
-            @if (request()->hasAny(['food_item_id', 'operation']))
-                <a href="{{ route('inventory.history') }}" class="text-xs font-bold text-slate-500 hover:text-slate-800">پاکسازی فیلتر</a>
+            <div class="w-full sm:w-48">
+                <x-datepicker name="from" :value="request('from')" placeholder="از تاریخ..." submit-on-change />
+            </div>
+
+            <div class="w-full sm:w-48">
+                <x-datepicker name="to" :value="request('to')" placeholder="تا تاریخ..." submit-on-change />
+            </div>
+
+            @if (request()->hasAny(['food_item_id', 'operation', 'from', 'to']))
+                <a href="{{ route('inventory.history') }}" class="text-xs font-bold text-slate-500 hover:text-slate-800 mr-auto">پاکسازی فیلتر</a>
             @endif
         </form>
     </div>

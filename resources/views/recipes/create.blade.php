@@ -69,12 +69,11 @@
                         <label for="difficulty" class="block text-xs font-bold text-slate-700 uppercase tracking-wider mb-2">
                             درجه سختی <span class="text-rose-500">*</span>
                         </label>
-                        <select id="difficulty" name="difficulty" required 
-                                class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 text-sm focus:outline-none focus:ring-2 focus:ring-emerald-500 bg-white">
-                            <option value="easy" {{ old('difficulty') === 'easy' ? 'selected' : '' }}>ساده</option>
-                            <option value="medium" {{ old('difficulty', 'medium') === 'medium' ? 'selected' : '' }}>متوسط</option>
-                            <option value="hard" {{ old('difficulty') === 'hard' ? 'selected' : '' }}>سخت</option>
-                        </select>
+                        <x-select name="difficulty" :value="old('difficulty', 'medium')" :options="[
+                            'easy' => 'ساده',
+                            'medium' => 'متوسط',
+                            'hard' => 'سخت',
+                        ]" placeholder="انتخاب درجه سختی..." />
                     </div>
                 </div>
             </div>

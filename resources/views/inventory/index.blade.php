@@ -40,32 +40,35 @@
             </div>
 
             <!-- Category Filter Dropdown -->
-            <div class="w-full md:w-56">
-                <select name="category" onchange="this.form.submit()" class="w-full px-3 py-2 rounded-xl border border-slate-200 text-sm focus:outline-none focus:ring-2 focus:ring-emerald-500">
-                    <option value="">همه دسته‌بندی‌ها</option>
-                    @foreach ($categories as $cat)
-                        <option value="{{ $cat->id }}" {{ ($filters['category'] ?? '') == $cat->id ? 'selected' : '' }}>
-                            {{ $cat->icon ?? '📁' }} {{ $cat->persian_name }}
-                        </option>
-                        @foreach ($cat->children as $child)
-                            <option value="{{ $child->id }}" {{ ($filters['category'] ?? '') == $child->id ? 'selected' : '' }}>
-                                &nbsp;&nbsp;↳ {{ $child->persian_name }}
-                            </option>
-                        @endforeach
-                    @endforeach
-                </select>
+            <div class="w-full md:w-60">
+                @php
+                    $catOptions = [['value' => '', 'label' => 'همه دسته‌بندی‌ها']];
+                    foreach ($categories as $cat) {
+                        $catOptions[] = [
+                            'value' => (string)$cat->id,
+                            'label' => ($cat->icon ?? '📁') . ' ' . $cat->persian_name,
+                        ];
+                        foreach ($cat->children as $child) {
+                            $catOptions[] = [
+                                'value' => (string)$child->id,
+                                'label' => '↳ ' . $child->persian_name,
+                            ];
+                        }
+                    }
+                @endphp
+                <x-select name="category" :value="$filters['category'] ?? ''" :options="$catOptions" placeholder="همه دسته‌بندی‌ها" submit-on-change />
             </div>
 
             <!-- Sort By -->
-            <div class="w-full md:w-48">
-                <select name="sort" onchange="this.form.submit()" class="w-full px-3 py-2 rounded-xl border border-slate-200 text-sm focus:outline-none focus:ring-2 focus:ring-emerald-500">
-                    <option value="category" {{ ($filters['sort'] ?? '') === 'category' ? 'selected' : '' }}>گروه‌بندی بر اساس دسته</option>
-                    <option value="name_asc" {{ ($filters['sort'] ?? '') === 'name_asc' ? 'selected' : '' }}>نام (الف → ی)</option>
-                    <option value="name_desc" {{ ($filters['sort'] ?? '') === 'name_desc' ? 'selected' : '' }}>نام (ی → الف)</option>
-                    <option value="quantity_desc" {{ ($filters['sort'] ?? '') === 'quantity_desc' ? 'selected' : '' }}>بیشترین موجودی</option>
-                    <option value="quantity_asc" {{ ($filters['sort'] ?? '') === 'quantity_asc' ? 'selected' : '' }}>کمترین موجودی</option>
-                    <option value="expiring_first" {{ ($filters['sort'] ?? '') === 'expiring_first' ? 'selected' : '' }}>نزدیک‌ترین به انقضا</option>
-                </select>
+            <div class="w-full md:w-52">
+                <x-select name="sort" :value="$filters['sort'] ?? 'category'" :options="[
+                    'category' => 'گروه‌بندی بر اساس دسته',
+                    'name_asc' => 'نام (الف → ی)',
+                    'name_desc' => 'نام (ی → الف)',
+                    'quantity_desc' => 'بیشترین موجودی',
+                    'quantity_asc' => 'کمترین موجودی',
+                    'expiring_first' => 'نزدیک‌ترین به انقضا',
+                ]" placeholder="مرتب‌سازی..." submit-on-change />
             </div>
 
             <!-- Submit & Reset -->

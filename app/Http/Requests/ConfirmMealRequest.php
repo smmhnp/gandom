@@ -17,6 +17,7 @@ class ConfirmMealRequest extends FormRequest
             'recipe_id' => ['required', 'integer', 'exists:recipes,id'],
             'servings' => ['required', 'integer', 'min:1', 'max:100'],
             'meal_type' => ['required', 'in:breakfast,lunch,dinner,snack,other'],
+            'eaten_at' => ['nullable'],
             'notes' => ['nullable', 'string', 'max:1000'],
         ];
     }

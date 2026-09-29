@@ -31,7 +31,8 @@ class MealConsumptionService
         int $servings,
         string $mealType = 'dinner',
         ?string $notes = null,
-        bool $allowShortage = false
+        bool $allowShortage = false,
+        ?\DateTimeInterface $eatenAt = null
     ): Meal {
         if ($servings <= 0) {
             throw new InvalidArgumentException('Servings must be at least 1.');
@@ -138,7 +139,7 @@ class MealConsumptionService
                 'recipe_id' => $recipe->id,
                 'servings' => $servings,
                 'meal_type' => $mealType,
-                'eaten_at' => Carbon::now(),
+                'eaten_at' => $eatenAt ?? Carbon::now(),
                 'notes' => $notes,
             ]);
 

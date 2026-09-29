@@ -32,32 +32,32 @@
             </div>
 
             <!-- Difficulty -->
-            <div class="w-full md:w-40">
-                <select name="difficulty" onchange="this.form.submit()" class="w-full px-3 py-2 rounded-xl border border-slate-200 text-sm focus:outline-none focus:ring-2 focus:ring-emerald-500">
-                    <option value="">همه درجه‌ها</option>
-                    <option value="easy" {{ ($filters['difficulty'] ?? '') === 'easy' ? 'selected' : '' }}>ساده</option>
-                    <option value="medium" {{ ($filters['difficulty'] ?? '') === 'medium' ? 'selected' : '' }}>متوسط</option>
-                    <option value="hard" {{ ($filters['difficulty'] ?? '') === 'hard' ? 'selected' : '' }}>سخت</option>
-                </select>
+            <div class="w-full md:w-44">
+                <x-select name="difficulty" :value="$filters['difficulty'] ?? ''" :options="[
+                    '' => 'همه درجه‌ها',
+                    'easy' => 'ساده',
+                    'medium' => 'متوسط',
+                    'hard' => 'سخت',
+                ]" placeholder="همه درجه‌ها" submit-on-change />
             </div>
 
             <!-- Max Time -->
-            <div class="w-full md:w-44">
-                <select name="max_time" onchange="this.form.submit()" class="w-full px-3 py-2 rounded-xl border border-slate-200 text-sm focus:outline-none focus:ring-2 focus:ring-emerald-500">
-                    <option value="">مدت زمان پخت</option>
-                    <option value="20" {{ ($filters['max_time'] ?? '') == '20' ? 'selected' : '' }}>کمتر از ۲۰ دقیقه</option>
-                    <option value="40" {{ ($filters['max_time'] ?? '') == '40' ? 'selected' : '' }}>کمتر از ۴۰ دقیقه</option>
-                    <option value="60" {{ ($filters['max_time'] ?? '') == '60' ? 'selected' : '' }}>کمتر از ۱ ساعت</option>
-                </select>
+            <div class="w-full md:w-48">
+                <x-select name="max_time" :value="$filters['max_time'] ?? ''" :options="[
+                    '' => 'مدت زمان پخت',
+                    '20' => 'کمتر از ۲۰ دقیقه',
+                    '40' => 'کمتر از ۴۰ دقیقه',
+                    '60' => 'کمتر از ۱ ساعت',
+                ]" placeholder="مدت زمان پخت" submit-on-change />
             </div>
 
             <!-- Availability Status Filter -->
-            <div class="w-full md:w-48">
-                <select name="availability" onchange="this.form.submit()" class="w-full px-3 py-2 rounded-xl border border-slate-200 text-sm focus:outline-none focus:ring-2 focus:ring-emerald-500">
-                    <option value="">همه وضعیت‌ها</option>
-                    <option value="can_cook" {{ ($filters['availability'] ?? '') === 'can_cook' ? 'selected' : '' }}>✓ قابل پخت کامل (۱۰۰٪)</option>
-                    <option value="almost_available" {{ ($filters['availability'] ?? '') === 'almost_available' ? 'selected' : '' }}>⚡ نزدیک به پخت</option>
-                </select>
+            <div class="w-full md:w-56">
+                <x-select name="availability" :value="$filters['availability'] ?? ''" :options="[
+                    '' => 'همه وضعیت‌ها',
+                    'can_cook' => '✓ قابل پخت کامل (۱۰۰٪)',
+                    'almost_available' => '⚡ نزدیک به پخت',
+                ]" placeholder="همه وضعیت‌ها" submit-on-change />
             </div>
 
             <x-button type="submit" variant="secondary" size="md">اعمال فیلتر</x-button>

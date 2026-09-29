@@ -78,13 +78,16 @@ class MealPlannerController extends Controller
         Gate::authorize('view', $recipe);
 
         try {
+            $eatenAt = $request->filled('eaten_at') ? \Carbon\Carbon::parse($request->input('eaten_at')) : null;
+
             $meal = $this->consumptionService->consume(
                 user: $user,
                 recipe: $recipe,
                 servings: (int)$request->input('servings'),
                 mealType: $request->input('meal_type'),
                 notes: $request->input('notes'),
-                allowShortage: $request->boolean('allow_shortage')
+                allowShortage: $request->boolean('allow_shortage'),
+                eatenAt: $eatenAt
             );
 
             return redirect()->route('meals.history')
@@ -120,6 +123,14 @@ class MealPlannerController extends Controller
 
         if ($request->filled('date')) {
             $query->whereDate('eaten_at', $request->input('date'));
+        }
+
+        if ($request->filled('from')) {
+            $query->whereDate('eaten_at', '>=', $request->input('from'));
+        }
+
+        if ($request->filled('to')) {
+            $query->whereDate('eaten_at', '<=', $request->input('to'));
         }
 
         $meals = $query->paginate(15)->withQueryString();
