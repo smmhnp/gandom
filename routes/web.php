@@ -6,6 +6,7 @@ use App\Http\Controllers\FoodItemController;
 use App\Http\Controllers\InventoryController;
 use App\Http\Controllers\MealPlannerController;
 use App\Http\Controllers\RecipeController;
+use App\Http\Controllers\UserController;
 use App\Http\Middleware\EnsureAuthenticated;
 use Illuminate\Support\Facades\Route;
 
@@ -64,4 +65,11 @@ Route::middleware([EnsureAuthenticated::class])->group(function () {
     Route::get('/foods/search', [FoodItemController::class, 'search'])->name('foods.search');
     Route::post('/foods', [FoodItemController::class, 'store'])->name('foods.store');
     Route::get('/foods/{foodItem}/units', [FoodItemController::class, 'showUnits'])->name('foods.units');
+
+    // User Management
+    Route::get('/users', [UserController::class, 'index'])->name('users.index');
+    Route::post('/users', [UserController::class, 'store'])->name('users.store');
+    Route::put('/users/{user}', [UserController::class, 'update'])->name('users.update');
+    Route::post('/users/{user}/toggle-active', [UserController::class, 'toggleActive'])->name('users.toggleActive');
+    Route::delete('/users/{user}', [UserController::class, 'destroy'])->name('users.destroy');
 });

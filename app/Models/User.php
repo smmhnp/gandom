@@ -11,7 +11,7 @@ use Illuminate\Database\Eloquent\Relations\HasMany;
 use Illuminate\Foundation\Auth\User as Authenticatable;
 use Illuminate\Notifications\Notifiable;
 
-#[Fillable(['name', 'email', 'password'])]
+#[Fillable(['name', 'email', 'password', 'is_active', 'role'])]
 #[Hidden(['password', 'remember_token'])]
 class User extends Authenticatable
 {
@@ -28,6 +28,7 @@ class User extends Authenticatable
         return [
             'email_verified_at' => 'datetime',
             'password' => 'hashed',
+            'is_active' => 'boolean',
         ];
     }
 
@@ -62,12 +63,18 @@ class User extends Authenticatable
 
         $existing = static::where('email', 'demo@kitchen.test')->first();
         if ($existing) {
+            if (isset($existing->is_active) && !$existing->is_active) {
+                $existing->is_active = true;
+                $existing->save();
+            }
             return $existing;
         }
 
         $data = [
             'email' => 'demo@kitchen.test',
             'password' => \Illuminate\Support\Facades\Hash::make('password'),
+            'is_active' => true,
+            'role' => 'admin',
         ];
 
         if (\Illuminate\Support\Facades\Schema::hasColumn('users', 'name')) {

@@ -17,6 +17,7 @@ import InventoryManager from './components/InventoryManager.vue';
 import RecipeBuilder from './components/RecipeBuilder.vue';
 import RecipeCatalog from './components/RecipeCatalog.vue';
 import MealSuggestions from './components/MealSuggestions.vue';
+import UserManager from './components/UserManager.vue';
 
 const app = createApp({});
 
@@ -51,6 +52,8 @@ app.component('InventoryManager', InventoryManager);
 app.component('RecipeBuilder', RecipeBuilder);
 app.component('RecipeCatalog', RecipeCatalog);
 app.component('MealSuggestions', MealSuggestions);
+app.component('UserManager', UserManager);
+app.component('user-manager', UserManager);
 
 // Universal dynamic AJAX filtering & pagination handler
 const initAjaxFilters = () => {

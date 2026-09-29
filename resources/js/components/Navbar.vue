@@ -80,6 +80,14 @@ const toggleUserMenu = () => {
               <i class="fa-solid fa-utensils text-xs"></i>
               برنامه‌ریز غذا
             </a>
+            <a
+              href="/users"
+              class="px-3 py-2 rounded-xl text-xs font-bold transition-colors flex items-center gap-2"
+              :class="activeRoute.startsWith('users') ? 'bg-emerald-50 text-emerald-700' : 'text-slate-600 hover:text-slate-900 hover:bg-slate-50'"
+            >
+              <i class="fa-solid fa-users-gear text-xs"></i>
+              کاربران
+            </a>
           </nav>
         </div>
 
@@ -161,6 +169,13 @@ const toggleUserMenu = () => {
           :class="activeRoute.startsWith('meals') ? 'bg-emerald-50 text-emerald-700' : 'text-slate-600'"
         >
           <i class="fa-solid fa-utensils"></i> برنامه‌ریز غذا
+        </a>
+        <a
+          href="/users"
+          class="px-3 py-2 rounded-xl text-xs font-bold flex items-center gap-2"
+          :class="activeRoute.startsWith('users') ? 'bg-emerald-50 text-emerald-700' : 'text-slate-600'"
+        >
+          <i class="fa-solid fa-users-gear"></i> مدیریت کاربران
         </a>
       </div>
     </div>

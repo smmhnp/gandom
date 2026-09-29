@@ -150,6 +150,11 @@
                        class="px-3 py-2 rounded-lg text-sm font-semibold transition-colors {{ request()->routeIs('inventory.history*') ? 'bg-emerald-50 text-emerald-700 font-bold' : 'text-slate-600 hover:text-slate-900 hover:bg-slate-100' }}">
                         گزارش انبار
                     </a>
+                    <a href="{{ route('users.index') }}" 
+                       class="px-3 py-2 rounded-lg text-sm font-semibold transition-colors {{ request()->routeIs('users.*') ? 'bg-emerald-50 text-emerald-700 font-bold' : 'text-slate-600 hover:text-slate-900 hover:bg-slate-100' }}">
+                        <i class="fa-solid fa-users-gear ml-1 text-xs"></i>
+                        کاربران
+                    </a>
                 </nav>
 
                 <!-- User Profile & Action Menu -->
@@ -202,6 +207,9 @@
             </a>
             <a href="{{ route('inventory.history') }}" class="block px-3 py-2.5 rounded-lg text-base font-semibold text-slate-700">
                 گزارش انبار
+            </a>
+            <a href="{{ route('users.index') }}" class="block px-3 py-2.5 rounded-lg text-base font-semibold {{ request()->routeIs('users.*') ? 'bg-emerald-50 text-emerald-700' : 'text-slate-700' }}">
+                <i class="fa-solid fa-users-gear ml-1.5 text-xs"></i> مدیریت کاربران
             </a>
 
             <div class="pt-4 border-t border-slate-200 flex items-center justify-between">

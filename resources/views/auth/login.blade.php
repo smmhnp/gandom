@@ -49,11 +49,6 @@
                     ورود به سیستم
                 </button>
             </form>
-
-            <div class="text-center text-xs text-slate-500">
-                حساب کاربری ندارید؟
-                <a href="{{ route('register') }}" class="font-bold text-emerald-600 hover:underline">ثبت‌نام حساب جدید</a>
-            </div>
         </div>
     </div>
 </x-layout>
