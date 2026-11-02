@@ -73,4 +73,10 @@ php artisan app:create-admin
 
 Enter a name, email address, and unique password of at least 12 characters when prompted. Password input is hidden; the command fails if an administrator already exists and records the bootstrap event without logging credentials. Additional accounts and role changes are available only to an administrator in the application.
 
-The reference food catalog remains seedable with `php artisan db:seed`. To also load the sample recipes and inventory for a specific existing user, explicitly set `FOOD_SEED_USER_ID` to that user ID in the CLI environment before seeding.
+`php artisan db:seed` adds the shared units, food categories, and food catalog. Recipes are user-owned, so seed them only after explicitly selecting an existing owner with `FOOD_SEED_USER_ID`, for example:
+
+```bash
+FOOD_SEED_USER_ID=12 php artisan db:seed
+```
+
+This seeds recipes for that user only; it does not create sample inventory, inventory transactions, or meal history. The old `UserAndInventorySeeder` remains available for automated test fixtures but is not called by the normal application seeder.

@@ -4,6 +4,7 @@ namespace Tests\Feature;
 
 use App\Models\AuditLog;
 use App\Models\User;
+use Database\Seeders\DatabaseSeeder;
 use Database\Seeders\DevelopmentAdminSeeder;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Support\Facades\Hash;
@@ -140,6 +141,30 @@ class AuthorizationAndAuditTest extends TestCase
         $this->assertSame('admin', $target->fresh()->role);
         $this->assertTrue($target->fresh()->is_active);
         $this->assertSame(2, User::query()->where('role', 'admin')->where('is_active', true)->count());
+    }
+
+    public function test_database_seeder_adds_recipes_for_selected_user_without_sample_inventory(): void
+    {
+        $owner = User::factory()->create();
+        config(['food.seed_user_id' => $owner->id]);
+
+        $this->seed(DatabaseSeeder::class);
+
+        $this->assertGreaterThan(0, User::findOrFail($owner->id)->recipes()->count());
+        $this->assertDatabaseCount('inventory_items', 0);
+        $this->assertDatabaseCount('inventory_transactions', 0);
+        $this->assertDatabaseCount('meals', 0);
+    }
+
+    public function test_database_seeder_skips_user_owned_recipes_without_explicit_owner(): void
+    {
+        config(['food.seed_user_id' => null]);
+
+        $this->seed(DatabaseSeeder::class);
+
+        $this->assertDatabaseCount('recipes', 0);
+        $this->assertDatabaseCount('inventory_items', 0);
+        $this->assertGreaterThan(0, \App\Models\FoodCategory::query()->count());
     }
 
     public function test_local_seeder_creates_a_fixed_admin_only_when_no_admin_exists(): void
