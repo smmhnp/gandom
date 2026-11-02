@@ -23,7 +23,7 @@ class UserPolicy
 
     public function update(User $actor, User $user): bool
     {
-        return $actor->isAdministrator() && $actor->isNot($user);
+        return $actor->isAdministrator();
     }
 
     public function delete(User $actor, User $user): bool

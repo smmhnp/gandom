@@ -2,6 +2,7 @@
 
 namespace App\Http\Requests\Admin;
 
+use App\Models\User;
 use Illuminate\Foundation\Http\FormRequest;
 use Illuminate\Validation\Rule;
 
@@ -11,7 +12,7 @@ class UpdateUserRequest extends FormRequest
     {
         $user = $this->route('user');
 
-        return $user instanceof \\App\\Models\\User && ($this->user()?->can('update', $user) ?? false);
+        return $user instanceof User && ($this->user()?->can('update', $user) ?? false);
     }
 
     public function rules(): array
@@ -20,9 +21,9 @@ class UpdateUserRequest extends FormRequest
 
         return [
             'name' => ['sometimes', 'required', 'string', 'max:255'],
-            'email' => ['sometimes', 'required', 'email', 'max:254', Rule::unique('users', 'email')->ignore($user)],
-            'password' => ['sometimes', 'nullable', 'string', 'min:12', 'confirmed', 'max:255'],
-            'role' => ['sometimes', 'required', Rule::in(['user', 'admin'])],
+            'email' => ['sometimes', 'required', 'string', 'email', 'max:254', Rule::unique('users', 'email')->ignore($user)],
+            'password' => ['sometimes', 'nullable', 'string', 'min:12', 'max:255'],
+            'role' => ['sometimes', 'required', Rule::in(['user', 'chef', 'admin'])],
             'is_active' => ['sometimes', 'required', 'boolean'],
         ];
     }

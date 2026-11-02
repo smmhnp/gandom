@@ -1,9 +1,32 @@
+@import '@fortawesome/fontawesome-free/css/all.min.css';
 @import 'tailwindcss';
 
 @source '../../vendor/laravel/framework/src/Illuminate/Pagination/resources/views/*.blade.php';
 @source '../../storage/framework/views/*.php';
 
 @theme {
-    --font-sans: 'Instrument Sans', ui-sans-serif, system-ui, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji',
-        'Segoe UI Symbol', 'Noto Color Emoji';
+    --font-sans: 'Vazirmatn', ui-sans-serif, system-ui, sans-serif;
+}
+
+/* Ensure Font Awesome icons always use icon fonts and are never overridden by text fonts */
+.fa,
+.fa-solid,
+.fa-regular,
+.fa-brands,
+.fa-classic,
+.fas,
+.far,
+.fab,
+[class*="fa-"],
+[class*="fa-"]::before,
+[class*="fa-"]:before {
+    font-family: var(--_fa-family, "Font Awesome 7 Free") !important;
+}
+
+.fa-brands,
+.fab,
+[class*="fa-brands"],
+[class*="fa-brands"]::before,
+[class*="fa-brands"]:before {
+    font-family: "Font Awesome 7 Brands" !important;
 }

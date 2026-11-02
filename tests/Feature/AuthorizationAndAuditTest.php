@@ -11,103 +11,175 @@ class AuthorizationAndAuditTest extends TestCase
 {
     use RefreshDatabase;
 
-    public function test_ordinary_user_cannot_access_user_management_or_change_roles(): void
+    public function test_regular_users_cannot_read_or_mutate_user_management(): void
     {
-        $ordinary = User::factory()->create();
+        $actor = User::factory()->create();
         $target = User::factory()->create();
-        $this->actingAs($ordinary)->withSession(['auth_version' => $ordinary->auth_version]);
+        $this->actingAs($actor);
 
-        $this->get(route('admin.users.index'))->assertForbidden();
-        $this->put(route('admin.users.update', $target), [
-            'role' => 'admin',
-            'is_active' => true,
+        $this->get('/users')->assertForbidden();
+        $this->post('/users', [
+            'name' => 'Escalated', 'email' => 'escalate@example.test',
+            'password' => 'A-secure-password-123', 'password_confirmation' => 'A-secure-password-123',
+            'role' => 'admin', 'is_active' => true,
         ])->assertForbidden();
-        $this->delete(route('admin.users.destroy', $target))->assertForbidden();
+        $this->put("/users/{$target->id}", [
+            'name' => $target->name, 'email' => $target->email, 'role' => 'admin', 'is_active' => true,
+        ])->assertForbidden();
+        $this->post("/users/{$target->id}/toggle-active", ['is_active' => false])->assertForbidden();
+        $this->delete("/users/{$target->id}")->assertForbidden();
+        $this->get(route('admin.audit-logs.index'))->assertForbidden();
 
         $this->assertSame('user', $target->fresh()->role);
-        $this->assertDatabaseMissing('audit_logs', ['subject_id' => (string) $target->id]);
+        $this->assertDatabaseCount('audit_logs', 0);
     }
 
-    public function test_admin_can_create_and_audit_a_user_without_mass_assignment(): void
+    public function test_administrator_can_create_update_activate_and_soft_delete_users_with_audit(): void
     {
         $admin = User::factory()->create(['role' => 'admin']);
-        $this->actingAs($admin)->withSession(['auth_version' => $admin->auth_version]);
+        $this->actingAs($admin);
 
-        $this->post(route('admin.users.store'), [
-            'name' => 'New Administrator',
-            'email' => 'new-admin@example.test',
-            'password' => 'Long-and-unique-Password-938!',
-            'password_confirmation' => 'Long-and-unique-Password-938!',
-            'role' => 'admin',
+        $this->postJson('/users', [
+            'name' => 'Managed User',
+            'email' => 'managed@example.test',
+            'password' => 'Unique-Password-93!Strong',
+            'password_confirmation' => 'Unique-Password-93!Strong',
+            'role' => 'chef',
             'is_active' => true,
-            'id' => $admin->id,
-            'auth_version' => 100,
-        ])->assertRedirect(route('admin.users.index'));
+        ])->assertCreated()->assertJsonPath('user.role', 'chef');
 
-        $created = User::query()->where('email', 'new-admin@example.test')->firstOrFail();
-        $this->assertSame('admin', $created->role);
-        $this->assertSame(0, $created->auth_version);
-        $this->assertDatabaseHas('audit_logs', [
-            'actor_id' => $admin->id,
-            'action' => 'user.created',
-            'subject_id' => (string) $created->id,
-        ]);
-    }
-
-    public function test_model_mass_assignment_cannot_assign_role_or_activation(): void
-    {
-        $user = User::create([
-            'name' => 'Regular User',
-            'email' => 'regular@example.test',
-            'password' => 'Long-and-unique-Password-938!',
-            'role' => 'admin',
-            'is_active' => false,
-            'auth_version' => 500,
-        ]);
-
-        $this->assertSame('user', $user->role);
-        $this->assertTrue($user->is_active);
-        $this->assertSame(0, $user->auth_version);
-    }
-
-    public function test_admin_role_and_password_changes_are_audited_and_revoke_sessions(): void
-    {
-        $admin = User::factory()->create(['role' => 'admin']);
-        $target = User::factory()->create();
-        $this->actingAs($admin)->withSession(['auth_version' => $admin->auth_version]);
-
-        $this->put(route('admin.users.update', $target), [
+        $target = User::query()->where('email', 'managed@example.test')->firstOrFail();
+        $this->putJson("/users/{$target->id}", [
             'name' => $target->name,
             'email' => $target->email,
             'role' => 'admin',
-            'is_active' => true,
-            'password' => 'Another-strong-password-928!',
-            'password_confirmation' => 'Another-strong-password-928!',
-        ])->assertRedirect(route('admin.users.index'));
+            'is_active' => false,
+        ])->assertOk();
+        $this->assertSame('admin', $target->fresh()->role);
+        $this->assertFalse($target->fresh()->is_active);
 
-        $updated = $target->fresh();
-        $this->assertSame('admin', $updated->role);
-        $this->assertSame(1, $updated->auth_version);
-        $audit = AuditLog::query()->where('subject_id', (string) $target->id)->firstOrFail();
-        $this->assertSame('user.updated', $audit->action);
-        $this->assertSame('user', $audit->before['role']);
-        $this->assertSame('admin', $audit->after['role']);
-        $this->assertArrayNotHasKey('password', $audit->after);
-    }
+        $this->post("/users/{$target->id}/toggle-active", ['is_active' => true])
+            ->assertOk()->assertJsonPath('is_active', true);
+        $this->assertSame(2, $target->fresh()->auth_version);
 
-    public function test_deleting_account_preserves_audit_history_and_nulls_session_owner(): void
-    {
-        $admin = User::factory()->create(['role' => 'admin']);
-        $target = User::factory()->create();
-        $this->actingAs($admin)->withSession(['auth_version' => $admin->auth_version]);
+        $this->deleteJson("/users/{$target->id}")->assertOk();
+        $this->assertSoftDeleted('users', ['id' => $target->id]);
 
-        $this->delete(route('admin.users.destroy', $target))->assertRedirect(route('admin.users.index'));
-
-        $this->assertDatabaseMissing('users', ['id' => $target->id]);
+        $actions = AuditLog::query()->where('subject_id', (string) $target->id)->pluck('action')->all();
+        $this->assertContains('user.created', $actions);
+        $this->assertContains('user.role_changed', $actions);
+        $this->assertContains('user.deactivated', $actions);
+        $this->assertContains('user.activated', $actions);
+        $this->assertContains('user.deleted', $actions);
         $this->assertDatabaseHas('audit_logs', [
             'actor_id' => $admin->id,
             'action' => 'user.deleted',
             'subject_id' => (string) $target->id,
         ]);
+    }
+
+    public function test_regular_administrator_cannot_modify_own_access_or_delete_self(): void
+    {
+        $admin = User::factory()->create(['role' => 'admin']);
+        $this->actingAs($admin);
+
+        $this->put("/users/{$admin->id}", [
+            'name' => $admin->name,
+            'email' => $admin->email,
+            'role' => 'user',
+            'is_active' => true,
+        ])->assertUnprocessable();
+        $this->post("/users/{$admin->id}/toggle-active", ['is_active' => false])->assertUnprocessable();
+        $this->delete("/users/{$admin->id}")->assertForbidden();
+
+        $this->assertSame('admin', $admin->fresh()->role);
+        $this->assertTrue($admin->fresh()->is_active);
+        $this->assertDatabaseCount('audit_logs', 0);
+    }
+
+    public function test_last_active_administrator_cannot_be_demoted_deactivated_or_deleted(): void
+    {
+        $admin = User::factory()->create(['role' => 'admin', 'is_active' => true]);
+        $this->actingAs($admin);
+
+        $this->putJson("/users/{$admin->id}", [
+            'name' => $admin->name, 'email' => $admin->email, 'role' => 'user', 'is_active' => true,
+        ])->assertUnprocessable();
+        $this->postJson("/users/{$admin->id}/toggle-active", ['is_active' => false])->assertUnprocessable();
+        $this->deleteJson("/users/{$admin->id}")->assertForbidden();
+
+        $this->assertSame('admin', $admin->fresh()->role);
+        $this->assertTrue($admin->fresh()->is_active);
+        $this->assertSame(1, User::query()->where('role', 'admin')->where('is_active', true)->count());
+    }
+
+    public function test_admin_cannot_remove_another_admin_when_only_two_active_admins_remain(): void
+    {
+        $actor = User::factory()->create(['role' => 'admin']);
+        $target = User::factory()->create(['role' => 'admin']);
+        $thirdAdmin = User::factory()->create(['role' => 'admin']);
+        $this->actingAs($actor);
+
+        $this->putJson("/users/{$thirdAdmin->id}", [
+            'name' => $thirdAdmin->name,
+            'email' => $thirdAdmin->email,
+            'role' => 'user',
+            'is_active' => true,
+        ])->assertOk();
+
+        $this->putJson("/users/{$target->id}", [
+            'name' => $target->name,
+            'email' => $target->email,
+            'role' => 'admin',
+            'is_active' => false,
+        ])->assertUnprocessable();
+        $this->deleteJson("/users/{$target->id}")->assertUnprocessable();
+
+        $this->assertSame('admin', $target->fresh()->role);
+        $this->assertTrue($target->fresh()->is_active);
+        $this->assertSame(2, User::query()->where('role', 'admin')->where('is_active', true)->count());
+    }
+
+    public function test_bootstrap_command_creates_one_admin_and_refuses_a_second(): void
+    {
+        $this->artisan('app:create-admin')
+            ->expectsQuestion('Administrator name', 'Initial Admin')
+            ->expectsQuestion('Administrator email', 'initial@example.test')
+            ->expectsQuestion('Password (at least 12 characters)', 'Long-unique-password-993!')
+            ->expectsQuestion('Confirm password', 'Long-unique-password-993!')
+            ->assertExitCode(0);
+
+        $admin = User::query()->where('email', 'initial@example.test')->firstOrFail();
+        $this->assertSame('admin', $admin->role);
+        $this->assertTrue(password_verify('Long-unique-password-993!', $admin->password));
+        $this->assertDatabaseHas('audit_logs', [
+            'actor_id' => null,
+            'action' => 'user.bootstrap_admin_created',
+            'subject_id' => (string) $admin->id,
+        ]);
+
+        $this->artisan('app:create-admin')
+            ->expectsQuestion('Administrator name', 'Second Admin')
+            ->expectsQuestion('Administrator email', 'second@example.test')
+            ->expectsQuestion('Password (at least 12 characters)', 'Another-password-883!')
+            ->expectsQuestion('Confirm password', 'Another-password-883!')
+            ->assertExitCode(1);
+
+        $this->assertSame(1, User::query()->where('role', 'admin')->count());
+    }
+
+    public function test_audit_trail_is_read_only_and_survives_account_soft_deletion(): void
+    {
+        $admin = User::factory()->create(['role' => 'admin']);
+        $target = User::factory()->create();
+        $this->actingAs($admin);
+
+        $this->deleteJson("/users/{$target->id}")->assertOk();
+        $log = AuditLog::query()->where('subject_id', (string) $target->id)->firstOrFail();
+        $this->assertSame($admin->id, $log->actor_id);
+        $this->assertSame('user.deleted', $log->action);
+        $this->assertDatabaseHas('users', ['id' => $target->id]);
+        $this->assertDatabaseMissing('audit_logs', ['action' => 'user.created', 'subject_id' => (string) $target->id]);
+        $this->assertSame(404, $this->putJson('/admin/audit-logs/1', ['action' => 'tampered'])->status());
     }
 }

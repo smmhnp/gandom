@@ -1,0 +1,10 @@
+/node_modules
+/vendor
+.env
+.env.backup
+.env.production
+.phpunit.result.cache
+npm-debug.log
+yarn-error.log
+database/*.sqlite*
+storage/logs/*.log

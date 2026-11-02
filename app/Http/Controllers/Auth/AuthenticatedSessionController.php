@@ -17,30 +17,31 @@ class AuthenticatedSessionController extends Controller
 
     public function create(): View|RedirectResponse
     {
-        return Auth::check() ? redirect()->route('home') : view('auth.login');
+        return Auth::check() ? redirect()->route('dashboard') : view('auth.login');
     }
 
     public function store(LoginRequest $request): RedirectResponse
     {
-        $key = $this->throttleKey($request->string('email')->toString(), $request->ip());
+        $email = Str::lower(trim($request->string('email')->toString()));
+        $key = 'login:'.hash('sha256', $email.'|'.$request->ip());
 
         if (RateLimiter::tooManyAttempts($key, self::MAX_ATTEMPTS)) {
             throw ValidationException::withMessages([
-                'email' => 'The supplied credentials are invalid or temporarily unavailable.',
+                'email' => 'اطلاعات کاربری وارد شده با سوابق ما همخوانی ندارد.',
             ]);
         }
 
         $credentials = [
-            'email' => Str::lower($request->string('email')->trim()->toString()),
+            'email' => $email,
             'password' => $request->string('password')->toString(),
             'is_active' => true,
         ];
 
-        if (! Auth::attempt($credentials, $request->boolean('remember'))) {
+        if (! Auth::guard('web')->attempt($credentials, $request->boolean('remember'))) {
             RateLimiter::hit($key, 60);
 
             throw ValidationException::withMessages([
-                'email' => 'The supplied credentials are invalid or temporarily unavailable.',
+                'email' => 'اطلاعات کاربری وارد شده با سوابق ما همخوانی ندارد.',
             ]);
         }
 
@@ -48,7 +49,8 @@ class AuthenticatedSessionController extends Controller
         $request->session()->regenerate();
         $request->session()->put('auth_version', Auth::user()->auth_version);
 
-        return redirect()->intended(route('home'));
+        return redirect()->intended(route('dashboard'))
+            ->with('success', 'با موفقیت وارد شدید.');
     }
 
     public function destroy(\Illuminate\Http\Request $request): RedirectResponse
@@ -57,11 +59,6 @@ class AuthenticatedSessionController extends Controller
         $request->session()->invalidate();
         $request->session()->regenerateToken();
 
-        return redirect()->route('login');
-    }
-
-    private function throttleKey(string $email, ?string $ip): string
-    {
-        return 'login:'.Str::lower(trim($email)).'|'.$ip;
+        return redirect()->route('login')->with('info', 'با موفقیت از حساب کاربری خارج شدید.');
     }
 }

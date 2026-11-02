@@ -3,8 +3,11 @@
     "private": true,
     "type": "module",
     "scripts": {
-        "build": "vite build",
-        "dev": "vite"
+        "dev": "vite",
+        "build": "node scripts/ensure-deps.cjs && vite build && node scripts/copy-fontawesome.js",
+        "prod": "node scripts/ensure-deps.cjs && npm run build",
+        "production": "node scripts/ensure-deps.cjs && npm run build",
+        "postinstall": "node scripts/copy-fontawesome.js"
     },
     "devDependencies": {
         "@tailwindcss/vite": "^4.0.0",
@@ -15,5 +18,10 @@
     },
     "optionalDependencies": {
         "@laravel/multiplex": "^0.4.1"
+    },
+    "dependencies": {
+        "@fortawesome/fontawesome-free": "^7.3.1",
+        "@vitejs/plugin-vue": "^6.0.9",
+        "vue": "^3.5.43"
     }
 }

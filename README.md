@@ -56,3 +56,16 @@ If you discover a security vulnerability within Laravel, please send an e-mail t
 ## License
 
 The Laravel framework is open-sourced software licensed under the [MIT license](https://opensource.org/licenses/MIT).
+
+## Initial administrator and demo data
+
+A normal `php artisan db:seed` never creates or authenticates a user. To provision the first administrator, run the interactive command from a trusted shell after migrations:
+
+```bash
+php artisan migrate --force
+php artisan app:create-admin
+```
+
+Enter a name, email address, and password when prompted. Password input is hidden; use a unique password of at least 12 characters. The command fails if an administrator already exists and records the bootstrap event without logging credentials. Additional accounts and role changes are available only to an administrator in the application.
+
+The reference food catalog remains seedable with `php artisan db:seed`. To also load the sample recipes and inventory for a specific existing user, explicitly set `FOOD_SEED_USER_ID` to that user ID in the CLI environment before seeding. This option never creates a user or demo credentials.

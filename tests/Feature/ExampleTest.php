@@ -2,18 +2,23 @@
 
 namespace Tests\Feature;
 
-// use Illuminate\Foundation\Testing\RefreshDatabase;
+use App\Models\User;
+use Database\Seeders\FoodDatabaseSeeder;
+use Illuminate\Foundation\Testing\RefreshDatabase;
 use Tests\TestCase;
 
 class ExampleTest extends TestCase
 {
-    /**
-     * A basic test example.
-     */
-    public function test_the_application_returns_a_successful_response(): void
-    {
-        $response = $this->get('/');
+    use RefreshDatabase;
 
-        $response->assertStatus(200);
+    public function test_guests_are_redirected_and_authenticated_dashboard_renders(): void
+    {
+        $this->seed(FoodDatabaseSeeder::class);
+
+        $this->get('/login')->assertOk();
+        $this->get('/dashboard')->assertRedirect(route('login'));
+
+        $user = User::factory()->create();
+        $this->actingAs($user)->get('/dashboard')->assertOk();
     }
 }
