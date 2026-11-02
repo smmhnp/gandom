@@ -16,12 +16,12 @@
 
 
 services:
-  app:
+  daneh:
     build:
       context: .
       dockerfile: Dockerfile
-    image: ahdehosseini-api:latest
-    container_name: ahdehosseini-api
+    image: daneh:latest
+    container_name: daneh
     expose:
       - "80"
     volumes:
