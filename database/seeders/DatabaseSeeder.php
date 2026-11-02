@@ -10,6 +10,9 @@ class DatabaseSeeder extends Seeder
 {
     public function run(): void
     {
+        // Local/testing convenience only; this seeder refuses every other environment.
+        $this->call(DevelopmentAdminSeeder::class);
+
         // Reference food/unit data is safe for every environment. User-owned demo
         // recipes and inventory require an explicit FOOD_SEED_USER_ID selection.
         $this->call(FoodDatabaseSeeder::class);

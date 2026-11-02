@@ -4,7 +4,9 @@ namespace Tests\Feature;
 
 use App\Models\AuditLog;
 use App\Models\User;
+use Database\Seeders\DevelopmentAdminSeeder;
 use Illuminate\Foundation\Testing\RefreshDatabase;
+use Illuminate\Support\Facades\Hash;
 use Tests\TestCase;
 
 class AuthorizationAndAuditTest extends TestCase
@@ -138,6 +140,32 @@ class AuthorizationAndAuditTest extends TestCase
         $this->assertSame('admin', $target->fresh()->role);
         $this->assertTrue($target->fresh()->is_active);
         $this->assertSame(2, User::query()->where('role', 'admin')->where('is_active', true)->count());
+    }
+
+    public function test_local_seeder_creates_a_fixed_admin_only_when_no_admin_exists(): void
+    {
+        $this->seed(DevelopmentAdminSeeder::class);
+
+        $admin = User::query()->where('email', 'admin@daneh.local')->firstOrFail();
+        $this->assertSame('admin', $admin->role);
+        $this->assertTrue($admin->is_active);
+        $this->assertTrue(Hash::check('zxcv1234', $admin->password));
+        $this->assertDatabaseHas('audit_logs', [
+            'action' => 'user.bootstrap_admin_seeded',
+            'subject_id' => (string) $admin->id,
+        ]);
+
+        $this->seed(DevelopmentAdminSeeder::class);
+        $this->assertSame(1, User::query()->where('role', 'admin')->count());
+    }
+
+    public function test_fixed_admin_seeder_does_nothing_outside_local_or_testing(): void
+    {
+        $this->app['env'] = 'production';
+        $this->seed(DevelopmentAdminSeeder::class);
+
+        $this->assertDatabaseCount('users', 0);
+        $this->assertDatabaseCount('audit_logs', 0);
     }
 
     public function test_bootstrap_command_creates_one_admin_and_refuses_a_second(): void

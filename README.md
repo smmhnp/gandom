@@ -59,13 +59,18 @@ The Laravel framework is open-sourced software licensed under the [MIT license](
 
 ## Initial administrator and demo data
 
-A normal `php artisan db:seed` never creates or authenticates a user. To provision the first administrator, run the interactive command from a trusted shell after migrations:
+For local development and tests only, `php artisan db:seed` creates a starter administrator if no administrator exists:
+
+- Email: `admin@daneh.local`
+- Password: `zxcv1234`
+
+The seeder checks `APP_ENV` and will not create this account unless the environment is `local` or `testing`. This short, fixed password is for a local-only account: do not expose that environment to a network or use these credentials in production. For production, provision the first administrator from a trusted shell after migrations with the interactive command:
 
 ```bash
 php artisan migrate --force
 php artisan app:create-admin
 ```
 
-Enter a name, email address, and password when prompted. Password input is hidden; use a unique password of at least 12 characters. The command fails if an administrator already exists and records the bootstrap event without logging credentials. Additional accounts and role changes are available only to an administrator in the application.
+Enter a name, email address, and unique password of at least 12 characters when prompted. Password input is hidden; the command fails if an administrator already exists and records the bootstrap event without logging credentials. Additional accounts and role changes are available only to an administrator in the application.
 
-The reference food catalog remains seedable with `php artisan db:seed`. To also load the sample recipes and inventory for a specific existing user, explicitly set `FOOD_SEED_USER_ID` to that user ID in the CLI environment before seeding. This option never creates a user or demo credentials.
+The reference food catalog remains seedable with `php artisan db:seed`. To also load the sample recipes and inventory for a specific existing user, explicitly set `FOOD_SEED_USER_ID` to that user ID in the CLI environment before seeding.
