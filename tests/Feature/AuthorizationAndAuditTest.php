@@ -156,15 +156,31 @@ class AuthorizationAndAuditTest extends TestCase
         $this->assertDatabaseCount('meals', 0);
     }
 
-    public function test_database_seeder_skips_user_owned_recipes_without_explicit_owner(): void
+    public function test_local_database_seeder_adds_recipes_to_the_fixed_development_admin(): void
     {
+        config(['food.seed_user_id' => null]);
+
+        $this->seed(DatabaseSeeder::class);
+
+        $admin = User::query()->where('email', 'admin@daneh.local')->firstOrFail();
+        $recipeCount = $admin->recipes()->count();
+        $this->assertGreaterThan(0, $recipeCount);
+        $this->assertDatabaseCount('inventory_items', 0);
+        $this->assertGreaterThan(0, \App\Models\FoodCategory::query()->count());
+
+        $this->seed(DatabaseSeeder::class);
+        $this->assertSame($recipeCount, $admin->recipes()->count());
+    }
+
+    public function test_production_database_seeder_requires_an_explicit_recipe_owner(): void
+    {
+        $this->app['env'] = 'production';
         config(['food.seed_user_id' => null]);
 
         $this->seed(DatabaseSeeder::class);
 
         $this->assertDatabaseCount('recipes', 0);
         $this->assertDatabaseCount('inventory_items', 0);
-        $this->assertGreaterThan(0, \App\Models\FoodCategory::query()->count());
     }
 
     public function test_local_seeder_creates_a_fixed_admin_only_when_no_admin_exists(): void

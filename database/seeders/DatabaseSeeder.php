@@ -13,11 +13,27 @@ class DatabaseSeeder extends Seeder
         // Local/testing convenience only; this seeder refuses every other environment.
         $this->call(DevelopmentAdminSeeder::class);
 
-        // Reference food catalog and categories are shared application data;
-        // user-owned recipes require an explicit FOOD_SEED_USER_ID selection.
+        // Reference catalog and categories are shared. In local/testing, recipes
+        // default to the fixed development admin; other owners must be explicit.
         $this->call(FoodDatabaseSeeder::class);
 
         $seedUserId = config('food.seed_user_id');
+        if (! $seedUserId && app()->environment(['local', 'testing'])) {
+            $seedUserId = User::query()
+                ->where('email', 'admin@daneh.local')
+                ->where('role', 'admin')
+                ->where('is_active', true)
+                ->value('id');
+
+            if (! $seedUserId) {
+                $seedUserId = User::query()
+                    ->where('role', 'admin')
+                    ->where('is_active', true)
+                    ->orderBy('id')
+                    ->value('id');
+            }
+        }
+
         if (! $seedUserId) {
             $this->command?->warn('Skipping user-owned recipe seeding; set FOOD_SEED_USER_ID to an existing user ID.');
 

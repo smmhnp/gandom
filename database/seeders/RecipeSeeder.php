@@ -391,19 +391,26 @@ class RecipeSeeder extends Seeder
             ],
         ];
 
-        foreach ($recipes as $rData) {
+        foreach ($recipes as $recipeIndex => $rData) {
             $slugBase = Str::slug($rData['title']);
             if (empty($slugBase)) {
-                $slugBase = 'recipe-' . Str::random(6);
+                $slugBase = 'seed-recipe-' . ($recipeIndex + 1);
             }
-            $slug = $slugBase;
+
+            // Reuse the seed recipe by owner/title so repeated db:seed runs do
+            // not create duplicate recipes. Preserve its slug if already present.
+            $recipe = Recipe::query()
+                ->where('user_id', $user->id)
+                ->where('title', $rData['title'])
+                ->first();
+            $slug = $recipe?->slug ?? $slugBase;
             $counter = 1;
-            while (Recipe::where('user_id', $user->id)->where('slug', $slug)->exists()) {
+            while (! $recipe && Recipe::query()->where('user_id', $user->id)->where('slug', $slug)->exists()) {
                 $slug = "{$slugBase}-{$counter}";
                 $counter++;
             }
 
-            $recipe = Recipe::create([
+            $recipeData = [
                 'user_id' => $user->id,
                 'title' => $rData['title'],
                 'slug' => $slug,
@@ -413,7 +420,14 @@ class RecipeSeeder extends Seeder
                 'cooking_time' => $rData['cooking_time'],
                 'difficulty' => $rData['difficulty'],
                 'instructions' => $rData['instructions'],
-            ]);
+            ];
+            if ($recipe) {
+                $recipe->update($recipeData);
+                $recipe->ingredients()->delete();
+                $recipe->steps()->delete();
+            } else {
+                $recipe = Recipe::create($recipeData);
+            }
 
             foreach ($rData['ingredients'] as $ing) {
                 $food = $foodMap->get($ing['food']);
