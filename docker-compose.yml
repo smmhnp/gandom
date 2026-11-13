@@ -14,7 +14,7 @@ services:
     restart: always
     networks:
       - gandom-network
-    
+
   mysql:
     image: mysql:8.4
     container_name: mysql
