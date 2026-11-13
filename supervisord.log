@@ -1,0 +1,927 @@
+2026-09-27 20:52:28,254 INFO Set uid to user 0 succeeded
+2026-09-27 20:52:28,256 INFO supervisord started with pid 1
+2026-09-27 20:52:29,258 INFO spawned: 'php-fpm' with pid 7
+2026-09-27 20:52:29,260 INFO spawned: 'nginx' with pid 8
+2026-09-27 20:52:30,292 INFO success: php-fpm entered RUNNING state, process has stayed up for > than 1 seconds (startsecs)
+2026-09-27 20:52:30,292 INFO success: nginx entered RUNNING state, process has stayed up for > than 1 seconds (startsecs)
+2026-09-27 20:53:53,145 INFO reaped unknown pid 294 (exit status 0)
+2026-09-27 20:55:44,480 WARN received SIGQUIT indicating exit request
+2026-09-27 20:55:44,481 INFO waiting for php-fpm, nginx to die
+2026-09-27 20:55:44,486 INFO stopped: nginx (exit status 0)
+2026-09-27 20:55:44,499 INFO stopped: php-fpm (exit status 0)
+2026-09-27 20:55:46,431 INFO Set uid to user 0 succeeded
+2026-09-27 20:55:46,432 INFO supervisord started with pid 1
+2026-09-27 20:55:47,434 INFO spawned: 'php-fpm' with pid 7
+2026-09-27 20:55:47,437 INFO spawned: 'nginx' with pid 8
+2026-09-27 20:55:48,683 INFO success: php-fpm entered RUNNING state, process has stayed up for > than 1 seconds (startsecs)
+2026-09-27 20:55:48,683 INFO success: nginx entered RUNNING state, process has stayed up for > than 1 seconds (startsecs)
+2026-09-27 20:57:32,282 WARN received SIGQUIT indicating exit request
+2026-09-27 20:57:32,294 INFO waiting for php-fpm, nginx to die
+2026-09-27 20:57:32,301 INFO stopped: nginx (exit status 0)
+2026-09-27 20:57:32,311 INFO stopped: php-fpm (exit status 0)
+2026-09-27 20:57:32,699 INFO Set uid to user 0 succeeded
+2026-09-27 20:57:32,700 INFO supervisord started with pid 1
+2026-09-27 20:57:33,704 INFO spawned: 'php-fpm' with pid 7
+2026-09-27 20:57:33,706 INFO spawned: 'nginx' with pid 8
+2026-09-27 20:57:34,737 INFO success: php-fpm entered RUNNING state, process has stayed up for > than 1 seconds (startsecs)
+2026-09-27 20:57:34,737 INFO success: nginx entered RUNNING state, process has stayed up for > than 1 seconds (startsecs)
+2026-09-27 21:09:15,931 WARN received SIGQUIT indicating exit request
+2026-09-27 21:09:15,931 INFO waiting for php-fpm, nginx to die
+2026-09-27 21:09:15,939 INFO stopped: nginx (exit status 0)
+2026-09-27 21:09:15,953 INFO stopped: php-fpm (exit status 0)
+2026-09-27 21:09:17,442 INFO Set uid to user 0 succeeded
+2026-09-27 21:09:17,444 INFO supervisord started with pid 1
+2026-09-27 21:09:18,447 INFO spawned: 'php-fpm' with pid 7
+2026-09-27 21:09:18,450 INFO spawned: 'nginx' with pid 8
+2026-09-27 21:09:19,495 INFO success: php-fpm entered RUNNING state, process has stayed up for > than 1 seconds (startsecs)
+2026-09-27 21:09:19,495 INFO success: nginx entered RUNNING state, process has stayed up for > than 1 seconds (startsecs)
+2026-09-27 21:17:18,067 WARN received SIGQUIT indicating exit request
+2026-09-27 21:17:18,068 INFO waiting for php-fpm, nginx to die
+2026-09-27 21:17:18,074 INFO stopped: nginx (exit status 0)
+2026-09-27 21:17:18,087 INFO stopped: php-fpm (exit status 0)
+2026-09-27 21:17:18,607 INFO Set uid to user 0 succeeded
+2026-09-27 21:17:18,608 INFO supervisord started with pid 1
+2026-09-27 21:17:19,611 INFO spawned: 'php-fpm' with pid 7
+2026-09-27 21:17:19,614 INFO spawned: 'nginx' with pid 8
+2026-09-27 21:17:20,641 INFO success: php-fpm entered RUNNING state, process has stayed up for > than 1 seconds (startsecs)
+2026-09-27 21:17:20,641 INFO success: nginx entered RUNNING state, process has stayed up for > than 1 seconds (startsecs)
+2026-09-27 21:18:41,862 WARN received SIGQUIT indicating exit request
+2026-09-27 21:18:41,862 INFO waiting for php-fpm, nginx to die
+2026-09-27 21:18:41,864 INFO stopped: nginx (exit status 0)
+2026-09-27 21:18:41,870 INFO stopped: php-fpm (exit status 0)
+2026-09-27 21:18:42,396 INFO Set uid to user 0 succeeded
+2026-09-27 21:18:42,397 INFO supervisord started with pid 1
+2026-09-27 21:18:43,400 INFO spawned: 'php-fpm' with pid 7
+2026-09-27 21:18:43,403 INFO spawned: 'nginx' with pid 8
+2026-09-27 21:18:44,441 INFO success: php-fpm entered RUNNING state, process has stayed up for > than 1 seconds (startsecs)
+2026-09-27 21:18:44,441 INFO success: nginx entered RUNNING state, process has stayed up for > than 1 seconds (startsecs)
+2026-09-28 05:35:03,446 WARN received SIGQUIT indicating exit request
+2026-09-28 05:35:03,446 INFO waiting for php-fpm, nginx to die
+2026-09-28 05:35:03,453 INFO stopped: nginx (exit status 0)
+2026-09-28 05:35:03,466 INFO stopped: php-fpm (exit status 0)
+2026-09-28 05:35:03,978 INFO Set uid to user 0 succeeded
+2026-09-28 05:35:03,978 INFO supervisord started with pid 1
+2026-09-28 05:35:04,981 INFO spawned: 'php-fpm' with pid 7
+2026-09-28 05:35:04,984 INFO spawned: 'nginx' with pid 8
+2026-09-28 05:35:06,014 INFO success: php-fpm entered RUNNING state, process has stayed up for > than 1 seconds (startsecs)
+2026-09-28 05:35:06,014 INFO success: nginx entered RUNNING state, process has stayed up for > than 1 seconds (startsecs)
+2026-09-28 14:38:35,419 WARN received SIGQUIT indicating exit request
+2026-09-28 14:38:35,419 INFO waiting for php-fpm, nginx to die
+2026-09-28 14:38:35,426 INFO stopped: nginx (exit status 0)
+2026-09-28 14:38:35,439 INFO stopped: php-fpm (exit status 0)
+2026-09-28 14:38:35,976 INFO Set uid to user 0 succeeded
+2026-09-28 14:38:35,977 INFO supervisord started with pid 1
+2026-09-28 14:38:36,980 INFO spawned: 'php-fpm' with pid 7
+2026-09-28 14:38:36,983 INFO spawned: 'nginx' with pid 8
+2026-09-28 14:38:38,007 INFO success: php-fpm entered RUNNING state, process has stayed up for > than 1 seconds (startsecs)
+2026-09-28 14:38:38,007 INFO success: nginx entered RUNNING state, process has stayed up for > than 1 seconds (startsecs)
+2026-09-28 20:55:48,057 WARN received SIGQUIT indicating exit request
+2026-09-28 20:55:48,058 INFO waiting for php-fpm, nginx to die
+2026-09-28 20:55:48,064 INFO stopped: nginx (exit status 0)
+2026-09-28 20:55:48,075 INFO stopped: php-fpm (exit status 0)
+2026-09-28 20:55:48,587 INFO Set uid to user 0 succeeded
+2026-09-28 20:55:48,588 INFO supervisord started with pid 1
+2026-09-28 20:55:49,589 INFO spawned: 'php-fpm' with pid 7
+2026-09-28 20:55:49,590 INFO spawned: 'nginx' with pid 8
+2026-09-28 20:55:50,612 INFO success: php-fpm entered RUNNING state, process has stayed up for > than 1 seconds (startsecs)
+2026-09-28 20:55:50,612 INFO success: nginx entered RUNNING state, process has stayed up for > than 1 seconds (startsecs)
+2026-09-28 21:13:02,178 WARN received SIGQUIT indicating exit request
+2026-09-28 21:13:02,178 INFO waiting for php-fpm, nginx to die
+2026-09-28 21:13:02,181 INFO stopped: nginx (exit status 0)
+2026-09-28 21:13:02,189 INFO stopped: php-fpm (exit status 0)
+2026-09-29 09:36:28,852 INFO Set uid to user 0 succeeded
+2026-09-29 09:36:28,883 INFO supervisord started with pid 1
+2026-09-29 09:36:29,887 INFO spawned: 'php-fpm' with pid 7
+2026-09-29 09:36:29,898 INFO spawned: 'nginx' with pid 8
+2026-09-29 09:36:31,108 INFO success: php-fpm entered RUNNING state, process has stayed up for > than 1 seconds (startsecs)
+2026-09-29 09:36:31,108 INFO success: nginx entered RUNNING state, process has stayed up for > than 1 seconds (startsecs)
+2026-09-29 10:32:01,096 WARN received SIGQUIT indicating exit request
+2026-09-29 10:32:01,108 INFO waiting for php-fpm, nginx to die
+2026-09-29 10:32:01,114 INFO stopped: nginx (exit status 0)
+2026-09-29 10:32:01,126 INFO stopped: php-fpm (exit status 0)
+2026-09-29 10:32:01,686 INFO Set uid to user 0 succeeded
+2026-09-29 10:32:01,687 INFO supervisord started with pid 1
+2026-09-29 10:32:02,690 INFO spawned: 'php-fpm' with pid 7
+2026-09-29 10:32:02,692 INFO spawned: 'nginx' with pid 8
+2026-09-29 10:32:03,728 INFO success: php-fpm entered RUNNING state, process has stayed up for > than 1 seconds (startsecs)
+2026-09-29 10:32:03,728 INFO success: nginx entered RUNNING state, process has stayed up for > than 1 seconds (startsecs)
+2026-09-29 16:48:25,216 WARN received SIGQUIT indicating exit request
+2026-09-29 16:48:25,217 INFO waiting for php-fpm, nginx to die
+2026-09-29 16:48:25,224 INFO stopped: nginx (exit status 0)
+2026-09-29 16:48:25,238 INFO stopped: php-fpm (exit status 0)
+2026-09-29 16:48:25,816 INFO Set uid to user 0 succeeded
+2026-09-29 16:48:25,817 INFO supervisord started with pid 1
+2026-09-29 16:48:26,821 INFO spawned: 'php-fpm' with pid 7
+2026-09-29 16:48:26,823 INFO spawned: 'nginx' with pid 8
+2026-09-29 16:48:27,851 INFO success: php-fpm entered RUNNING state, process has stayed up for > than 1 seconds (startsecs)
+2026-09-29 16:48:27,851 INFO success: nginx entered RUNNING state, process has stayed up for > than 1 seconds (startsecs)
+2026-09-29 16:59:26,492 WARN received SIGQUIT indicating exit request
+2026-09-29 16:59:26,492 INFO waiting for php-fpm, nginx to die
+2026-09-29 16:59:26,498 INFO stopped: nginx (exit status 0)
+2026-09-29 16:59:26,512 INFO stopped: php-fpm (exit status 0)
+2026-09-29 16:59:27,076 INFO Set uid to user 0 succeeded
+2026-09-29 16:59:27,077 INFO supervisord started with pid 1
+2026-09-29 16:59:28,081 INFO spawned: 'php-fpm' with pid 7
+2026-09-29 16:59:28,083 INFO spawned: 'nginx' with pid 8
+2026-09-29 16:59:29,120 INFO success: php-fpm entered RUNNING state, process has stayed up for > than 1 seconds (startsecs)
+2026-09-29 16:59:29,120 INFO success: nginx entered RUNNING state, process has stayed up for > than 1 seconds (startsecs)
+2026-09-29 17:49:20,349 WARN received SIGQUIT indicating exit request
+2026-09-29 17:49:20,350 INFO waiting for php-fpm, nginx to die
+2026-09-29 17:49:20,356 INFO stopped: nginx (exit status 0)
+2026-09-29 17:49:20,367 INFO stopped: php-fpm (exit status 0)
+2026-09-29 17:49:21,061 INFO Set uid to user 0 succeeded
+2026-09-29 17:49:21,062 INFO supervisord started with pid 1
+2026-09-29 17:49:22,064 INFO spawned: 'php-fpm' with pid 7
+2026-09-29 17:49:22,066 INFO spawned: 'nginx' with pid 8
+2026-09-29 17:49:23,100 INFO success: php-fpm entered RUNNING state, process has stayed up for > than 1 seconds (startsecs)
+2026-09-29 17:49:23,100 INFO success: nginx entered RUNNING state, process has stayed up for > than 1 seconds (startsecs)
+2026-09-29 18:28:51,046 WARN received SIGQUIT indicating exit request
+2026-09-29 18:28:51,047 INFO waiting for php-fpm, nginx to die
+2026-09-29 18:28:51,056 INFO stopped: nginx (exit status 0)
+2026-09-29 18:28:51,069 INFO stopped: php-fpm (exit status 0)
+2026-09-29 18:28:51,713 INFO Set uid to user 0 succeeded
+2026-09-29 18:28:51,714 INFO supervisord started with pid 1
+2026-09-29 18:28:52,718 INFO spawned: 'php-fpm' with pid 7
+2026-09-29 18:28:52,720 INFO spawned: 'nginx' with pid 8
+2026-09-29 18:28:53,758 INFO success: php-fpm entered RUNNING state, process has stayed up for > than 1 seconds (startsecs)
+2026-09-29 18:28:53,758 INFO success: nginx entered RUNNING state, process has stayed up for > than 1 seconds (startsecs)
+2026-09-29 20:50:53,509 WARN received SIGQUIT indicating exit request
+2026-09-29 20:50:53,510 INFO waiting for php-fpm, nginx to die
+2026-09-29 20:50:54,523 INFO stopped: nginx (exit status 0)
+2026-09-29 20:50:54,541 INFO stopped: php-fpm (exit status 0)
+2026-09-30 13:10:35,810 INFO Set uid to user 0 succeeded
+2026-09-30 13:10:35,830 INFO supervisord started with pid 1
+2026-09-30 13:10:36,832 INFO spawned: 'php-fpm' with pid 7
+2026-09-30 13:10:36,849 INFO spawned: 'nginx' with pid 8
+2026-09-30 13:10:38,105 INFO success: php-fpm entered RUNNING state, process has stayed up for > than 1 seconds (startsecs)
+2026-09-30 13:10:38,105 INFO success: nginx entered RUNNING state, process has stayed up for > than 1 seconds (startsecs)
+2026-09-30 21:41:07,777 WARN received SIGQUIT indicating exit request
+2026-09-30 21:41:07,777 INFO waiting for php-fpm, nginx to die
+2026-09-30 21:41:07,782 INFO stopped: nginx (exit status 0)
+2026-09-30 21:41:07,790 INFO stopped: php-fpm (exit status 0)
+2026-10-01 08:54:37,333 INFO Set uid to user 0 succeeded
+2026-10-01 08:54:37,363 INFO supervisord started with pid 1
+2026-10-01 08:54:38,365 INFO spawned: 'php-fpm' with pid 7
+2026-10-01 08:54:38,385 INFO spawned: 'nginx' with pid 8
+2026-10-01 08:54:39,592 INFO success: php-fpm entered RUNNING state, process has stayed up for > than 1 seconds (startsecs)
+2026-10-01 08:54:39,592 INFO success: nginx entered RUNNING state, process has stayed up for > than 1 seconds (startsecs)
+2026-10-01 20:48:03,807 WARN received SIGQUIT indicating exit request
+2026-10-01 20:48:03,815 INFO waiting for php-fpm, nginx to die
+2026-10-01 20:48:03,820 INFO stopped: nginx (exit status 0)
+2026-10-01 20:48:03,900 INFO stopped: php-fpm (exit status 0)
+2026-10-02 06:56:13,755 INFO Set uid to user 0 succeeded
+2026-10-02 06:56:13,804 INFO supervisord started with pid 1
+2026-10-02 06:56:14,806 INFO spawned: 'php-fpm' with pid 7
+2026-10-02 06:56:14,828 INFO spawned: 'nginx' with pid 8
+2026-10-02 06:56:16,201 INFO success: php-fpm entered RUNNING state, process has stayed up for > than 1 seconds (startsecs)
+2026-10-02 06:56:16,201 INFO success: nginx entered RUNNING state, process has stayed up for > than 1 seconds (startsecs)
+2026-10-02 20:21:16,132 WARN received SIGQUIT indicating exit request
+2026-10-02 20:21:16,164 INFO waiting for php-fpm, nginx to die
+2026-10-02 20:21:16,234 INFO stopped: nginx (exit status 0)
+2026-10-02 20:21:16,365 INFO stopped: php-fpm (exit status 0)
+2026-10-02 20:22:01,910 INFO Set uid to user 0 succeeded
+2026-10-02 20:22:01,915 INFO supervisord started with pid 1
+2026-10-02 20:22:02,917 INFO spawned: 'php-fpm' with pid 7
+2026-10-02 20:22:02,919 INFO spawned: 'nginx' with pid 8
+2026-10-02 20:22:03,951 INFO success: php-fpm entered RUNNING state, process has stayed up for > than 1 seconds (startsecs)
+2026-10-02 20:22:03,951 INFO success: nginx entered RUNNING state, process has stayed up for > than 1 seconds (startsecs)
+2026-10-02 20:22:51,009 WARN received SIGQUIT indicating exit request
+2026-10-02 20:22:51,009 INFO waiting for php-fpm, nginx to die
+2026-10-02 20:22:51,017 INFO stopped: nginx (exit status 0)
+2026-10-02 20:22:51,026 INFO stopped: php-fpm (exit status 0)
+2026-10-05 16:11:03,849 INFO Set uid to user 0 succeeded
+2026-10-05 16:11:03,858 INFO supervisord started with pid 1
+2026-10-05 16:11:04,860 INFO spawned: 'php-fpm' with pid 7
+2026-10-05 16:11:04,901 INFO spawned: 'nginx' with pid 8
+2026-10-05 16:11:06,390 INFO success: php-fpm entered RUNNING state, process has stayed up for > than 1 seconds (startsecs)
+2026-10-05 16:11:06,390 INFO success: nginx entered RUNNING state, process has stayed up for > than 1 seconds (startsecs)
+2026-10-05 20:13:25,560 WARN received SIGQUIT indicating exit request
+2026-10-05 20:13:25,560 INFO waiting for php-fpm, nginx to die
+2026-10-05 20:13:25,564 INFO stopped: nginx (exit status 0)
+2026-10-05 20:13:25,569 INFO stopped: php-fpm (exit status 0)
+2026-10-06 05:58:15,069 INFO Set uid to user 0 succeeded
+2026-10-06 05:58:15,094 INFO supervisord started with pid 1
+2026-10-06 05:58:16,095 INFO spawned: 'php-fpm' with pid 7
+2026-10-06 05:58:16,097 INFO spawned: 'nginx' with pid 8
+2026-10-06 05:58:17,146 INFO success: php-fpm entered RUNNING state, process has stayed up for > than 1 seconds (startsecs)
+2026-10-06 05:58:17,146 INFO success: nginx entered RUNNING state, process has stayed up for > than 1 seconds (startsecs)
+2026-10-06 06:48:23,776 WARN received SIGQUIT indicating exit request
+2026-10-06 06:48:23,776 INFO waiting for php-fpm, nginx to die
+2026-10-06 06:48:23,780 INFO stopped: nginx (exit status 0)
+2026-10-06 06:48:23,787 INFO stopped: php-fpm (exit status 0)
+2026-10-06 07:23:51,498 INFO Set uid to user 0 succeeded
+2026-10-06 07:23:51,514 INFO supervisord started with pid 1
+2026-10-06 07:23:52,517 INFO spawned: 'php-fpm' with pid 7
+2026-10-06 07:23:52,542 INFO spawned: 'nginx' with pid 8
+2026-10-06 07:23:53,783 INFO success: php-fpm entered RUNNING state, process has stayed up for > than 1 seconds (startsecs)
+2026-10-06 07:23:53,783 INFO success: nginx entered RUNNING state, process has stayed up for > than 1 seconds (startsecs)
+2026-10-06 07:34:34,699 WARN received SIGQUIT indicating exit request
+2026-10-06 07:34:34,700 INFO waiting for php-fpm, nginx to die
+2026-10-06 07:34:34,714 INFO stopped: nginx (exit status 0)
+2026-10-06 07:34:34,724 INFO stopped: php-fpm (exit status 0)
+2026-10-06 11:02:17,576 INFO Set uid to user 0 succeeded
+2026-10-06 11:02:17,600 INFO supervisord started with pid 1
+2026-10-06 11:02:18,602 INFO spawned: 'php-fpm' with pid 7
+2026-10-06 11:02:18,656 INFO spawned: 'nginx' with pid 8
+2026-10-06 11:02:19,982 INFO success: php-fpm entered RUNNING state, process has stayed up for > than 1 seconds (startsecs)
+2026-10-06 11:02:19,982 INFO success: nginx entered RUNNING state, process has stayed up for > than 1 seconds (startsecs)
+2026-10-06 20:12:15,085 WARN received SIGQUIT indicating exit request
+2026-10-06 20:12:15,086 INFO waiting for php-fpm, nginx to die
+2026-10-06 20:12:15,091 INFO stopped: nginx (exit status 0)
+2026-10-06 20:12:15,095 INFO stopped: php-fpm (exit status 0)
+2026-10-07 13:24:35,958 INFO Set uid to user 0 succeeded
+2026-10-07 13:24:35,988 INFO supervisord started with pid 1
+2026-10-07 13:24:36,990 INFO spawned: 'php-fpm' with pid 7
+2026-10-07 13:24:37,007 INFO spawned: 'nginx' with pid 8
+2026-10-07 13:24:38,795 INFO success: php-fpm entered RUNNING state, process has stayed up for > than 1 seconds (startsecs)
+2026-10-07 13:24:38,796 INFO success: nginx entered RUNNING state, process has stayed up for > than 1 seconds (startsecs)
+2026-10-07 20:49:29,751 WARN received SIGQUIT indicating exit request
+2026-10-07 20:49:29,759 INFO waiting for php-fpm, nginx to die
+2026-10-07 20:49:29,788 INFO stopped: nginx (exit status 0)
+2026-10-07 20:49:29,863 INFO stopped: php-fpm (exit status 0)
+2026-10-08 15:03:19,589 INFO Set uid to user 0 succeeded
+2026-10-08 15:03:19,617 INFO supervisord started with pid 1
+2026-10-08 15:03:20,620 INFO spawned: 'php-fpm' with pid 7
+2026-10-08 15:03:20,655 INFO spawned: 'nginx' with pid 8
+2026-10-08 15:03:21,908 INFO success: php-fpm entered RUNNING state, process has stayed up for > than 1 seconds (startsecs)
+2026-10-08 15:03:21,908 INFO success: nginx entered RUNNING state, process has stayed up for > than 1 seconds (startsecs)
+2026-10-08 15:48:18,476 WARN received SIGQUIT indicating exit request
+2026-10-08 15:48:18,477 INFO waiting for php-fpm, nginx to die
+2026-10-08 15:48:18,482 INFO stopped: nginx (exit status 0)
+2026-10-08 15:48:18,486 INFO stopped: php-fpm (exit status 0)
+2026-10-09 10:47:22,050 INFO Set uid to user 0 succeeded
+2026-10-09 10:47:22,083 INFO supervisord started with pid 1
+2026-10-09 10:47:23,085 INFO spawned: 'php-fpm' with pid 7
+2026-10-09 10:47:23,105 INFO spawned: 'nginx' with pid 8
+2026-10-09 10:47:24,633 INFO success: php-fpm entered RUNNING state, process has stayed up for > than 1 seconds (startsecs)
+2026-10-09 10:47:24,633 INFO success: nginx entered RUNNING state, process has stayed up for > than 1 seconds (startsecs)
+2026-10-09 20:23:46,709 WARN received SIGQUIT indicating exit request
+2026-10-09 20:23:46,709 INFO waiting for php-fpm, nginx to die
+2026-10-09 20:23:46,714 INFO stopped: nginx (exit status 0)
+2026-10-09 20:23:46,723 INFO stopped: php-fpm (exit status 0)
+2026-10-10 15:54:21,333 INFO Set uid to user 0 succeeded
+2026-10-10 15:54:21,377 INFO supervisord started with pid 1
+2026-10-10 15:54:22,379 INFO spawned: 'php-fpm' with pid 7
+2026-10-10 15:54:22,381 INFO spawned: 'nginx' with pid 8
+2026-10-10 15:54:23,776 INFO success: php-fpm entered RUNNING state, process has stayed up for > than 1 seconds (startsecs)
+2026-10-10 15:54:23,776 INFO success: nginx entered RUNNING state, process has stayed up for > than 1 seconds (startsecs)
+2026-10-10 20:32:08,923 WARN received SIGQUIT indicating exit request
+2026-10-10 20:32:08,924 INFO waiting for php-fpm, nginx to die
+2026-10-10 20:32:08,930 INFO stopped: nginx (exit status 0)
+2026-10-10 20:32:08,938 INFO stopped: php-fpm (exit status 0)
+2026-10-11 13:05:25,745 INFO Set uid to user 0 succeeded
+2026-10-11 13:05:25,751 INFO supervisord started with pid 1
+2026-10-11 13:05:26,753 INFO spawned: 'php-fpm' with pid 7
+2026-10-11 13:05:26,792 INFO spawned: 'nginx' with pid 8
+2026-10-11 13:05:28,172 INFO success: php-fpm entered RUNNING state, process has stayed up for > than 1 seconds (startsecs)
+2026-10-11 13:05:28,172 INFO success: nginx entered RUNNING state, process has stayed up for > than 1 seconds (startsecs)
+2026-10-11 20:40:36,770 WARN received SIGQUIT indicating exit request
+2026-10-11 20:40:37,074 INFO waiting for php-fpm, nginx to die
+2026-10-11 20:40:37,345 INFO stopped: nginx (exit status 0)
+2026-10-11 20:40:37,760 INFO stopped: php-fpm (exit status 0)
+2026-10-12 12:29:00,388 INFO Set uid to user 0 succeeded
+2026-10-12 12:29:00,425 INFO supervisord started with pid 1
+2026-10-12 12:29:01,426 INFO spawned: 'php-fpm' with pid 7
+2026-10-12 12:29:01,453 INFO spawned: 'nginx' with pid 8
+2026-10-12 12:29:02,772 INFO success: php-fpm entered RUNNING state, process has stayed up for > than 1 seconds (startsecs)
+2026-10-12 12:29:02,773 INFO success: nginx entered RUNNING state, process has stayed up for > than 1 seconds (startsecs)
+2026-10-12 19:40:10,265 WARN received SIGQUIT indicating exit request
+2026-10-12 19:40:10,266 INFO waiting for php-fpm, nginx to die
+2026-10-12 19:40:10,271 INFO stopped: nginx (exit status 0)
+2026-10-12 19:40:10,275 INFO stopped: php-fpm (exit status 0)
+2026-10-14 16:19:31,464 INFO Set uid to user 0 succeeded
+2026-10-14 16:19:31,500 INFO supervisord started with pid 1
+2026-10-14 16:19:32,502 INFO spawned: 'php-fpm' with pid 7
+2026-10-14 16:19:32,509 INFO spawned: 'nginx' with pid 8
+2026-10-14 16:19:34,006 INFO success: php-fpm entered RUNNING state, process has stayed up for > than 1 seconds (startsecs)
+2026-10-14 16:19:34,007 INFO success: nginx entered RUNNING state, process has stayed up for > than 1 seconds (startsecs)
+2026-10-14 20:32:28,103 WARN received SIGQUIT indicating exit request
+2026-10-14 20:32:28,344 INFO waiting for php-fpm, nginx to die
+2026-10-14 20:32:28,468 INFO stopped: nginx (exit status 0)
+2026-10-14 20:32:28,612 INFO stopped: php-fpm (exit status 0)
+2026-10-15 17:17:18,955 INFO Set uid to user 0 succeeded
+2026-10-15 17:17:18,962 INFO supervisord started with pid 1
+2026-10-15 17:17:19,964 INFO spawned: 'php-fpm' with pid 7
+2026-10-15 17:17:19,976 INFO spawned: 'nginx' with pid 8
+2026-10-15 17:17:20,991 INFO success: php-fpm entered RUNNING state, process has stayed up for > than 1 seconds (startsecs)
+2026-10-15 17:17:20,991 INFO success: nginx entered RUNNING state, process has stayed up for > than 1 seconds (startsecs)
+2026-10-15 20:34:23,162 WARN received SIGQUIT indicating exit request
+2026-10-15 20:34:23,253 INFO waiting for php-fpm, nginx to die
+2026-10-15 20:34:23,473 INFO stopped: nginx (exit status 0)
+2026-10-15 20:34:23,824 INFO stopped: php-fpm (exit status 0)
+2026-10-16 09:28:44,579 INFO Set uid to user 0 succeeded
+2026-10-16 09:28:44,634 INFO supervisord started with pid 1
+2026-10-16 09:28:44,086 INFO spawned: 'php-fpm' with pid 7
+2026-10-16 09:28:44,090 INFO spawned: 'nginx' with pid 8
+2026-10-16 09:28:45,262 INFO success: php-fpm entered RUNNING state, process has stayed up for > than 1 seconds (startsecs)
+2026-10-16 09:28:45,263 INFO success: nginx entered RUNNING state, process has stayed up for > than 1 seconds (startsecs)
+2026-10-16 20:38:28,624 WARN received SIGQUIT indicating exit request
+2026-10-16 20:38:28,638 INFO waiting for php-fpm, nginx to die
+2026-10-16 20:38:28,656 INFO stopped: nginx (exit status 0)
+2026-10-16 20:38:28,703 INFO stopped: php-fpm (exit status 0)
+2026-10-17 15:47:50,633 INFO Set uid to user 0 succeeded
+2026-10-17 15:47:50,652 INFO supervisord started with pid 1
+2026-10-17 15:47:51,654 INFO spawned: 'php-fpm' with pid 7
+2026-10-17 15:47:51,723 INFO spawned: 'nginx' with pid 8
+2026-10-17 15:47:51,511 INFO success: php-fpm entered RUNNING state, process has stayed up for > than 1 seconds (startsecs)
+2026-10-17 15:47:51,511 INFO success: nginx entered RUNNING state, process has stayed up for > than 1 seconds (startsecs)
+2026-10-17 20:21:19,906 WARN received SIGQUIT indicating exit request
+2026-10-17 20:21:19,913 INFO waiting for php-fpm, nginx to die
+2026-10-17 20:21:19,926 INFO stopped: nginx (exit status 0)
+2026-10-17 20:21:20,019 INFO stopped: php-fpm (exit status 0)
+2026-10-18 15:06:16,242 INFO Set uid to user 0 succeeded
+2026-10-18 15:06:16,278 INFO supervisord started with pid 1
+2026-10-18 15:06:17,281 INFO spawned: 'php-fpm' with pid 7
+2026-10-18 15:06:17,289 INFO spawned: 'nginx' with pid 8
+2026-10-18 15:06:18,798 INFO success: php-fpm entered RUNNING state, process has stayed up for > than 1 seconds (startsecs)
+2026-10-18 15:06:18,798 INFO success: nginx entered RUNNING state, process has stayed up for > than 1 seconds (startsecs)
+2026-10-18 20:08:14,940 WARN received SIGQUIT indicating exit request
+2026-10-18 20:08:14,951 INFO waiting for php-fpm, nginx to die
+2026-10-18 20:08:14,968 INFO stopped: nginx (exit status 0)
+2026-10-18 20:08:15,012 INFO stopped: php-fpm (exit status 0)
+2026-10-19 14:53:04,208 INFO Set uid to user 0 succeeded
+2026-10-19 14:53:04,244 INFO supervisord started with pid 1
+2026-10-19 14:53:05,246 INFO spawned: 'php-fpm' with pid 7
+2026-10-19 14:53:05,289 INFO spawned: 'nginx' with pid 8
+2026-10-19 14:53:06,897 INFO success: php-fpm entered RUNNING state, process has stayed up for > than 1 seconds (startsecs)
+2026-10-19 14:53:06,897 INFO success: nginx entered RUNNING state, process has stayed up for > than 1 seconds (startsecs)
+2026-10-19 21:01:52,366 WARN received SIGQUIT indicating exit request
+2026-10-19 21:01:52,367 INFO waiting for php-fpm, nginx to die
+2026-10-19 21:01:52,369 INFO stopped: nginx (exit status 0)
+2026-10-19 21:01:52,379 INFO stopped: php-fpm (exit status 0)
+2026-10-20 13:02:08,624 INFO Set uid to user 0 succeeded
+2026-10-20 13:02:08,691 INFO supervisord started with pid 1
+2026-10-20 13:02:09,694 INFO spawned: 'php-fpm' with pid 7
+2026-10-20 13:02:09,697 INFO spawned: 'nginx' with pid 8
+2026-10-20 13:02:09,810 INFO success: php-fpm entered RUNNING state, process has stayed up for > than 1 seconds (startsecs)
+2026-10-20 13:02:09,810 INFO success: nginx entered RUNNING state, process has stayed up for > than 1 seconds (startsecs)
+2026-10-20 19:45:14,149 WARN received SIGQUIT indicating exit request
+2026-10-20 19:45:14,229 INFO waiting for php-fpm, nginx to die
+2026-10-20 19:45:14,257 INFO stopped: nginx (exit status 0)
+2026-10-20 19:45:14,548 INFO stopped: php-fpm (exit status 0)
+2026-10-21 12:14:46,499 INFO Set uid to user 0 succeeded
+2026-10-21 12:14:46,529 INFO supervisord started with pid 1
+2026-10-21 12:14:46,147 INFO spawned: 'php-fpm' with pid 7
+2026-10-21 12:14:46,163 INFO spawned: 'nginx' with pid 8
+2026-10-21 12:14:47,876 INFO success: php-fpm entered RUNNING state, process has stayed up for > than 1 seconds (startsecs)
+2026-10-21 12:14:47,876 INFO success: nginx entered RUNNING state, process has stayed up for > than 1 seconds (startsecs)
+2026-10-21 15:59:54,520 INFO Set uid to user 0 succeeded
+2026-10-21 15:59:54,658 INFO supervisord started with pid 1
+2026-10-21 15:59:55,659 INFO spawned: 'php-fpm' with pid 7
+2026-10-21 15:59:55,697 INFO spawned: 'nginx' with pid 8
+2026-10-21 15:59:57,359 INFO success: php-fpm entered RUNNING state, process has stayed up for > than 1 seconds (startsecs)
+2026-10-21 15:59:57,359 INFO success: nginx entered RUNNING state, process has stayed up for > than 1 seconds (startsecs)
+2026-10-21 19:52:20,006 WARN received SIGQUIT indicating exit request
+2026-10-21 19:52:20,006 INFO waiting for php-fpm, nginx to die
+2026-10-21 19:52:20,009 INFO stopped: nginx (exit status 0)
+2026-10-21 19:52:20,015 INFO stopped: php-fpm (exit status 0)
+2026-10-22 14:36:32,957 INFO Set uid to user 0 succeeded
+2026-10-22 14:36:32,984 INFO supervisord started with pid 1
+2026-10-22 14:36:33,986 INFO spawned: 'php-fpm' with pid 7
+2026-10-22 14:36:34,017 INFO spawned: 'nginx' with pid 8
+2026-10-22 14:36:33,588 INFO success: php-fpm entered RUNNING state, process has stayed up for > than 1 seconds (startsecs)
+2026-10-22 14:36:33,588 INFO success: nginx entered RUNNING state, process has stayed up for > than 1 seconds (startsecs)
+2026-10-22 20:47:15,901 WARN received SIGQUIT indicating exit request
+2026-10-22 20:47:16,201 INFO waiting for php-fpm, nginx to die
+2026-10-22 20:47:16,471 INFO stopped: nginx (exit status 0)
+2026-10-22 20:47:16,787 INFO stopped: php-fpm (exit status 0)
+2026-10-23 09:50:03,259 INFO Set uid to user 0 succeeded
+2026-10-23 09:50:03,269 INFO supervisord started with pid 1
+2026-10-23 09:50:04,271 INFO spawned: 'php-fpm' with pid 7
+2026-10-23 09:50:04,310 INFO spawned: 'nginx' with pid 8
+2026-10-23 09:50:05,767 INFO success: php-fpm entered RUNNING state, process has stayed up for > than 1 seconds (startsecs)
+2026-10-23 09:50:05,767 INFO success: nginx entered RUNNING state, process has stayed up for > than 1 seconds (startsecs)
+2026-10-23 20:23:45,510 WARN received SIGQUIT indicating exit request
+2026-10-23 20:23:45,510 INFO waiting for php-fpm, nginx to die
+2026-10-23 20:23:45,516 INFO stopped: nginx (exit status 0)
+2026-10-23 20:23:45,519 INFO stopped: php-fpm (exit status 0)
+2026-10-24 18:43:50,748 INFO Set uid to user 0 succeeded
+2026-10-24 18:43:50,794 INFO supervisord started with pid 1
+2026-10-24 18:43:49,602 INFO spawned: 'php-fpm' with pid 7
+2026-10-24 18:43:49,607 INFO spawned: 'nginx' with pid 8
+2026-10-24 18:43:51,011 INFO success: php-fpm entered RUNNING state, process has stayed up for > than 1 seconds (startsecs)
+2026-10-24 18:43:51,011 INFO success: nginx entered RUNNING state, process has stayed up for > than 1 seconds (startsecs)
+2026-10-24 19:19:59,225 WARN received SIGQUIT indicating exit request
+2026-10-24 19:19:59,225 INFO waiting for php-fpm, nginx to die
+2026-10-24 19:19:59,228 INFO stopped: nginx (exit status 0)
+2026-10-24 19:19:59,237 INFO stopped: php-fpm (exit status 0)
+2026-10-25 12:48:26,785 INFO Set uid to user 0 succeeded
+2026-10-25 12:48:26,839 INFO supervisord started with pid 1
+2026-10-25 12:48:27,843 INFO spawned: 'php-fpm' with pid 7
+2026-10-25 12:48:27,860 INFO spawned: 'nginx' with pid 8
+2026-10-25 12:48:29,370 INFO success: php-fpm entered RUNNING state, process has stayed up for > than 1 seconds (startsecs)
+2026-10-25 12:48:29,370 INFO success: nginx entered RUNNING state, process has stayed up for > than 1 seconds (startsecs)
+2026-10-25 21:20:57,068 WARN received SIGQUIT indicating exit request
+2026-10-25 21:20:57,097 INFO waiting for php-fpm, nginx to die
+2026-10-25 21:20:57,121 INFO stopped: nginx (exit status 0)
+2026-10-25 21:20:57,200 INFO stopped: php-fpm (exit status 0)
+2026-10-26 05:12:35,122 INFO Set uid to user 0 succeeded
+2026-10-26 05:12:35,172 INFO supervisord started with pid 1
+2026-10-26 05:12:36,175 INFO spawned: 'php-fpm' with pid 7
+2026-10-26 05:12:36,178 INFO spawned: 'nginx' with pid 8
+2026-10-26 05:12:37,335 INFO success: php-fpm entered RUNNING state, process has stayed up for > than 1 seconds (startsecs)
+2026-10-26 05:12:37,335 INFO success: nginx entered RUNNING state, process has stayed up for > than 1 seconds (startsecs)
+2026-10-26 05:47:18,307 WARN received SIGQUIT indicating exit request
+2026-10-26 05:47:18,308 INFO waiting for php-fpm, nginx to die
+2026-10-26 05:47:18,314 INFO stopped: nginx (exit status 0)
+2026-10-26 05:47:18,322 INFO stopped: php-fpm (exit status 0)
+2026-10-26 06:11:09,048 INFO Set uid to user 0 succeeded
+2026-10-26 06:11:09,081 INFO supervisord started with pid 1
+2026-10-26 06:11:10,082 INFO spawned: 'php-fpm' with pid 7
+2026-10-26 06:11:10,083 INFO spawned: 'nginx' with pid 8
+2026-10-26 06:11:11,699 INFO success: php-fpm entered RUNNING state, process has stayed up for > than 1 seconds (startsecs)
+2026-10-26 06:11:11,699 INFO success: nginx entered RUNNING state, process has stayed up for > than 1 seconds (startsecs)
+2026-10-26 11:53:17,303 WARN received SIGQUIT indicating exit request
+2026-10-26 11:53:17,452 INFO waiting for php-fpm, nginx to die
+2026-10-26 11:53:17,793 INFO stopped: nginx (exit status 0)
+2026-10-26 11:53:18,081 INFO stopped: php-fpm (exit status 0)
+2026-10-26 13:18:50,761 INFO Set uid to user 0 succeeded
+2026-10-26 13:18:50,779 INFO supervisord started with pid 1
+2026-10-26 13:18:51,783 INFO spawned: 'php-fpm' with pid 7
+2026-10-26 13:18:51,810 INFO spawned: 'nginx' with pid 8
+2026-10-26 13:18:53,070 INFO success: php-fpm entered RUNNING state, process has stayed up for > than 1 seconds (startsecs)
+2026-10-26 13:18:53,070 INFO success: nginx entered RUNNING state, process has stayed up for > than 1 seconds (startsecs)
+2026-10-26 13:47:04,709 WARN received SIGQUIT indicating exit request
+2026-10-26 13:47:04,710 INFO waiting for php-fpm, nginx to die
+2026-10-26 13:47:04,717 INFO stopped: nginx (exit status 0)
+2026-10-26 13:47:04,726 INFO stopped: php-fpm (exit status 0)
+2026-10-26 15:12:15,866 INFO Set uid to user 0 succeeded
+2026-10-26 15:12:15,878 INFO supervisord started with pid 1
+2026-10-26 15:12:16,880 INFO spawned: 'php-fpm' with pid 7
+2026-10-26 15:12:16,904 INFO spawned: 'nginx' with pid 8
+2026-10-26 15:12:18,515 INFO success: php-fpm entered RUNNING state, process has stayed up for > than 1 seconds (startsecs)
+2026-10-26 15:12:18,515 INFO success: nginx entered RUNNING state, process has stayed up for > than 1 seconds (startsecs)
+2026-10-26 19:07:22,622 WARN received SIGQUIT indicating exit request
+2026-10-26 19:07:22,622 INFO waiting for php-fpm, nginx to die
+2026-10-26 19:07:22,626 INFO stopped: nginx (exit status 0)
+2026-10-26 19:07:22,630 INFO stopped: php-fpm (exit status 0)
+2026-10-27 08:54:56,563 INFO Set uid to user 0 succeeded
+2026-10-27 08:54:56,583 INFO supervisord started with pid 1
+2026-10-27 08:54:57,585 INFO spawned: 'php-fpm' with pid 7
+2026-10-27 08:54:57,654 INFO spawned: 'nginx' with pid 8
+2026-10-27 08:54:59,334 INFO success: php-fpm entered RUNNING state, process has stayed up for > than 1 seconds (startsecs)
+2026-10-27 08:54:59,334 INFO success: nginx entered RUNNING state, process has stayed up for > than 1 seconds (startsecs)
+2026-10-27 11:06:26,258 WARN received SIGQUIT indicating exit request
+2026-10-27 11:06:26,259 INFO waiting for php-fpm, nginx to die
+2026-10-27 11:06:26,263 INFO stopped: nginx (exit status 0)
+2026-10-27 11:06:26,269 INFO stopped: php-fpm (exit status 0)
+2026-10-27 12:50:08,446 INFO Set uid to user 0 succeeded
+2026-10-27 12:50:08,509 INFO supervisord started with pid 1
+2026-10-27 12:50:09,511 INFO spawned: 'php-fpm' with pid 7
+2026-10-27 12:50:09,512 INFO spawned: 'nginx' with pid 8
+2026-10-27 12:50:11,136 INFO success: php-fpm entered RUNNING state, process has stayed up for > than 1 seconds (startsecs)
+2026-10-27 12:50:11,136 INFO success: nginx entered RUNNING state, process has stayed up for > than 1 seconds (startsecs)
+2026-10-27 21:08:09,301 WARN received SIGQUIT indicating exit request
+2026-10-27 21:08:09,305 INFO waiting for php-fpm, nginx to die
+2026-10-27 21:08:09,310 INFO stopped: nginx (exit status 0)
+2026-10-27 21:08:09,373 INFO stopped: php-fpm (exit status 0)
+2026-10-28 15:45:42,241 INFO Set uid to user 0 succeeded
+2026-10-28 15:45:42,264 INFO supervisord started with pid 1
+2026-10-28 15:45:43,266 INFO spawned: 'php-fpm' with pid 7
+2026-10-28 15:45:43,280 INFO spawned: 'nginx' with pid 8
+2026-10-28 15:45:45,047 INFO success: php-fpm entered RUNNING state, process has stayed up for > than 1 seconds (startsecs)
+2026-10-28 15:45:45,047 INFO success: nginx entered RUNNING state, process has stayed up for > than 1 seconds (startsecs)
+2026-10-28 19:53:32,908 WARN received SIGQUIT indicating exit request
+2026-10-28 19:53:32,909 INFO waiting for php-fpm, nginx to die
+2026-10-28 19:53:32,911 INFO stopped: nginx (exit status 0)
+2026-10-28 19:53:32,920 INFO stopped: php-fpm (exit status 0)
+2026-10-29 14:39:58,539 INFO Set uid to user 0 succeeded
+2026-10-29 14:39:56,974 INFO supervisord started with pid 1
+2026-10-29 14:39:57,976 INFO spawned: 'php-fpm' with pid 6
+2026-10-29 14:39:57,980 INFO spawned: 'nginx' with pid 7
+2026-10-29 14:39:59,142 INFO success: php-fpm entered RUNNING state, process has stayed up for > than 1 seconds (startsecs)
+2026-10-29 14:39:59,143 INFO success: nginx entered RUNNING state, process has stayed up for > than 1 seconds (startsecs)
+2026-10-29 21:37:05,638 WARN received SIGQUIT indicating exit request
+2026-10-29 21:37:05,638 INFO waiting for php-fpm, nginx to die
+2026-10-29 21:37:05,644 INFO stopped: nginx (exit status 0)
+2026-10-29 21:37:05,651 INFO stopped: php-fpm (exit status 0)
+2026-10-30 07:16:15,004 INFO Set uid to user 0 succeeded
+2026-10-30 07:16:15,047 INFO supervisord started with pid 1
+2026-10-30 07:16:16,048 INFO spawned: 'php-fpm' with pid 7
+2026-10-30 07:16:16,058 INFO spawned: 'nginx' with pid 8
+2026-10-30 07:16:17,767 INFO success: php-fpm entered RUNNING state, process has stayed up for > than 1 seconds (startsecs)
+2026-10-30 07:16:17,767 INFO success: nginx entered RUNNING state, process has stayed up for > than 1 seconds (startsecs)
+2026-10-30 21:01:15,427 WARN received SIGQUIT indicating exit request
+2026-10-30 21:01:15,461 INFO waiting for php-fpm, nginx to die
+2026-10-30 21:01:15,633 INFO stopped: nginx (exit status 0)
+2026-10-30 21:01:15,831 INFO stopped: php-fpm (exit status 0)
+2026-10-31 13:14:08,979 INFO Set uid to user 0 succeeded
+2026-10-31 13:14:09,026 INFO supervisord started with pid 1
+2026-10-31 13:14:08,612 INFO spawned: 'php-fpm' with pid 7
+2026-10-31 13:14:08,656 INFO spawned: 'nginx' with pid 8
+2026-10-31 13:14:10,391 INFO success: php-fpm entered RUNNING state, process has stayed up for > than 1 seconds (startsecs)
+2026-10-31 13:14:10,391 INFO success: nginx entered RUNNING state, process has stayed up for > than 1 seconds (startsecs)
+2026-10-31 21:10:25,060 WARN received SIGQUIT indicating exit request
+2026-10-31 21:10:25,436 INFO waiting for php-fpm, nginx to die
+2026-10-31 21:10:25,913 INFO stopped: nginx (exit status 0)
+2026-10-31 21:10:26,615 INFO stopped: php-fpm (exit status 0)
+2026-11-01 13:02:55,807 INFO Set uid to user 0 succeeded
+2026-11-01 13:02:55,855 INFO supervisord started with pid 1
+2026-11-01 13:02:56,857 INFO spawned: 'php-fpm' with pid 7
+2026-11-01 13:02:56,873 INFO spawned: 'nginx' with pid 8
+2026-11-01 13:02:58,484 INFO success: php-fpm entered RUNNING state, process has stayed up for > than 1 seconds (startsecs)
+2026-11-01 13:02:58,484 INFO success: nginx entered RUNNING state, process has stayed up for > than 1 seconds (startsecs)
+2026-11-01 20:58:22,706 WARN received SIGQUIT indicating exit request
+2026-11-01 20:58:22,795 INFO waiting for php-fpm, nginx to die
+2026-11-01 20:58:22,947 INFO stopped: nginx (exit status 0)
+2026-11-01 20:58:23,361 INFO stopped: php-fpm (exit status 0)
+2026-11-02 16:12:31,578 INFO Set uid to user 0 succeeded
+2026-11-02 16:12:31,642 INFO supervisord started with pid 1
+2026-11-02 16:12:32,644 INFO spawned: 'php-fpm' with pid 7
+2026-11-02 16:12:32,715 INFO spawned: 'nginx' with pid 8
+2026-11-02 16:12:34,558 INFO success: php-fpm entered RUNNING state, process has stayed up for > than 1 seconds (startsecs)
+2026-11-02 16:12:34,558 INFO success: nginx entered RUNNING state, process has stayed up for > than 1 seconds (startsecs)
+2026-11-02 18:53:40,767 WARN received SIGQUIT indicating exit request
+2026-11-02 18:53:40,774 INFO waiting for php-fpm, nginx to die
+2026-11-02 18:53:40,781 INFO stopped: nginx (exit status 0)
+2026-11-02 18:53:40,811 INFO stopped: php-fpm (exit status 0)
+2026-11-02 18:53:41,545 INFO Set uid to user 0 succeeded
+2026-11-02 18:53:41,546 INFO supervisord started with pid 1
+2026-11-02 18:53:42,548 INFO spawned: 'php-fpm' with pid 7
+2026-11-02 18:53:42,549 INFO spawned: 'nginx' with pid 8
+2026-11-02 18:53:43,576 INFO success: php-fpm entered RUNNING state, process has stayed up for > than 1 seconds (startsecs)
+2026-11-02 18:53:43,576 INFO success: nginx entered RUNNING state, process has stayed up for > than 1 seconds (startsecs)
+2026-11-02 19:37:57,953 INFO Set uid to user 0 succeeded
+2026-11-02 19:37:57,954 INFO supervisord started with pid 1
+2026-11-02 19:37:58,956 INFO spawned: 'php-fpm' with pid 7
+2026-11-02 19:37:58,957 INFO spawned: 'nginx' with pid 8
+2026-11-02 19:37:59,982 INFO success: php-fpm entered RUNNING state, process has stayed up for > than 1 seconds (startsecs)
+2026-11-02 19:37:59,983 INFO success: nginx entered RUNNING state, process has stayed up for > than 1 seconds (startsecs)
+2026-11-02 19:44:15,360 WARN received SIGQUIT indicating exit request
+2026-11-02 19:44:15,361 INFO waiting for php-fpm, nginx to die
+2026-11-02 19:44:15,368 INFO stopped: nginx (exit status 0)
+2026-11-02 19:44:16,376 INFO stopped: php-fpm (exit status 0)
+2026-11-02 19:44:16,984 INFO Set uid to user 0 succeeded
+2026-11-02 19:44:16,985 INFO supervisord started with pid 1
+2026-11-02 19:44:17,988 INFO spawned: 'php-fpm' with pid 7
+2026-11-02 19:44:17,991 INFO spawned: 'nginx' with pid 8
+2026-11-02 19:44:19,018 INFO success: php-fpm entered RUNNING state, process has stayed up for > than 1 seconds (startsecs)
+2026-11-02 19:44:19,019 INFO success: nginx entered RUNNING state, process has stayed up for > than 1 seconds (startsecs)
+2026-11-02 20:18:19,063 WARN received SIGQUIT indicating exit request
+2026-11-02 20:18:19,082 INFO waiting for php-fpm, nginx to die
+2026-11-02 20:18:19,086 INFO stopped: nginx (exit status 0)
+2026-11-02 20:18:19,089 INFO stopped: php-fpm (exit status 0)
+2026-11-02 20:18:19,705 WARN received SIGQUIT indicating exit request
+2026-11-02 20:18:19,871 INFO waiting for php-fpm, nginx to die
+2026-11-02 20:18:20,122 INFO stopped: nginx (exit status 0)
+2026-11-02 20:18:20,356 INFO stopped: php-fpm (exit status 0)
+2026-11-03 05:27:22,176 INFO Set uid to user 0 succeeded
+2026-11-03 05:27:22,176 INFO Set uid to user 0 succeeded
+2026-11-03 05:27:22,224 INFO supervisord started with pid 1
+2026-11-03 05:27:22,224 INFO supervisord started with pid 1
+2026-11-03 05:27:23,227 INFO spawned: 'php-fpm' with pid 7
+2026-11-03 05:27:23,228 INFO spawned: 'php-fpm' with pid 7
+2026-11-03 05:27:23,265 INFO spawned: 'nginx' with pid 8
+2026-11-03 05:27:23,265 INFO spawned: 'nginx' with pid 8
+2026-11-03 05:27:24,843 INFO success: php-fpm entered RUNNING state, process has stayed up for > than 1 seconds (startsecs)
+2026-11-03 05:27:24,843 INFO success: nginx entered RUNNING state, process has stayed up for > than 1 seconds (startsecs)
+2026-11-03 05:27:24,843 INFO success: php-fpm entered RUNNING state, process has stayed up for > than 1 seconds (startsecs)
+2026-11-03 05:27:24,843 INFO success: nginx entered RUNNING state, process has stayed up for > than 1 seconds (startsecs)
+2026-11-03 06:26:33,783 WARN received SIGQUIT indicating exit request
+2026-11-03 06:26:33,783 INFO waiting for php-fpm, nginx to die
+2026-11-03 06:26:33,789 INFO stopped: nginx (exit status 0)
+2026-11-03 06:26:33,798 WARN received SIGQUIT indicating exit request
+2026-11-03 06:26:33,798 INFO waiting for php-fpm, nginx to die
+2026-11-03 06:26:33,801 INFO stopped: php-fpm (exit status 0)
+2026-11-03 06:26:34,805 INFO stopped: nginx (exit status 0)
+2026-11-03 06:26:34,810 INFO stopped: php-fpm (exit status 0)
+2026-11-03 08:07:24,602 INFO Set uid to user 0 succeeded
+2026-11-03 08:07:24,602 INFO Set uid to user 0 succeeded
+2026-11-03 08:07:24,658 INFO supervisord started with pid 1
+2026-11-03 08:07:24,658 INFO supervisord started with pid 1
+2026-11-03 08:07:25,660 INFO spawned: 'php-fpm' with pid 8
+2026-11-03 08:07:25,660 INFO spawned: 'php-fpm' with pid 7
+2026-11-03 08:07:25,717 INFO spawned: 'nginx' with pid 9
+2026-11-03 08:07:25,717 INFO spawned: 'nginx' with pid 8
+2026-11-03 08:07:27,442 INFO success: php-fpm entered RUNNING state, process has stayed up for > than 1 seconds (startsecs)
+2026-11-03 08:07:27,442 INFO success: nginx entered RUNNING state, process has stayed up for > than 1 seconds (startsecs)
+2026-11-03 08:07:27,448 INFO success: php-fpm entered RUNNING state, process has stayed up for > than 1 seconds (startsecs)
+2026-11-03 08:07:27,448 INFO success: nginx entered RUNNING state, process has stayed up for > than 1 seconds (startsecs)
+2026-11-03 10:30:52,812 INFO Set uid to user 0 succeeded
+2026-11-03 10:30:52,812 INFO Set uid to user 0 succeeded
+2026-11-03 10:30:52,817 INFO supervisord started with pid 1
+2026-11-03 10:30:52,817 INFO supervisord started with pid 1
+2026-11-03 10:30:53,818 INFO spawned: 'php-fpm' with pid 7
+2026-11-03 10:30:53,819 INFO spawned: 'php-fpm' with pid 7
+2026-11-03 10:30:53,821 INFO spawned: 'nginx' with pid 8
+2026-11-03 10:30:53,821 INFO spawned: 'nginx' with pid 8
+2026-11-03 10:30:54,952 INFO success: php-fpm entered RUNNING state, process has stayed up for > than 1 seconds (startsecs)
+2026-11-03 10:30:54,952 INFO success: nginx entered RUNNING state, process has stayed up for > than 1 seconds (startsecs)
+2026-11-03 10:30:54,953 INFO success: php-fpm entered RUNNING state, process has stayed up for > than 1 seconds (startsecs)
+2026-11-03 10:30:54,953 INFO success: nginx entered RUNNING state, process has stayed up for > than 1 seconds (startsecs)
+2026-11-03 10:32:41,060 WARN received SIGQUIT indicating exit request
+2026-11-03 10:32:41,061 INFO waiting for php-fpm, nginx to die
+2026-11-03 10:32:41,070 WARN received SIGQUIT indicating exit request
+2026-11-03 10:32:41,070 INFO waiting for php-fpm, nginx to die
+2026-11-03 10:32:42,073 INFO stopped: nginx (exit status 0)
+2026-11-03 10:32:42,081 INFO stopped: php-fpm (exit status 0)
+2026-11-03 10:32:42,081 INFO stopped: nginx (exit status 0)
+2026-11-03 10:32:42,087 INFO stopped: php-fpm (exit status 0)
+2026-11-03 13:23:58,472 INFO Set uid to user 0 succeeded
+2026-11-03 13:23:58,472 INFO Set uid to user 0 succeeded
+2026-11-03 13:23:58,491 INFO supervisord started with pid 1
+2026-11-03 13:23:58,491 INFO supervisord started with pid 1
+2026-11-03 13:23:59,494 INFO spawned: 'php-fpm' with pid 7
+2026-11-03 13:23:59,494 INFO spawned: 'php-fpm' with pid 7
+2026-11-03 13:23:59,527 INFO spawned: 'nginx' with pid 8
+2026-11-03 13:23:59,527 INFO spawned: 'nginx' with pid 8
+2026-11-03 13:24:00,594 INFO success: php-fpm entered RUNNING state, process has stayed up for > than 1 seconds (startsecs)
+2026-11-03 13:24:00,594 INFO success: nginx entered RUNNING state, process has stayed up for > than 1 seconds (startsecs)
+2026-11-03 13:24:00,594 INFO success: php-fpm entered RUNNING state, process has stayed up for > than 1 seconds (startsecs)
+2026-11-03 13:24:00,594 INFO success: nginx entered RUNNING state, process has stayed up for > than 1 seconds (startsecs)
+2026-11-03 14:29:16,863 INFO Set uid to user 0 succeeded
+2026-11-03 14:29:16,864 INFO supervisord started with pid 1
+2026-11-03 14:29:17,867 INFO spawned: 'php-fpm' with pid 7
+2026-11-03 14:29:17,870 INFO spawned: 'nginx' with pid 8
+2026-11-03 14:29:18,899 INFO success: php-fpm entered RUNNING state, process has stayed up for > than 1 seconds (startsecs)
+2026-11-03 14:29:18,899 INFO success: nginx entered RUNNING state, process has stayed up for > than 1 seconds (startsecs)
+2026-11-03 14:31:10,010 WARN received SIGQUIT indicating exit request
+2026-11-03 14:31:10,010 INFO waiting for php-fpm, nginx to die
+2026-11-03 14:31:10,014 INFO stopped: nginx (exit status 0)
+2026-11-03 14:31:10,018 INFO stopped: php-fpm (exit status 0)
+2026-11-03 14:31:13,253 INFO Set uid to user 0 succeeded
+2026-11-03 14:31:13,254 INFO supervisord started with pid 1
+2026-11-03 14:31:14,256 INFO spawned: 'php-fpm' with pid 7
+2026-11-03 14:31:14,257 INFO spawned: 'nginx' with pid 8
+2026-11-03 14:31:15,280 INFO success: php-fpm entered RUNNING state, process has stayed up for > than 1 seconds (startsecs)
+2026-11-03 14:31:15,280 INFO success: nginx entered RUNNING state, process has stayed up for > than 1 seconds (startsecs)
+2026-11-03 14:35:25,904 WARN received SIGQUIT indicating exit request
+2026-11-03 14:35:25,904 INFO waiting for php-fpm, nginx to die
+2026-11-03 14:35:25,911 INFO stopped: nginx (exit status 0)
+2026-11-03 14:35:25,918 INFO stopped: php-fpm (exit status 0)
+2026-11-03 14:35:26,305 INFO Set uid to user 0 succeeded
+2026-11-03 14:35:26,306 INFO supervisord started with pid 1
+2026-11-03 14:35:27,309 INFO spawned: 'php-fpm' with pid 7
+2026-11-03 14:35:27,310 INFO spawned: 'nginx' with pid 8
+2026-11-03 14:35:28,332 INFO success: php-fpm entered RUNNING state, process has stayed up for > than 1 seconds (startsecs)
+2026-11-03 14:35:28,332 INFO success: nginx entered RUNNING state, process has stayed up for > than 1 seconds (startsecs)
+2026-11-03 14:43:42,821 WARN received SIGQUIT indicating exit request
+2026-11-03 14:43:42,822 INFO waiting for php-fpm, nginx to die
+2026-11-03 14:43:42,835 INFO stopped: nginx (exit status 0)
+2026-11-03 14:43:42,842 INFO stopped: php-fpm (exit status 0)
+2026-11-03 14:43:43,526 INFO Set uid to user 0 succeeded
+2026-11-03 14:43:43,527 INFO supervisord started with pid 1
+2026-11-03 14:43:44,529 INFO spawned: 'php-fpm' with pid 7
+2026-11-03 14:43:44,530 INFO spawned: 'nginx' with pid 8
+2026-11-03 14:43:45,555 INFO success: php-fpm entered RUNNING state, process has stayed up for > than 1 seconds (startsecs)
+2026-11-03 14:43:45,555 INFO success: nginx entered RUNNING state, process has stayed up for > than 1 seconds (startsecs)
+2026-11-03 14:49:10,876 WARN received SIGQUIT indicating exit request
+2026-11-03 14:49:10,876 INFO waiting for php-fpm, nginx to die
+2026-11-03 14:49:10,882 INFO stopped: nginx (exit status 0)
+2026-11-03 14:49:10,890 INFO stopped: php-fpm (exit status 0)
+2026-11-03 14:49:11,247 INFO Set uid to user 0 succeeded
+2026-11-03 14:49:11,248 INFO supervisord started with pid 1
+2026-11-03 14:49:12,251 INFO spawned: 'php-fpm' with pid 7
+2026-11-03 14:49:12,254 INFO spawned: 'nginx' with pid 8
+2026-11-03 14:49:13,280 INFO success: php-fpm entered RUNNING state, process has stayed up for > than 1 seconds (startsecs)
+2026-11-03 14:49:13,280 INFO success: nginx entered RUNNING state, process has stayed up for > than 1 seconds (startsecs)
+2026-11-03 14:50:38,362 WARN received SIGQUIT indicating exit request
+2026-11-03 14:50:38,362 INFO waiting for php-fpm, nginx to die
+2026-11-03 14:50:38,367 INFO stopped: nginx (exit status 0)
+2026-11-03 14:50:38,371 INFO stopped: php-fpm (exit status 0)
+2026-11-03 14:50:39,029 INFO Set uid to user 0 succeeded
+2026-11-03 14:50:39,030 INFO supervisord started with pid 1
+2026-11-03 14:50:40,033 INFO spawned: 'php-fpm' with pid 7
+2026-11-03 14:50:40,036 INFO spawned: 'nginx' with pid 8
+2026-11-03 14:50:41,066 INFO success: php-fpm entered RUNNING state, process has stayed up for > than 1 seconds (startsecs)
+2026-11-03 14:50:41,066 INFO success: nginx entered RUNNING state, process has stayed up for > than 1 seconds (startsecs)
+2026-11-03 14:59:46,217 WARN received SIGQUIT indicating exit request
+2026-11-03 14:59:46,218 INFO waiting for php-fpm, nginx to die
+2026-11-03 14:59:46,223 INFO stopped: nginx (exit status 0)
+2026-11-03 14:59:46,234 INFO stopped: php-fpm (exit status 0)
+2026-11-03 14:59:46,915 INFO Set uid to user 0 succeeded
+2026-11-03 14:59:46,917 INFO RPC interface 'supervisor' initialized
+2026-11-03 14:59:46,917 CRIT Server 'unix_http_server' running without any HTTP authentication checking
+2026-11-03 14:59:46,917 INFO supervisord started with pid 1
+2026-11-03 14:59:47,919 INFO spawned: 'php-fpm' with pid 7
+2026-11-03 14:59:47,920 INFO spawned: 'nginx' with pid 8
+2026-11-03 14:59:48,943 INFO success: php-fpm entered RUNNING state, process has stayed up for > than 1 seconds (startsecs)
+2026-11-03 14:59:48,943 INFO success: nginx entered RUNNING state, process has stayed up for > than 1 seconds (startsecs)
+2026-11-03 15:02:00,664 INFO waiting for nginx to stop
+2026-11-03 15:02:00,668 INFO stopped: nginx (exit status 0)
+2026-11-03 15:02:00,670 INFO spawned: 'nginx' with pid 30
+2026-11-03 15:02:01,676 INFO success: nginx entered RUNNING state, process has stayed up for > than 1 seconds (startsecs)
+2026-11-03 15:04:36,633 WARN received SIGQUIT indicating exit request
+2026-11-03 15:04:36,633 INFO waiting for php-fpm, nginx to die
+2026-11-03 15:04:36,639 INFO stopped: nginx (exit status 0)
+2026-11-03 15:04:36,650 INFO stopped: php-fpm (exit status 0)
+2026-11-03 15:04:57,960 INFO Set uid to user 0 succeeded
+2026-11-03 15:04:57,962 INFO RPC interface 'supervisor' initialized
+2026-11-03 15:04:57,962 CRIT Server 'unix_http_server' running without any HTTP authentication checking
+2026-11-03 15:04:57,962 INFO supervisord started with pid 1
+2026-11-03 15:04:58,965 INFO spawned: 'php-fpm' with pid 7
+2026-11-03 15:04:58,967 INFO spawned: 'nginx' with pid 8
+2026-11-03 15:05:00,004 INFO success: php-fpm entered RUNNING state, process has stayed up for > than 1 seconds (startsecs)
+2026-11-03 15:05:00,004 INFO success: nginx entered RUNNING state, process has stayed up for > than 1 seconds (startsecs)
+2026-11-03 15:05:24,028 WARN received SIGQUIT indicating exit request
+2026-11-03 15:05:24,029 INFO waiting for php-fpm, nginx to die
+2026-11-03 15:05:24,035 INFO stopped: nginx (exit status 0)
+2026-11-03 15:05:24,044 INFO stopped: php-fpm (exit status 0)
+2026-11-03 16:16:36,852 INFO Set uid to user 0 succeeded
+2026-11-03 16:16:36,855 INFO RPC interface 'supervisor' initialized
+2026-11-03 16:16:36,855 CRIT Server 'unix_http_server' running without any HTTP authentication checking
+2026-11-03 16:16:36,856 INFO supervisord started with pid 1
+2026-11-03 16:16:37,859 INFO spawned: 'php-fpm' with pid 7
+2026-11-03 16:16:37,861 INFO spawned: 'nginx' with pid 8
+2026-11-03 16:16:38,924 INFO success: php-fpm entered RUNNING state, process has stayed up for > than 1 seconds (startsecs)
+2026-11-03 16:16:38,925 INFO success: nginx entered RUNNING state, process has stayed up for > than 1 seconds (startsecs)
+2026-11-03 21:24:33,562 WARN received SIGQUIT indicating exit request
+2026-11-03 21:24:33,769 INFO waiting for php-fpm, nginx to die
+2026-11-03 21:24:33,914 INFO stopped: nginx (exit status 0)
+2026-11-03 21:24:34,155 INFO stopped: php-fpm (exit status 0)
+2026-11-04 12:47:47,916 INFO Set uid to user 0 succeeded
+2026-11-04 12:47:47,946 INFO RPC interface 'supervisor' initialized
+2026-11-04 12:47:47,946 CRIT Server 'unix_http_server' running without any HTTP authentication checking
+2026-11-04 12:47:47,956 INFO supervisord started with pid 1
+2026-11-04 12:47:48,959 INFO spawned: 'php-fpm' with pid 7
+2026-11-04 12:47:48,977 INFO spawned: 'nginx' with pid 8
+2026-11-04 12:47:50,371 INFO success: php-fpm entered RUNNING state, process has stayed up for > than 1 seconds (startsecs)
+2026-11-04 12:47:50,372 INFO success: nginx entered RUNNING state, process has stayed up for > than 1 seconds (startsecs)
+2026-11-05 00:07:54,256 WARN received SIGQUIT indicating exit request
+2026-11-05 00:07:54,415 INFO waiting for php-fpm, nginx to die
+2026-11-05 00:07:54,608 INFO stopped: nginx (exit status 0)
+2026-11-05 00:07:54,798 INFO stopped: php-fpm (exit status 0)
+2026-11-05 05:35:48,123 INFO Set uid to user 0 succeeded
+2026-11-05 05:35:48,175 INFO RPC interface 'supervisor' initialized
+2026-11-05 05:35:48,176 CRIT Server 'unix_http_server' running without any HTTP authentication checking
+2026-11-05 05:35:48,181 INFO supervisord started with pid 1
+2026-11-05 05:35:49,182 INFO spawned: 'php-fpm' with pid 7
+2026-11-05 05:35:49,212 INFO spawned: 'nginx' with pid 8
+2026-11-05 05:35:50,772 INFO success: php-fpm entered RUNNING state, process has stayed up for > than 1 seconds (startsecs)
+2026-11-05 05:35:50,772 INFO success: nginx entered RUNNING state, process has stayed up for > than 1 seconds (startsecs)
+2026-11-05 07:08:40,659 WARN received SIGQUIT indicating exit request
+2026-11-05 07:08:41,005 INFO waiting for php-fpm, nginx to die
+2026-11-05 07:08:41,297 INFO stopped: nginx (exit status 0)
+2026-11-05 07:08:41,549 INFO stopped: php-fpm (exit status 0)
+2026-11-05 08:17:45,175 INFO Set uid to user 0 succeeded
+2026-11-05 08:17:45,186 INFO RPC interface 'supervisor' initialized
+2026-11-05 08:17:45,186 CRIT Server 'unix_http_server' running without any HTTP authentication checking
+2026-11-05 08:17:45,188 INFO supervisord started with pid 1
+2026-11-05 08:17:46,190 INFO spawned: 'php-fpm' with pid 7
+2026-11-05 08:17:46,254 INFO spawned: 'nginx' with pid 8
+2026-11-05 08:17:47,942 INFO success: php-fpm entered RUNNING state, process has stayed up for > than 1 seconds (startsecs)
+2026-11-05 08:17:47,943 INFO success: nginx entered RUNNING state, process has stayed up for > than 1 seconds (startsecs)
+2026-11-05 08:24:58,098 WARN received SIGQUIT indicating exit request
+2026-11-05 08:24:58,099 INFO waiting for php-fpm, nginx to die
+2026-11-05 08:24:58,104 INFO stopped: nginx (exit status 0)
+2026-11-05 08:24:58,111 INFO stopped: php-fpm (exit status 0)
+2026-11-05 10:01:37,317 INFO Set uid to user 0 succeeded
+2026-11-05 10:01:37,385 INFO RPC interface 'supervisor' initialized
+2026-11-05 10:01:37,385 CRIT Server 'unix_http_server' running without any HTTP authentication checking
+2026-11-05 10:01:37,395 INFO supervisord started with pid 1
+2026-11-05 10:01:38,401 INFO spawned: 'php-fpm' with pid 7
+2026-11-05 10:01:38,455 INFO spawned: 'nginx' with pid 8
+2026-11-05 10:01:39,580 INFO success: php-fpm entered RUNNING state, process has stayed up for > than 1 seconds (startsecs)
+2026-11-05 10:01:39,580 INFO success: nginx entered RUNNING state, process has stayed up for > than 1 seconds (startsecs)
+2026-11-05 13:15:10,778 WARN received SIGQUIT indicating exit request
+2026-11-05 13:15:11,035 INFO waiting for php-fpm, nginx to die
+2026-11-05 13:15:11,268 INFO stopped: nginx (exit status 0)
+2026-11-05 13:15:11,567 INFO stopped: php-fpm (exit status 0)
+2026-11-05 16:56:50,279 INFO Set uid to user 0 succeeded
+2026-11-05 16:56:50,312 INFO RPC interface 'supervisor' initialized
+2026-11-05 16:56:50,312 CRIT Server 'unix_http_server' running without any HTTP authentication checking
+2026-11-05 16:56:50,314 INFO supervisord started with pid 1
+2026-11-05 16:56:51,319 INFO spawned: 'php-fpm' with pid 7
+2026-11-05 16:56:51,399 INFO spawned: 'nginx' with pid 8
+2026-11-05 16:56:52,591 INFO success: php-fpm entered RUNNING state, process has stayed up for > than 1 seconds (startsecs)
+2026-11-05 16:56:52,592 INFO success: nginx entered RUNNING state, process has stayed up for > than 1 seconds (startsecs)
+2026-11-05 20:14:35,829 INFO Set uid to user 0 succeeded
+2026-11-05 20:14:36,140 INFO RPC interface 'supervisor' initialized
+2026-11-05 20:14:36,140 CRIT Server 'unix_http_server' running without any HTTP authentication checking
+2026-11-05 20:14:36,141 INFO supervisord started with pid 1
+2026-11-05 20:14:37,143 INFO spawned: 'php-fpm' with pid 7
+2026-11-05 20:14:37,164 INFO spawned: 'nginx' with pid 8
+2026-11-05 20:14:38,459 INFO success: php-fpm entered RUNNING state, process has stayed up for > than 1 seconds (startsecs)
+2026-11-05 20:14:38,459 INFO success: nginx entered RUNNING state, process has stayed up for > than 1 seconds (startsecs)
+2026-11-05 21:45:40,556 WARN received SIGQUIT indicating exit request
+2026-11-05 21:45:40,839 INFO waiting for php-fpm, nginx to die
+2026-11-05 21:45:41,182 INFO stopped: nginx (exit status 0)
+2026-11-05 21:45:41,662 INFO stopped: php-fpm (exit status 0)
+2026-11-06 09:15:15,363 INFO Set uid to user 0 succeeded
+2026-11-06 09:15:15,396 INFO RPC interface 'supervisor' initialized
+2026-11-06 09:15:15,396 CRIT Server 'unix_http_server' running without any HTTP authentication checking
+2026-11-06 09:15:15,401 INFO supervisord started with pid 1
+2026-11-06 09:15:16,405 INFO spawned: 'php-fpm' with pid 7
+2026-11-06 09:15:16,453 INFO spawned: 'nginx' with pid 8
+2026-11-06 09:15:18,377 INFO success: php-fpm entered RUNNING state, process has stayed up for > than 1 seconds (startsecs)
+2026-11-06 09:15:18,377 INFO success: nginx entered RUNNING state, process has stayed up for > than 1 seconds (startsecs)
+2026-11-06 21:08:53,883 WARN received SIGQUIT indicating exit request
+2026-11-06 21:08:54,159 INFO waiting for php-fpm, nginx to die
+2026-11-06 21:08:54,565 INFO stopped: nginx (exit status 0)
+2026-11-06 21:08:54,875 INFO stopped: php-fpm (exit status 0)
+2026-11-07 15:01:14,368 INFO Set uid to user 0 succeeded
+2026-11-07 15:01:14,381 INFO RPC interface 'supervisor' initialized
+2026-11-07 15:01:14,381 CRIT Server 'unix_http_server' running without any HTTP authentication checking
+2026-11-07 15:01:14,382 INFO supervisord started with pid 1
+2026-11-07 15:01:15,386 INFO spawned: 'php-fpm' with pid 7
+2026-11-07 15:01:15,401 INFO spawned: 'nginx' with pid 8
+2026-11-07 15:01:16,734 INFO success: php-fpm entered RUNNING state, process has stayed up for > than 1 seconds (startsecs)
+2026-11-07 15:01:16,734 INFO success: nginx entered RUNNING state, process has stayed up for > than 1 seconds (startsecs)
+2026-11-07 20:48:22,129 WARN received SIGQUIT indicating exit request
+2026-11-07 20:48:22,183 INFO waiting for php-fpm, nginx to die
+2026-11-07 20:48:22,386 INFO stopped: nginx (exit status 0)
+2026-11-07 20:48:22,782 INFO stopped: php-fpm (exit status 0)
+2026-11-08 14:43:07,703 INFO Set uid to user 0 succeeded
+2026-11-08 14:43:07,793 INFO RPC interface 'supervisor' initialized
+2026-11-08 14:43:07,793 CRIT Server 'unix_http_server' running without any HTTP authentication checking
+2026-11-08 14:43:07,812 INFO supervisord started with pid 1
+2026-11-08 14:43:08,814 INFO spawned: 'php-fpm' with pid 8
+2026-11-08 14:43:08,816 INFO spawned: 'nginx' with pid 9
+2026-11-08 14:43:09,847 INFO success: php-fpm entered RUNNING state, process has stayed up for > than 1 seconds (startsecs)
+2026-11-08 14:43:09,847 INFO success: nginx entered RUNNING state, process has stayed up for > than 1 seconds (startsecs)
+2026-11-08 21:43:04,618 WARN received SIGQUIT indicating exit request
+2026-11-08 21:43:04,719 INFO waiting for php-fpm, nginx to die
+2026-11-08 21:43:04,889 INFO stopped: nginx (exit status 0)
+2026-11-08 21:43:05,175 INFO stopped: php-fpm (exit status 0)
+2026-11-08 21:45:20,397 INFO Set uid to user 0 succeeded
+2026-11-08 21:45:20,419 INFO RPC interface 'supervisor' initialized
+2026-11-08 21:45:20,419 CRIT Server 'unix_http_server' running without any HTTP authentication checking
+2026-11-08 21:45:20,430 INFO supervisord started with pid 1
+2026-11-08 21:45:21,433 INFO spawned: 'php-fpm' with pid 7
+2026-11-08 21:45:21,441 INFO spawned: 'nginx' with pid 8
+2026-11-08 21:45:22,763 INFO success: php-fpm entered RUNNING state, process has stayed up for > than 1 seconds (startsecs)
+2026-11-08 21:45:22,763 INFO success: nginx entered RUNNING state, process has stayed up for > than 1 seconds (startsecs)
+2026-11-08 21:45:41,413 WARN received SIGQUIT indicating exit request
+2026-11-08 21:45:41,413 INFO waiting for php-fpm, nginx to die
+2026-11-08 21:45:41,419 INFO stopped: nginx (exit status 0)
+2026-11-08 21:45:41,428 INFO stopped: php-fpm (exit status 0)
+2026-11-09 16:22:17,363 INFO Set uid to user 0 succeeded
+2026-11-09 16:22:15,407 INFO RPC interface 'supervisor' initialized
+2026-11-09 16:22:15,407 CRIT Server 'unix_http_server' running without any HTTP authentication checking
+2026-11-09 16:22:15,411 INFO supervisord started with pid 1
+2026-11-09 16:22:16,413 INFO spawned: 'php-fpm' with pid 7
+2026-11-09 16:22:16,424 INFO spawned: 'nginx' with pid 8
+2026-11-09 16:22:17,584 INFO success: php-fpm entered RUNNING state, process has stayed up for > than 1 seconds (startsecs)
+2026-11-09 16:22:17,584 INFO success: nginx entered RUNNING state, process has stayed up for > than 1 seconds (startsecs)
+2026-11-09 19:30:46,830 INFO Set uid to user 0 succeeded
+2026-11-09 19:30:47,206 INFO RPC interface 'supervisor' initialized
+2026-11-09 19:30:47,206 CRIT Server 'unix_http_server' running without any HTTP authentication checking
+2026-11-09 19:30:47,209 INFO supervisord started with pid 1
+2026-11-09 19:30:48,212 INFO spawned: 'php-fpm' with pid 7
+2026-11-09 19:30:48,214 INFO spawned: 'nginx' with pid 8
+2026-11-09 19:30:49,444 INFO success: php-fpm entered RUNNING state, process has stayed up for > than 1 seconds (startsecs)
+2026-11-09 19:30:49,444 INFO success: nginx entered RUNNING state, process has stayed up for > than 1 seconds (startsecs)
+2026-11-09 21:59:39,816 WARN received SIGQUIT indicating exit request
+2026-11-09 21:59:39,817 INFO waiting for php-fpm, nginx to die
+2026-11-09 21:59:39,822 INFO stopped: nginx (exit status 0)
+2026-11-09 21:59:39,827 INFO stopped: php-fpm (exit status 0)
+2026-11-10 12:17:02,868 INFO Set uid to user 0 succeeded
+2026-11-10 12:17:02,937 INFO RPC interface 'supervisor' initialized
+2026-11-10 12:17:02,937 CRIT Server 'unix_http_server' running without any HTTP authentication checking
+2026-11-10 12:17:02,962 INFO supervisord started with pid 1
+2026-11-10 12:17:03,963 INFO spawned: 'php-fpm' with pid 7
+2026-11-10 12:17:04,070 INFO spawned: 'nginx' with pid 8
+2026-11-10 12:17:05,724 INFO success: php-fpm entered RUNNING state, process has stayed up for > than 1 seconds (startsecs)
+2026-11-10 12:17:05,724 INFO success: nginx entered RUNNING state, process has stayed up for > than 1 seconds (startsecs)
+2026-11-10 20:21:49,912 WARN received SIGQUIT indicating exit request
+2026-11-10 20:21:49,913 INFO waiting for php-fpm, nginx to die
+2026-11-10 20:21:49,919 INFO stopped: nginx (exit status 0)
+2026-11-10 20:21:49,924 INFO stopped: php-fpm (exit status 0)
+2026-11-11 16:49:07,841 INFO Set uid to user 0 succeeded
+2026-11-11 16:49:07,881 INFO RPC interface 'supervisor' initialized
+2026-11-11 16:49:07,881 CRIT Server 'unix_http_server' running without any HTTP authentication checking
+2026-11-11 16:49:07,888 INFO supervisord started with pid 1
+2026-11-11 16:49:08,891 INFO spawned: 'php-fpm' with pid 7
+2026-11-11 16:49:08,945 INFO spawned: 'nginx' with pid 8
+2026-11-11 16:49:10,319 INFO success: php-fpm entered RUNNING state, process has stayed up for > than 1 seconds (startsecs)
+2026-11-11 16:49:10,319 INFO success: nginx entered RUNNING state, process has stayed up for > than 1 seconds (startsecs)
+2026-11-11 19:44:54,459 WARN received SIGQUIT indicating exit request
+2026-11-11 19:44:54,460 INFO waiting for php-fpm, nginx to die
+2026-11-11 19:44:54,464 INFO stopped: nginx (exit status 0)
+2026-11-11 19:44:54,470 INFO stopped: php-fpm (exit status 0)
+2026-11-11 19:45:29,279 INFO Set uid to user 0 succeeded
+2026-11-11 19:45:29,303 INFO RPC interface 'supervisor' initialized
+2026-11-11 19:45:29,303 CRIT Server 'unix_http_server' running without any HTTP authentication checking
+2026-11-11 19:45:29,310 INFO supervisord started with pid 1
+2026-11-11 19:45:30,312 INFO spawned: 'php-fpm' with pid 7
+2026-11-11 19:45:30,347 INFO spawned: 'nginx' with pid 8
+2026-11-11 19:45:31,821 INFO success: php-fpm entered RUNNING state, process has stayed up for > than 1 seconds (startsecs)
+2026-11-11 19:45:31,821 INFO success: nginx entered RUNNING state, process has stayed up for > than 1 seconds (startsecs)
+2026-11-11 20:36:08,561 WARN received SIGQUIT indicating exit request
+2026-11-11 20:36:08,562 INFO waiting for php-fpm, nginx to die
+2026-11-11 20:36:08,566 INFO stopped: nginx (exit status 0)
+2026-11-11 20:36:08,573 INFO stopped: php-fpm (exit status 0)
+2026-11-12 15:24:03,027 INFO Set uid to user 0 succeeded
+2026-11-12 15:24:03,049 INFO RPC interface 'supervisor' initialized
+2026-11-12 15:24:03,049 CRIT Server 'unix_http_server' running without any HTTP authentication checking
+2026-11-12 15:24:03,055 INFO supervisord started with pid 1
+2026-11-12 15:24:04,058 INFO spawned: 'php-fpm' with pid 7
+2026-11-12 15:24:04,129 INFO spawned: 'nginx' with pid 8
+2026-11-12 15:24:05,500 INFO success: php-fpm entered RUNNING state, process has stayed up for > than 1 seconds (startsecs)
+2026-11-12 15:24:05,500 INFO success: nginx entered RUNNING state, process has stayed up for > than 1 seconds (startsecs)
+2026-11-12 21:09:19,058 WARN received SIGQUIT indicating exit request
+2026-11-12 21:09:19,059 INFO waiting for php-fpm, nginx to die
+2026-11-12 21:09:19,064 INFO stopped: nginx (exit status 0)
+2026-11-12 21:09:19,070 INFO stopped: php-fpm (exit status 0)
+2026-11-13 09:37:29,409 INFO Set uid to user 0 succeeded
+2026-11-13 09:37:29,454 INFO RPC interface 'supervisor' initialized
+2026-11-13 09:37:29,454 CRIT Server 'unix_http_server' running without any HTTP authentication checking
+2026-11-13 09:37:29,457 INFO supervisord started with pid 1
+2026-11-13 09:37:30,460 INFO spawned: 'php-fpm' with pid 7
+2026-11-13 09:37:30,522 INFO spawned: 'nginx' with pid 8
+2026-11-13 09:37:31,983 INFO success: php-fpm entered RUNNING state, process has stayed up for > than 1 seconds (startsecs)
+2026-11-13 09:37:31,984 INFO success: nginx entered RUNNING state, process has stayed up for > than 1 seconds (startsecs)
+2026-11-13 14:19:16,330 WARN received SIGQUIT indicating exit request
+2026-11-13 14:19:16,331 INFO waiting for php-fpm, nginx to die
+2026-11-13 14:19:16,346 INFO stopped: nginx (exit status 0)
+2026-11-13 14:19:16,357 INFO stopped: php-fpm (exit status 0)
