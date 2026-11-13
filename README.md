@@ -61,7 +61,7 @@ The Laravel framework is open-sourced software licensed under the [MIT license](
 
 For local development and tests only, `php artisan db:seed` creates a starter administrator if no administrator exists:
 
-- Email: `admin@daneh.local`
+- Email: `admin@gandom.local`
 - Password: `zxcv1234`
 
 The seeder checks `APP_ENV` and will not create this account unless the environment is `local` or `testing`. This short, fixed password is for a local-only account: do not expose that environment to a network or use these credentials in production. For production, provision the first administrator from a trusted shell after migrations with the interactive command:
@@ -73,7 +73,7 @@ php artisan app:create-admin
 
 Enter a name, email address, and unique password of at least 12 characters when prompted. Password input is hidden; the command fails if an administrator already exists and records the bootstrap event without logging credentials. Additional accounts and role changes are available only to an administrator in the application.
 
-`php artisan db:seed` adds the shared units, food categories, food catalog, and recipes. In `local` and `testing`, recipes are attached automatically to the fixed development administrator (`admin@daneh.local`), or the first active administrator if another admin already exists. To choose a different existing owner, set `FOOD_SEED_USER_ID`.
+`php artisan db:seed` adds the shared units, food categories, food catalog, and recipes. In `local` and `testing`, recipes are attached automatically to the fixed development administrator (`admin@gandom.local`), or the first active administrator if another admin already exists. To choose a different existing owner, set `FOOD_SEED_USER_ID`.
 
 In production, recipe ownership is never guessed; set `FOOD_SEED_USER_ID` explicitly, for example:
 

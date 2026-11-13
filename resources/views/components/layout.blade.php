@@ -4,9 +4,9 @@
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta name="csrf-token" content="{{ csrf_token() }}">
-    <link rel="icon" type="image/png" href="{{ asset('images/daneh-logo.png') }}">
+    <link rel="icon" type="image/png" href="{{ asset(config('app.icon', 'images/gandom-logo.png')) }}">
 
-    <title>{{ $title ?? 'مدیریت هوشمند آشپزخانه' }} | دانه</title>
+    <title>{{ $title ?? 'مدیریت هوشمند آشپزخانه' }} | {{ config('app.name', 'گندم') }}</title>
 
     <!-- Persian Font: Vazirmatn -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -114,9 +114,9 @@
                 <!-- Logo & Brand -->
                 <div class="flex items-center space-x-3 space-x-reverse">
                     <a href="{{ route('dashboard') }}" class="flex items-center space-x-2.5 space-x-reverse group">
-                        <img src="{{ asset('images/daneh-logo.png') }}" alt="نشان دانه" class="w-11 h-11 object-contain group-hover:scale-105 transition-transform duration-200">
+                        <img src="{{ asset(config('app.logo', 'images/gandom-logo.png')) }}" alt="نشان {{ config('app.name', 'گندم') }}" class="w-11 h-11 object-contain group-hover:scale-105 transition-transform duration-200">
                         <div>
-                            <span class="text-lg font-black tracking-tight text-slate-900 group-hover:text-emerald-600 transition-colors">دانه</span>
+                            <span class="text-lg font-black tracking-tight text-slate-900 group-hover:text-emerald-600 transition-colors">{{ config('app.name', 'گندم') }}</span>
                             <span class="hidden sm:inline-block mr-1.5 px-1.5 py-0.5 text-[10px] font-bold tracking-wider bg-emerald-100 text-emerald-800 rounded">آشپزخانه هوشمند</span>
                         </div>
                     </a>
@@ -284,9 +284,7 @@
     <footer class="mt-auto bg-white border-t border-slate-200 py-6">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between text-xs text-slate-500 space-y-2 sm:space-y-0">
             <div class="flex items-center space-x-2 space-x-reverse">
-                <span><img src="{{ asset('images/daneh-logo.png') }}" alt="" class="inline-block w-5 h-5 object-contain ml-1 align-middle"> دانه · دستیار هوشمند آشپزخانه و برنامه‌ریزی وعده‌های غذایی</span>
-                <span>•</span>
-                <span>توسعه‌یافته با لاراول ۱۳</span>
+                <span><img src="{{ asset(config('app.logo', 'images/gandom-logo.png')) }}" alt="" class="inline-block w-5 h-5 object-contain ml-1 align-middle"> {{ config('app.name', 'گندم') }} · دستیار هوشمند آشپزخانه و برنامه‌ریزی وعده‌های غذایی</span>
             </div>
             <div>
                 آشپزی آگاهانه، کاهش ضایعات غذا و پیشنهاد سریع غذاهای خوشمزه

@@ -77,7 +77,6 @@
                 </div>
             </div>
 
-            <!-- Dynamic Ingredients and Steps powered by Vue 3 Composition API -->
             @php
                 $foodsData = $foodItems->map(function ($f) {
                     return [

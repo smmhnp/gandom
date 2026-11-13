@@ -1,9 +1,9 @@
 <!doctype html>
 <html lang="en">
-<head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>دانه</title></head>
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>{{ config('app.name', 'گندم') }}</title></head>
 <body>
     <main>
-        <h1>دانه</h1>
+        <h1>{{ config('app.name', 'گندم') }}</h1>
         <p>Signed in as {{ auth()->user()->name }}.</p>
         @can('viewAny', App\Models\User::class)
             <p><a href="{{ route('admin.users.index') }}">Manage users</a></p>

@@ -102,7 +102,6 @@
         ])->values()->all();
     @endphp
 
-    <!-- Dynamic Vue 3 Composition API Inventory Manager -->
     <inventory-manager
         :initial-items='@json($itemsData)'
         :categories='@json($categoriesData)'

@@ -11,7 +11,7 @@ use RuntimeException;
 
 class DevelopmentAdminSeeder extends Seeder
 {
-    private const EMAIL = 'admin@daneh.local';
+    private const EMAIL = 'admin@gandom.local';
     private const PASSWORD = 'zxcv1234';
 
     public function run(): void
@@ -31,7 +31,7 @@ class DevelopmentAdminSeeder extends Seeder
             }
 
             $admin = new User;
-            $admin->name = 'مدیر دانه';
+            $admin->name = 'مدیر گندم';
             $admin->email = self::EMAIL;
             $admin->password = Hash::make(self::PASSWORD);
             $admin->role = 'admin';
