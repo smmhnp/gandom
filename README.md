@@ -24,14 +24,13 @@
 
 ## تصاویر محیط برنامه
 
-> تصاویر محیط واقعی برنامه را در مسیر docs/screenshots/ قرار دهید و نام فایل‌ها را مطابق نمونه‌های زیر تنظیم کنید.
 
 ### نمای کلی و داشبورد
 
 <table>
 <tr>
 <td width="100%">
-<img src="docs/screenshots/dashboard.png" alt="داشبورد گندم" width="100%">
+<img src="docs/dashboard.png" alt="داشبورد گندم" width="100%">
 <p align="center"><sub>داشبورد: وضعیت مواد غذایی، هشدارهای موجودی و پیشنهاد غذا</sub></p>
 </td>
 </tr>
@@ -42,11 +41,11 @@
 <table>
 <tr>
 <td width="50%">
-<img src="docs/screenshots/inventory.png" alt="فهرست موجودی" width="100%">
+<img src="docs/inventory.png" alt="فهرست موجودی" width="100%">
 <p align="center"><sub>فهرست مواد غذایی و موجودی آشپزخانه</sub></p>
 </td>
 <td width="50%">
-<img src="docs/screenshots/inventory-history.png" alt="تاریخچه موجودی" width="100%">
+<img src="docs/inventory-history.png" alt="تاریخچه موجودی" width="100%">
 <p align="center"><sub>تاریخچه تغییرات و گردش موجودی</sub></p>
 </td>
 </tr>
@@ -57,21 +56,21 @@
 <table>
 <tr>
 <td width="50%">
-<img src="docs/screenshots/recipes.png" alt="دستورهای پخت" width="100%">
+<img src="docs/recipes.png" alt="دستورهای پخت" width="100%">
 <p align="center"><sub>فهرست و مدیریت دستورهای پخت</sub></p>
 </td>
 <td width="50%">
-<img src="docs/screenshots/meal-suggestions.png" alt="پیشنهاد غذا" width="100%">
+<img src="docs/meal-suggestions.png" alt="پیشنهاد غذا" width="100%">
 <p align="center"><sub>پیشنهاد غذا بر اساس مواد موجود</sub></p>
 </td>
 </tr>
 <tr>
 <td width="50%">
-<img src="docs/screenshots/recipe-details.png" alt="جزئیات دستور پخت" width="100%">
+<img src="docs/recipe-details.png" alt="جزئیات دستور پخت" width="100%">
 <p align="center"><sub>مواد اولیه، تعداد پرس و مراحل آماده‌سازی</sub></p>
 </td>
 <td width="50%">
-<img src="docs/screenshots/meal-history.png" alt="تاریخچه وعده‌ها" width="100%">
+<img src="docs/meal-history.png" alt="تاریخچه وعده‌ها" width="100%">
 <p align="center"><sub>تاریخچه غذاهای آماده‌شده و مواد مصرفی</sub></p>
 </td>
 </tr>
@@ -82,7 +81,7 @@
 <table>
 <tr>
 <td width="100%">
-<img src="docs/screenshots/users.png" alt="مدیریت کاربران" width="100%">
+<img src="docs/users.png" alt="مدیریت کاربران" width="100%">
 <p align="center"><sub>مدیریت حساب‌های کاربری و دسترسی‌ها</sub></p>
 </td>
 </tr>
