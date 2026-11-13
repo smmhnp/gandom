@@ -2,8 +2,8 @@
     <div class="min-h-[70vh] flex flex-col justify-center items-center py-12 px-4 sm:px-6 lg:px-8">
         <div class="max-w-md w-full space-y-8 bg-white p-8 rounded-3xl border border-slate-200/80 shadow-sm">
             <div class="text-center">
-                <img src="{{ asset('images/daneh-logo.png') }}" alt="نشان دانه" class="w-16 h-16 object-contain mx-auto mb-4">
-                <h1 class="text-2xl font-black text-slate-900 tracking-tight">ورود به دانه</h1>
+                <img src="{{ asset(config('app.logo', 'images/gandom-logo.png')) }}" alt="نشان {{ config('app.name', 'گندم') }}" class="w-16 h-16 object-contain mx-auto mb-4">
+                <h1 class="text-2xl font-black text-slate-900 tracking-tight">ورود به {{ config('app.name', 'گندم') }}</h1>
                 <p class="mt-2 text-sm text-slate-500">مدیریت مواد اولیه، دستورها و پیشنهادهای هوشمند غذا</p>
             </div>
 

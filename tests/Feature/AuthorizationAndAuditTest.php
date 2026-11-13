@@ -162,7 +162,7 @@ class AuthorizationAndAuditTest extends TestCase
 
         $this->seed(DatabaseSeeder::class);
 
-        $admin = User::query()->where('email', 'admin@daneh.local')->firstOrFail();
+        $admin = User::query()->where('email', 'admin@gandom.local')->firstOrFail();
         $recipeCount = $admin->recipes()->count();
         $this->assertGreaterThan(0, $recipeCount);
         $this->assertDatabaseCount('inventory_items', 0);
@@ -187,7 +187,7 @@ class AuthorizationAndAuditTest extends TestCase
     {
         $this->seed(DevelopmentAdminSeeder::class);
 
-        $admin = User::query()->where('email', 'admin@daneh.local')->firstOrFail();
+        $admin = User::query()->where('email', 'admin@gandom.local')->firstOrFail();
         $this->assertSame('admin', $admin->role);
         $this->assertTrue($admin->is_active);
         $this->assertTrue(Hash::check('zxcv1234', $admin->password));

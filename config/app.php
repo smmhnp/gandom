@@ -13,7 +13,23 @@ return [
     |
     */
 
-    'name' => env('APP_NAME', 'دانه'),
+    'name' => env('APP_NAME', 'گندم'),
+
+    /*
+    |--------------------------------------------------------------------------
+    | Application Icon & Logo
+    |--------------------------------------------------------------------------
+    |
+    | Paths (relative to the public/ directory) used for the browser tab
+    | icon ("favicon") and for the brand logo shown in the header, login
+    | page and footer. Set APP_ICON / APP_LOGO in your ".env" file to use
+    | your own images, e.g. APP_ICON=images/my-icon.png.
+    |
+    */
+
+    'icon' => env('APP_ICON', 'images/gandom-logo.png'),
+
+    'logo' => env('APP_LOGO', 'images/gandom-logo.png'),
 
     /*
     |--------------------------------------------------------------------------

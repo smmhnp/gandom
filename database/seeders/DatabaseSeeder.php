@@ -20,7 +20,7 @@ class DatabaseSeeder extends Seeder
         $seedUserId = config('food.seed_user_id');
         if (! $seedUserId && app()->environment(['local', 'testing'])) {
             $seedUserId = User::query()
-                ->where('email', 'admin@daneh.local')
+                ->where('email', 'admin@gandom.local')
                 ->where('role', 'admin')
                 ->where('is_active', true)
                 ->value('id');
