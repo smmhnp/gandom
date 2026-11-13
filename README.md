@@ -1,84 +1,431 @@
-<p align="center"><a href="https://laravel.com" target="_blank"><img src="https://raw.githubusercontent.com/laravel/art/master/logo-lockup/5%20SVG/2%20CMYK/1%20Full%20Color/laravel-logolockup-cmyk-red.svg" width="400" alt="Laravel Logo"></a></p>
+<div align="center">
 
-<p align="center">
-<a href="https://github.com/laravel/framework/actions"><img src="https://github.com/laravel/framework/workflows/tests/badge.svg" alt="Build Status"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/dt/laravel/framework" alt="Total Downloads"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/v/laravel/framework" alt="Latest Stable Version"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/l/laravel/framework" alt="License"></a>
-</p>
+# گندم | سامانه مدیریت آشپزخانه
 
-## About Laravel
+**مدیریت یکپارچه مواد غذایی، موجودی آشپزخانه، دستورهای پخت و برنامه‌ریزی وعده‌های غذایی**
 
-Laravel is a web application framework with expressive, elegant syntax. We believe development must be an enjoyable and creative experience to be truly fulfilling. Laravel takes the pain out of development by easing common tasks used in many web projects, such as:
+[![Laravel](https://img.shields.io/badge/Laravel-13-FF2D20?logo=laravel&logoColor=white)](https://laravel.com)
+[![PHP](https://img.shields.io/badge/PHP-8.3%2B-777BB4?logo=php&logoColor=white)](https://www.php.net)
+[![Vue](https://img.shields.io/badge/Vue-3-4FC08D?logo=vuedotjs&logoColor=white)](https://vuejs.org)
+[![Docker](https://img.shields.io/badge/Docker-ready-2496ED?logo=docker&logoColor=white)](https://www.docker.com)
+[![MySQL](https://img.shields.io/badge/MySQL-compatible-4479A1?logo=mysql&logoColor=white)](https://www.mysql.com)
 
-- [Simple, fast routing engine](https://laravel.com/docs/routing).
-- [Powerful dependency injection container](https://laravel.com/docs/container).
-- Multiple back-ends for [session](https://laravel.com/docs/session) and [cache](https://laravel.com/docs/cache) storage.
-- Expressive, intuitive [database ORM](https://laravel.com/docs/eloquent).
-- Database agnostic [schema migrations](https://laravel.com/docs/migrations).
-- [Robust background job processing](https://laravel.com/docs/queues).
-- [Real-time event broadcasting](https://laravel.com/docs/broadcasting).
+</div>
 
-Laravel is accessible, powerful, and provides tools required for large, robust applications.
+---
 
-## Learning Laravel
+## معرفی
 
-Laravel has the most extensive and thorough [documentation](https://laravel.com/docs) and video tutorial library of all modern web application frameworks, making it a breeze to get started with the framework.
+**گندم** یک سامانه تحت وب برای مدیریت هوشمند آشپزخانه است که اطلاعات مواد غذایی، مقدار موجودی، تاریخ انقضا، دستورهای پخت و وعده‌های ثبت‌شده را در یک محیط یکپارچه نگهداری می‌کند.
 
-In addition, [Laracasts](https://laracasts.com) contains thousands of video tutorials on a range of topics including Laravel, modern PHP, unit testing, and JavaScript. Boost your skills by digging into our comprehensive video library.
+هدف برنامه این است که کاربر همیشه بداند چه موادی در آشپزخانه موجود است، کدام مواد رو به اتمام یا نزدیک به تاریخ انقضا هستند و با مواد فعلی چه غذاهایی می‌تواند آماده کند. هنگام ثبت پخت یک غذا، مقدار مواد مصرف‌شده بر اساس دستور پخت و تعداد پرس محاسبه و از موجودی کسر می‌شود؛ بنابراین سوابق مصرف و موجودی قابل پیگیری باقی می‌مانند.
 
-You can also watch bite-sized lessons with real-world projects on [Laravel Learn](https://laravel.com/learn), where you will be guided through building a Laravel application from scratch while learning PHP fundamentals.
+گندم علاوه بر مدیریت موجودی، امکان تعریف دستورهای پخت اختصاصی، مدیریت کاربران و مشاهده گزارش فعالیت‌ها را نیز فراهم می‌کند.
 
-## Agentic Development
+## تصاویر محیط برنامه
 
-Laravel's predictable structure and conventions make it ideal for AI coding agents like Claude Code, Cursor, and GitHub Copilot. Install [Laravel Boost](https://laravel.com/docs/ai) to supercharge your AI workflow:
+> تصاویر محیط واقعی برنامه را در مسیر docs/screenshots/ قرار دهید و نام فایل‌ها را مطابق نمونه‌های زیر تنظیم کنید.
 
-```bash
-composer require laravel/boost --dev
+### نمای کلی و داشبورد
 
-php artisan boost:install
-```
+<table>
+<tr>
+<td width="100%">
+<img src="docs/screenshots/dashboard.png" alt="داشبورد گندم" width="100%">
+<p align="center"><sub>داشبورد: وضعیت مواد غذایی، هشدارهای موجودی و پیشنهاد غذا</sub></p>
+</td>
+</tr>
+</table>
 
-Boost provides your agent 15+ tools and skills that help agents build Laravel applications while following best practices.
+### مدیریت مواد غذایی و موجودی
 
-## Contributing
+<table>
+<tr>
+<td width="50%">
+<img src="docs/screenshots/inventory.png" alt="فهرست موجودی" width="100%">
+<p align="center"><sub>فهرست مواد غذایی و موجودی آشپزخانه</sub></p>
+</td>
+<td width="50%">
+<img src="docs/screenshots/inventory-history.png" alt="تاریخچه موجودی" width="100%">
+<p align="center"><sub>تاریخچه تغییرات و گردش موجودی</sub></p>
+</td>
+</tr>
+</table>
 
-Thank you for considering contributing to the Laravel framework! The contribution guide can be found in the [Laravel documentation](https://laravel.com/docs/contributions).
+### دستورهای پخت و برنامه‌ریزی غذا
 
-## Code of Conduct
+<table>
+<tr>
+<td width="50%">
+<img src="docs/screenshots/recipes.png" alt="دستورهای پخت" width="100%">
+<p align="center"><sub>فهرست و مدیریت دستورهای پخت</sub></p>
+</td>
+<td width="50%">
+<img src="docs/screenshots/meal-suggestions.png" alt="پیشنهاد غذا" width="100%">
+<p align="center"><sub>پیشنهاد غذا بر اساس مواد موجود</sub></p>
+</td>
+</tr>
+<tr>
+<td width="50%">
+<img src="docs/screenshots/recipe-details.png" alt="جزئیات دستور پخت" width="100%">
+<p align="center"><sub>مواد اولیه، تعداد پرس و مراحل آماده‌سازی</sub></p>
+</td>
+<td width="50%">
+<img src="docs/screenshots/meal-history.png" alt="تاریخچه وعده‌ها" width="100%">
+<p align="center"><sub>تاریخچه غذاهای آماده‌شده و مواد مصرفی</sub></p>
+</td>
+</tr>
+</table>
 
-In order to ensure that the Laravel community is welcoming to all, please review and abide by the [Code of Conduct](https://laravel.com/docs/contributions#code-of-conduct).
+### مدیریت کاربران
 
-## Security Vulnerabilities
+<table>
+<tr>
+<td width="100%">
+<img src="docs/screenshots/users.png" alt="مدیریت کاربران" width="100%">
+<p align="center"><sub>مدیریت حساب‌های کاربری و دسترسی‌ها</sub></p>
+</td>
+</tr>
+</table>
 
-If you discover a security vulnerability within Laravel, please send an e-mail to Taylor Otwell via [taylor@laravel.com](mailto:taylor@laravel.com). All security vulnerabilities will be promptly addressed.
+---
 
-## License
+## امکانات
 
-The Laravel framework is open-sourced software licensed under the [MIT license](https://opensource.org/licenses/MIT).
+### داشبورد مدیریتی
 
-## Initial administrator and demo data
+- نمایش خلاصه وضعیت آشپزخانه در یک نگاه.
+- مشاهده تعداد مواد غذایی دارای موجودی.
+- نمایش مواد کم‌موجودی و مواد نزدیک به تاریخ انقضا.
+- نمایش تعداد دستورهای پخت ثبت‌شده.
+- نمایش تعداد وعده‌های ثبت‌شده در هفته جاری.
+- نمایش آخرین وعده‌های ثبت‌شده.
+- نمایش پیشنهادهای غذایی قابل آماده‌سازی و غذاهایی که با تأمین چند ماده دیگر قابل تهیه هستند.
 
-For local development and tests only, `php artisan db:seed` creates a starter administrator if no administrator exists:
+### مدیریت مواد غذایی
 
-- Email: `admin@gandom.local`
-- Password: `zxcv1234`
+- نگهداری فهرست مواد غذایی و دسته‌بندی آن‌ها.
+- تعریف و مدیریت واحدهای اندازه‌گیری.
+- پشتیبانی از واحدهای مجاز برای هر ماده غذایی.
+- تعریف تبدیل بین واحدهای اندازه‌گیری برای محاسبه دقیق‌تر مقدار مواد.
+- جست‌وجوی مواد غذایی برای استفاده در موجودی و دستورهای پخت.
+- استفاده از فهرست داده‌های پایه مواد غذایی برای شروع سریع‌تر کار با برنامه.
 
-The seeder checks `APP_ENV` and will not create this account unless the environment is `local` or `testing`. This short, fixed password is for a local-only account: do not expose that environment to a network or use these credentials in production. For production, provision the first administrator from a trusted shell after migrations with the interactive command:
+### مدیریت موجودی آشپزخانه
 
-```bash
-php artisan migrate --force
+- ثبت مواد غذایی موجود در آشپزخانه و مقدار هرکدام.
+- نگهداری موجودی با واحد اندازه‌گیری مشخص.
+- ثبت تاریخ انقضا برای اقلام موجودی.
+- تعیین و بررسی حداقل موجودی برای شناسایی مواد رو به اتمام.
+- افزایش، کاهش و اصلاح مقدار موجودی.
+- ثبت تاریخچه تغییرات موجودی و علت هر تغییر.
+- ثبت عملیات مصرف مواد هنگام آماده‌سازی غذا.
+- نمایش مواد کم‌موجودی و مواد نزدیک به انقضا.
+- جلوگیری از ثبت مصرفی که باعث منفی شدن موجودی شود.
+
+### مدیریت دستورهای پخت
+
+- ایجاد دستور پخت اختصاصی برای هر کاربر.
+- ثبت عنوان، توضیحات و تعداد پرس استاندارد.
+- تعیین زمان آماده‌سازی و زمان پخت.
+- مشخص کردن درجه سختی غذا.
+- ثبت مواد اولیه همراه با مقدار و واحد اندازه‌گیری.
+- امکان مشخص کردن مواد اولیه اختیاری.
+- تعریف مراحل آماده‌سازی و پخت.
+- ثبت توضیحات و نکات تکمیلی دستور پخت.
+- ویرایش، حذف و تکثیر دستورهای پخت.
+- جست‌وجو و فیلتر دستورها بر اساس نام، درجه سختی و زمان آماده‌سازی.
+- مشاهده وضعیت تأمین مواد اولیه هر دستور پخت.
+
+### پیشنهاد هوشمند غذا
+
+یکی از قابلیت‌های کاربردی گندم، پیشنهاد غذا بر اساس موجودی واقعی آشپزخانه است.
+
+سامانه دستورهای پخت را با مواد غذایی موجود مقایسه می‌کند و آن‌ها را در گروه‌های مختلف نمایش می‌دهد:
+
+- **قابل آماده‌سازی:** تمام مواد اولیه موردنیاز برای تعداد پرس انتخاب‌شده موجود هستند.
+- **تقریباً قابل آماده‌سازی:** بخشی از مواد اولیه موجود است و کمبودها مشخص می‌شوند.
+- **اولویت‌بندی پیشنهادها:** پیشنهادها بر اساس میزان دسترسی به مواد، استفاده از مواد نزدیک به انقضا، زمان آماده‌سازی و سابقه مصرف اخیر مرتب می‌شوند.
+
+در اولویت‌بندی پیشنهادها، غذاهایی که از مواد نزدیک به تاریخ انقضا استفاده می‌کنند امتیاز بیشتری می‌گیرند. همچنین تکرار غذاهایی که به‌تازگی مصرف شده‌اند با امتیاز منفی کنترل می‌شود.
+
+### ثبت وعده و محاسبه مصرف مواد
+
+- انتخاب دستور پخت و تعیین تعداد پرس موردنظر.
+- محاسبه مقدار مواد اولیه متناسب با تعداد پرس.
+- بررسی موجودی پیش از تأیید آماده‌سازی.
+- نمایش کمبود مواد اولیه پیش از ثبت نهایی.
+- امکان تعیین مصرف یا عدم مصرف مواد اولیه اختیاری.
+- کسر مقدار مواد مصرف‌شده از موجودی.
+- ثبت وعده آماده‌شده و جزئیات مواد مصرفی.
+- ثبت گردش موجودی مرتبط با وعده برای پیگیری و بررسی بعدی.
+- ثبت عملیات مصرف به‌صورت تراکنشی؛ در صورت بروز خطا، تغییرات ناقص در موجودی و سابقه مصرف ثبت نمی‌شوند.
+- جلوگیری از مصرف هم‌زمان بیش از موجودی قابل استفاده با بررسی مجدد اطلاعات در زمان ثبت.
+
+### تاریخچه و سوابق
+
+- مشاهده تاریخچه تغییرات موجودی.
+- پیگیری افزایش، کاهش، اصلاح و مصرف مواد غذایی.
+- مشاهده وعده‌های ثبت‌شده در گذشته.
+- مشاهده مواد و مقادیر مصرف‌شده برای هر وعده.
+- نمایش آخرین وعده‌ها در داشبورد.
+
+### مدیریت کاربران و امنیت
+
+- ورود امن کاربران به سامانه.
+- مدیریت حساب‌های کاربری توسط مدیر.
+- ایجاد، ویرایش و حذف حساب‌ها.
+- فعال یا غیرفعال کردن حساب کاربری.
+- کنترل دسترسی به اطلاعات و عملیات کاربران.
+- جداسازی اطلاعات موجودی، دستورهای پخت و وعده‌ها بر اساس مالک آن‌ها.
+- ثبت رویدادهای مهم مدیریتی در گزارش فعالیت‌ها.
+- محدودسازی تلاش‌های ورود ناموفق و کنترل نشست‌های کاربری.
+
+---
+
+## روند کار با سامانه
+
+گندم با اتصال سه بخش اصلی موجودی، دستورهای پخت و ثبت وعده کار می‌کند:
+
+~~~mermaid
+flowchart TD
+    A[ثبت مواد غذایی و واحدها] --> B[ثبت موجودی آشپزخانه]
+    B --> C[تعریف دستورهای پخت]
+    C --> D[بررسی مواد اولیه هر دستور]
+    B --> D
+    D --> E[پیشنهاد غذاهای قابل آماده‌سازی]
+    E --> F[انتخاب غذا و تعداد پرس]
+    F --> G[بررسی نهایی موجودی]
+    G --> H[ثبت وعده و مصرف مواد]
+    H --> I[به‌روزرسانی موجودی]
+    I --> J[ثبت تاریخچه و سوابق]
+~~~
+
+1. مواد غذایی، دسته‌بندی‌ها و واحدهای اندازه‌گیری تعریف می‌شوند.
+2. موجودی فعلی آشپزخانه برای هر ماده ثبت می‌شود.
+3. دستورهای پخت به همراه مواد اولیه و مراحل آماده‌سازی وارد می‌شوند.
+4. سامانه امکان آماده‌سازی غذاها را با موجودی فعلی بررسی می‌کند.
+5. کاربر از میان پیشنهادها یک غذا و تعداد پرس را انتخاب می‌کند.
+6. پس از تأیید، مقدار مواد مصرفی محاسبه و از موجودی کسر می‌شود.
+7. تمام تغییرات در سوابق موجودی و تاریخچه وعده‌ها قابل پیگیری هستند.
+
+---
+
+## فناوری‌های استفاده‌شده
+
+| فناوری | کاربرد |
+| --- | --- |
+| PHP 8.3+ | زبان برنامه‌نویسی سمت سرور |
+| Laravel 13 | چارچوب اصلی بک‌اند |
+| MySQL | پایگاه داده رابطه‌ای |
+| Vue 3 | بخش‌های تعاملی رابط کاربری |
+| Vite 8 | ابزار Build فرانت‌اند |
+| Tailwind CSS 4 | استایل‌دهی رابط کاربری |
+| Font Awesome 7 | آیکون‌های رابط کاربری |
+| Docker | ساخت و اجرای محیط کانتینری |
+| Composer | مدیریت وابستگی‌های PHP |
+| npm | مدیریت وابستگی‌های فرانت‌اند |
+
+---
+
+## پیش‌نیازها
+
+- PHP 8.3 یا بالاتر
+- افزونه‌های PHP موردنیاز Laravel، از جمله intl، pdo_mysql، mbstring، xml، gd، zip و bcmath
+- Composer
+- Node.js و npm
+- MySQL 8 یا بالاتر
+- Docker و Docker Compose (برای اجرای کانتینری)
+
+## راه‌اندازی
+
+### دریافت پروژه
+
+~~~bash
+git clone https://github.com/smmhnp/food.git
+cd food
+~~~
+
+### نصب وابستگی‌ها
+
+~~~bash
+composer install
+npm install
+~~~
+
+### تنظیم فایل محیطی
+
+~~~bash
+cp .env.example .env
+php artisan key:generate
+~~~
+
+مقادیر اتصال پایگاه داده را در فایل .env تنظیم کنید:
+
+~~~env
+DB_CONNECTION=mysql
+DB_HOST=127.0.0.1
+DB_PORT=3306
+DB_DATABASE=daneh
+DB_USERNAME=root
+DB_PASSWORD=your-password
+~~~
+
+مقادیر بالا نمونه هستند و باید با تنظیمات محیط اجرا جایگزین شوند.
+
+### ایجاد جداول و داده‌های پایه
+
+~~~bash
+php artisan migrate
+php artisan db:seed
+~~~
+
+Seeder اصلی، واحدها، دسته‌بندی‌ها، فهرست مواد غذایی و دستورهای پخت پایه را ایجاد می‌کند. در محیط تولید، مالک دستورهای پخت باید به‌صورت صریح با متغیر FOOD_SEED_USER_ID تعیین شود.
+
+برای ایجاد اولین مدیر در محیط تولید، پس از اجرای Migrationها از دستور تعاملی زیر استفاده کنید:
+
+~~~bash
 php artisan app:create-admin
-```
+~~~
 
-Enter a name, email address, and unique password of at least 12 characters when prompted. Password input is hidden; the command fails if an administrator already exists and records the bootstrap event without logging credentials. Additional accounts and role changes are available only to an administrator in the application.
+این دستور اطلاعات مدیر را دریافت می‌کند و برای محیط تولید مناسب است. حساب آزمایشی ثابت Seeder فقط در محیط‌های local و testing ساخته می‌شود و نباید در محیط عمومی استفاده شود.
 
-`php artisan db:seed` adds the shared units, food categories, food catalog, and recipes. In `local` and `testing`, recipes are attached automatically to the fixed development administrator (`admin@gandom.local`), or the first active administrator if another admin already exists. To choose a different existing owner, set `FOOD_SEED_USER_ID`.
+### ساخت فرانت‌اند
 
-In production, recipe ownership is never guessed; set `FOOD_SEED_USER_ID` explicitly, for example:
+~~~bash
+npm run build
+~~~
 
-```bash
-FOOD_SEED_USER_ID=12 php artisan db:seed
-```
+### اجرای محیط توسعه
 
-The normal application seeder does not create sample inventory, inventory transactions, or meal history. The old `UserAndInventorySeeder` remains available for automated test fixtures but is not called by the normal application seeder.
+~~~bash
+composer run dev
+~~~
+
+پس از اجرای موفق، آدرس محلی برنامه در خروجی سرور نمایش داده می‌شود.
+
+---
+
+## اجرای پروژه با Docker
+
+پروژه دارای Dockerfile و فایل docker-compose.yml است. در Compose فعلی، سرویس برنامه با نام gandom و سرویس MySQL با نام mysql تعریف شده‌اند.
+
+ابتدا متغیرهای موردنیاز Compose و فایل محیطی برنامه را تنظیم کنید. سپس از مسیر پروژه اجرا کنید:
+
+~~~bash
+docker compose up -d --build
+~~~
+
+مشاهده وضعیت سرویس‌ها:
+
+~~~bash
+docker compose ps
+~~~
+
+مشاهده لاگ برنامه:
+
+~~~bash
+docker logs -f gandom
+~~~
+
+ورود به کانتینر برنامه:
+
+~~~bash
+docker exec -it gandom bash
+~~~
+
+> در صورت استفاده از یک MySQL مرکزی یا کانتینر دیتابیس خارج از این Compose، مقدار DB_HOST باید نام DNS یا آدرس قابل دسترس آن سرویس از شبکه کانتینر برنامه باشد. نام سرویس mysql در Compose فقط برای شبکه تعریف‌شده در همان پیکربندی معتبر است.
+
+---
+
+## دستورات کاربردی
+
+~~~bash
+# مشاهده وضعیت اتصال و اطلاعات دیتابیس
+php artisan db:show
+
+# مشاهده مسیرهای برنامه
+php artisan route:list
+
+# اجرای Migrationها
+php artisan migrate
+
+# اجرای Seederهای برنامه
+php artisan db:seed
+
+# پاک‌سازی کش تنظیمات
+php artisan optimize:clear
+
+# ساخت نسخه Production فرانت‌اند
+npm run build
+
+# اجرای تست‌ها
+php artisan test
+~~~
+
+> دستور migrate:fresh تمام جدول‌ها و داده‌های موجود را حذف می‌کند؛ فقط در محیط آزمایشی و با اطمینان از بی‌نیاز بودن از داده‌ها اجرا شود.
+
+---
+
+## ساختار کلی پروژه
+
+~~~text
+app/
+├── Console/Commands/     دستورات مدیریتی و ساخت مدیر اولیه
+├── Exceptions/           خطاهای دامنه‌ای
+├── Http/
+│   ├── Controllers/       کنترلرهای برنامه
+│   ├── Middleware/        میان‌افزارهای احراز هویت و کنترل دسترسی
+│   └── Requests/          اعتبارسنجی ورودی‌ها
+├── Models/               مدل‌های داده
+├── Policies/              سیاست‌های دسترسی به منابع
+├── Services/              منطق موجودی، مصرف و پیشنهاد غذا
+└── Providers/             ارائه‌دهندگان سرویس
+
+database/
+├── factories/             داده‌سازهای تست
+├── migrations/            ساختار جداول
+└── seeders/               داده‌های پایه و نمونه
+
+resources/
+└── views/                 صفحات رابط کاربری
+
+routes/
+└── web.php                مسیرهای وب
+
+tests/                     آزمون‌های برنامه
+
+docs/
+└── screenshots/           تصاویر محیط برنامه
+~~~
+
+---
+
+## آزمون‌ها
+
+برای اجرای آزمون‌های خودکار:
+
+~~~bash
+php artisan test
+~~~
+
+آزمون‌ها را در محیط تست و با پایگاه داده مجزا اجرا کنید. از اجرای تست‌هایی که دیتابیس را بازنشانی می‌کنند روی اطلاعات واقعی خودداری کنید.
+
+---
+
+## ملاحظات امنیتی و عملیاتی
+
+- فایل .env و اطلاعات اتصال پایگاه داده نباید در مخزن عمومی قرار بگیرند.
+- در محیط تولید، APP_DEBUG=false باشد.
+- برای اولین مدیر محیط تولید از دستور php artisan app:create-admin استفاده کنید.
+- رمزهای عبور قوی و منحصربه‌فرد انتخاب کنید.
+- پیش از اجرای Migrationهای مخرب یا تغییرات ساختاری، از پایگاه داده نسخه پشتیبان تهیه کنید.
+- دسترسی کاربران به اطلاعات باید از سمت سرور کنترل شود؛ پنهان کردن گزینه‌ها در رابط کاربری به‌تنهایی کنترل دسترسی محسوب نمی‌شود.
+
+---
+
+<div align="center">
+
+**گندم — مدیریت دقیق‌تر آشپزخانه، از موجودی تا آماده‌سازی غذا**
+
+</div>
